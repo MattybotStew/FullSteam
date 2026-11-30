@@ -393,7 +393,7 @@ body.menu-open { overflow: hidden; }
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 24px;
-  align-items: end;
+  align-items: center;
 }
 .roles-layout__main { grid-column: 1 / 6; }
 .roles-layout__cta { margin-top: 32px; }
@@ -404,6 +404,8 @@ body.menu-open { overflow: hidden; }
   height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 8px;
 }
 .roles-layout h2 { max-width: 18ch; }
 
@@ -713,11 +715,11 @@ body.menu-open { overflow: hidden; }
         <div class="wrap">
           <div class="factband__grid">
             <div class="factband__cell">
-              <p class="factband__n">2,000+</p>
+              <p class="factband__n" data-count="2000" data-suffix="+">2,000+</p>
               <p class="factband__c">Colleagues, mostly remote and close to the work</p>
             </div>
             <div class="factband__cell">
-              <p class="factband__n">11</p>
+              <p class="factband__n" data-count="11">11</p>
               <p class="factband__c">Verticals, one team and one set of shared services</p>
             </div>
             <div class="factband__cell">
@@ -1162,7 +1164,7 @@ body.menu-open { overflow: hidden; }
      matching the homepage model band. Reduced motion keeps the final figures. */
   (function () {
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var stats = Array.prototype.slice.call(document.querySelectorAll(".values .stat__n[data-count]"));
+    var stats = Array.prototype.slice.call(document.querySelectorAll(".values .stat__n[data-count], .factband__n[data-count]"));
     if (!stats.length || reduce.matches) return;
 
     function fmt(n, el) {
