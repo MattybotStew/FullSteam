@@ -225,11 +225,6 @@ body.story-lightbox-open { overflow: hidden; }
   }
 }
 
-.panel--ai .panel__block--flush {
-  margin-top: 22px;
-  padding-top: 0;
-  border-top: 0;
-}
 .panel--ai .panel__lede { max-width: 55ch; color: var(--ink); font-size: var(--t-body); }
 .panel--ai .panel__head { max-width: none; }
 .panel--ai .panel__title { max-width: none; }
@@ -319,6 +314,7 @@ body.story-lightbox-open { overflow: hidden; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 8px;
   border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
 }
 .stat { padding: 22px 20px 20px 0; border-right: 1px solid var(--line); }
 .stat + .stat { padding-left: 22px; }
@@ -651,7 +647,7 @@ body.story-lightbox-open { overflow: hidden; }
       <div class="wrap hero__center">
         <div class="hero__grid">
           <div class="hero__copy">
-            <h1 class="hero__title" id="heroTitle"><span class="hero__line">How we grow</span><span class="hero__line">what we own.</span></h1>
+            <h1 class="hero__title" id="heroTitle"><span class="hero__line">How we <em>grow</em></span><span class="hero__line">what we own.</span></h1>
             <p class="lede">Software is the system of record. Embedded fintech, AI, and operational excellence sit on top of it — helping each business scale without changing its name, team, or customer relationship.</p>
           </div>
         </div>
@@ -686,29 +682,9 @@ body.story-lightbox-open { overflow: hidden; }
 
             <article class="panel panel--full panel--ai" id="ai" data-slug="ai" hidden aria-labelledby="title-ai">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-ai">Three AI use cases, then one video.</h2>
-                <p class="lede panel__lede">Use cases first. Proprietary vertical data is the differentiator: the AI starts from the system of record, not a generic model. Never a story about reducing staff. The homepage AI band is a wayfinder; the video lives here.</p>
+                <h2 class="display display--m panel__title" id="title-ai">The AI story, in one video.</h2>
+                <p class="lede panel__lede">Proprietary vertical data is the differentiator: the AI starts from the system of record, not a generic model. Never a story about reducing staff. The homepage AI band is a wayfinder; the video lives here.</p>
               </header>
-              <div class="panel__block panel__block--flush">
-                <p class="kicker">Use cases</p>
-                <div class="use-grid" aria-label="Three AI use cases">
-                  <article>
-                    <span>01</span>
-                    <h4>Modernize existing software</h4>
-                    <p>Smarter search, forecasting, and workflows inside the product customers already run&mdash;no migration, no re-platforming.</p>
-                  </article>
-                  <article>
-                    <span>02</span>
-                    <h4>Build new AI customer-facing features</h4>
-                    <p>Ship AI your end customers feel, grounded in the vertical&rsquo;s own data rather than a generic model.</p>
-                  </article>
-                  <article>
-                    <span>03</span>
-                    <h4>Automate business workflows</h4>
-                    <p>Invoicing, scheduling, reconciliation&mdash;the back office runs itself, and people stay on judgment calls.</p>
-                  </article>
-                </div>
-              </div>
               <div class="panel__block">
                 <p class="kicker">Overview video</p>
                 <div class="ai-video">

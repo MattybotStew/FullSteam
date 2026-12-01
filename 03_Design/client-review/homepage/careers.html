@@ -257,6 +257,18 @@ body.menu-open { overflow: hidden; }
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
+/* Staggered column reveal, same mechanics as the homepage .r reveal. */
+.has-js .value-card.r {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(4px);
+  transition: opacity .7s var(--e, ease), transform .7s var(--e, ease), filter .7s var(--e, ease);
+  transition-delay: var(--d, 0ms);
+}
+.has-js .value-card.r.in { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .has-js .value-card.r { opacity: 1; transform: none; filter: none; transition: none; }
+}
 .value-card h3 {
   font-size: clamp(18px, 1.6vw, 21px);
   font-weight: 600;
@@ -290,7 +302,7 @@ body.menu-open { overflow: hidden; }
   margin-top: 12px;
   font-size: var(--t-small);
   color: var(--muted);
-  max-width: 22ch;
+  max-width: 36ch;
   line-height: 1.45;
   text-wrap: pretty;
 }
@@ -309,16 +321,23 @@ body.menu-open { overflow: hidden; }
   border-bottom: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: clamp(10px, 1.2vw, 14px);
 }
 
-.voices-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
+/* Testimonials: a horizontal slider, three cards in view on desktop.
+   New quotes are added as more .voice-card articles; the section height does not change. */
+.voices-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
+.voices-track::-webkit-scrollbar { display: none; }
+.voices-track:focus-visible { outline: 2px solid var(--brand-ink, #0c1b21); outline-offset: 4px; }
 .voice-card {
+  flex: 0 0 calc(100% / 3);
+  scroll-snap-align: start;
   padding: 0 clamp(20px, 3vw, 34px);
   display: flex;
   flex-direction: column;
@@ -327,6 +346,7 @@ body.menu-open { overflow: hidden; }
 .voice-card:last-child { padding-right: 0; }
 .voice-card + .voice-card { border-left: 1px solid rgba(0, 0, 0, .14); }
 .band--ink .voice-card + .voice-card { border-left-color: rgba(255, 255, 255, .16); }
+.voices-nav { justify-content: flex-end; margin-top: 28px; }
 .band--ink .voice-card__role { color: rgba(255, 255, 255, .55); }
 .band--ink .voice-card__attr { color: rgba(255, 255, 255, .62); }
 .band--ink .voice-card blockquote { color: rgba(255, 255, 255, .94); }
@@ -374,15 +394,19 @@ body.menu-open { overflow: hidden; }
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 24px;
-  align-items: end;
+  align-items: center;
 }
-.roles-layout__main { grid-column: 1 / 8; }
-.roles-layout__aside {
-  grid-column: 9 / 13;
-  padding-bottom: 6px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
+.roles-layout__main { grid-column: 1 / 6; }
+.roles-layout__cta { margin-top: 32px; }
+.roles-layout__media { grid-column: 7 / 13; margin: 0; }
+.roles-layout__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 8px;
 }
 .roles-layout h2 { max-width: 18ch; }
 
@@ -406,6 +430,13 @@ body.menu-open { overflow: hidden; }
 .posts__btn:hover:not(:disabled) { border-color: var(--ink); background: var(--surface); }
 .posts__btn:disabled { opacity: .32; cursor: default; }
 .posts__btn svg { width: 16px; height: 16px; }
+/* On dark bands: transparent circles with a light outline and white arrows. */
+.band--ink .posts__btn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .42);
+  color: #fff;
+}
+.band--ink .posts__btn:hover:not(:disabled) { border-color: #fff; background: rgba(255, 255, 255, .08); }
 .posts__scroller {
   display: flex; gap: 16px;
   overflow-x: auto;
@@ -507,26 +538,34 @@ body.menu-open { overflow: hidden; }
 .faq__item[open] summary::after { content: "\2212"; color: var(--ink); }
 .faq__item summary:hover { color: var(--brand); }
 .faq__answer { padding: 0 46px 26px 0; color: var(--muted); max-width: 62ch; }
-.benefits { margin: 0; padding: 0 0 0 1.15em; }
-.benefits li { margin: 0.4em 0; }
+.benefits { margin: 0; padding: 0; list-style: none; }
+.benefits li { position: relative; margin: 0; padding: 0.7em 0 0.7em 1.7em; }
+.benefits li + li { border-top: 1px solid rgba(0, 0, 0, .12); }
+/* Brand-green check mark (no circle), drawn with borders so it scales with the text. */
+.benefits li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 1.02em;
+  width: 0.42em;
+  height: 0.78em;
+  border-right: 2.5px solid var(--green, #84BD00);
+  border-bottom: 2.5px solid var(--green, #84BD00);
+  transform: rotate(45deg);
+  transform-origin: center;
+}
 .footer a { transition: color .14s var(--e-quick); }
 
 @media (max-width: 1080px) {
   .band__head h2, .band__head .lede { grid-column: 1 / -1; }
   .roles-layout__main { grid-column: 1 / -1; }
-  .roles-layout__aside { grid-column: 1 / -1; margin-top: 24px; justify-content: flex-start; }
+  .roles-layout__media { grid-column: 1 / -1; margin-top: 24px; }
 }
 
 @media (max-width: 900px) {
-  .voices-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .voice-card { padding: 26px 0; }
-  .voice-card + .voice-card {
-    border-left: 0;
-    border-top: 1px solid rgba(0, 0, 0, .14);
-  }
-  .band--ink .voice-card + .voice-card { border-top-color: rgba(255, 255, 255, .16); }
-  .voice-card:first-child { padding-top: 0; }
-  .voice-card:last-child { padding-bottom: 0; }
+  .voice-card { flex-basis: 100%; padding: 0; }
+  .voice-card + .voice-card { border-left: 0; }
+  .voice-card:first-child { padding-left: 0; }
   .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .value-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .faq__head { position: static; max-width: none; }
@@ -678,11 +717,11 @@ body.menu-open { overflow: hidden; }
         <div class="wrap">
           <div class="factband__grid">
             <div class="factband__cell">
-              <p class="factband__n">2,000+</p>
+              <p class="factband__n" data-count="2000" data-suffix="+">2,000+</p>
               <p class="factband__c">Colleagues, mostly remote and close to the work</p>
             </div>
             <div class="factband__cell">
-              <p class="factband__n">11</p>
+              <p class="factband__n" data-count="11">11</p>
               <p class="factband__c">Verticals, one team and one set of shared services</p>
             </div>
             <div class="factband__cell">
@@ -700,24 +739,23 @@ body.menu-open { overflow: hidden; }
           <h2 class="display display--l" id="feels-title">Own the work. Keep growing.</h2>
         </div>
         <div class="value-cards">
-          <div class="value-card">
+          <div class="value-card r" style="--d:0ms">
             <h3>Ownership</h3>
             <p>Take on real problems and move ideas forward without layers of rigid rules.</p>
           </div>
-          <div class="value-card">
+          <div class="value-card r" style="--d:120ms">
             <h3>Proactive problem-solvers</h3>
             <p>Work on software real industries depend on, close to the customers and problems that shape the product.</p>
           </div>
-          <div class="value-card">
+          <div class="value-card r" style="--d:240ms">
             <h3>Career mobility</h3>
             <p>Learn new industries, take on new challenges, and build a career across more than 100 business units.</p>
           </div>
-          <div class="value-card">
+          <div class="value-card r" style="--d:360ms">
             <h3>Industry impact</h3>
             <p>Software with real-world impact.</p>
           </div>
         </div>
-        <p class="section-note">Most Fullsteam people work remotely, with teams distributed across the U.S. and Europe. The businesses in the portfolio stay close to the industries they serve.</p>
       </div>
     </section>
 
@@ -727,12 +765,12 @@ body.menu-open { overflow: hidden; }
           <h2 class="display display--l" id="thrives-title">People who pick up the problem.</h2>
         </div>
         <ol class="values" aria-label="Company scale at a glance">
-          <li class="value"><p class="stat__n">2,000+</p><p class="stat__c">Colleagues across our companies</p></li>
-          <li class="value"><p class="stat__n">11</p><p class="stat__c">Vertical markets, each a system of record</p></li>
-          <li class="value"><p class="stat__n">70,000+</p><p class="stat__c">Business customers teams serve</p></li>
+          <li class="value"><p class="stat__n" data-count="2000" data-suffix="+">2,000+</p><p class="stat__c">Colleagues across our companies</p></li>
+          <li class="value"><p class="stat__n" data-count="11">11</p><p class="stat__c">Vertical markets, each a system of record</p></li>
+          <li class="value"><p class="stat__n" data-count="70000" data-suffix="+">70,000+</p><p class="stat__c">Business customers teams serve</p></li>
           <li class="value"><p class="stat__n">Top 500</p><p class="stat__c">Fastest-growing technology companies in North America, <a href="https://www.deloitte.com/us/en/Industries/tmt/content/fast500-winners.html" rel="noopener">Deloitte</a></p></li>
-          <li class="value"><p class="stat__n">#28</p><p class="stat__c">Among U.S. merchant acquirers</p></li>
-          <li class="value"><p class="stat__n">$75B+</p><p class="stat__c">Processed on Fullsteam Pay</p></li>
+          <li class="value"><p class="stat__n" data-count="28" data-prefix="#">#28</p><p class="stat__c">Among U.S. merchant acquirers</p></li>
+          <li class="value"><p class="stat__n" data-count="75" data-prefix="$" data-suffix="B+">$75B+</p><p class="stat__c">Processed on Fullsteam Pay</p></li>
         </ol>
       </div>
     </section>
@@ -786,19 +824,35 @@ body.menu-open { overflow: hidden; }
         <div class="band__head">
           <h2 class="display display--l" id="voices-title">People who work here.</h2>
         </div>
-        <div class="voices-grid">
+        <div class="voices-track" id="voicesTrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Employee testimonials, scrollable">
           <article class="voice-card">
-            <blockquote><p>I&rsquo;ve had the opportunity to take on new challenges and advance professionally in a company that invests in its people. The culture here is rooted in excellence, professionalism, and collaboration across all departments.</p></blockquote>
-            <p class="voice-card__attr">Tim Mckee, Vertical President, BridalLive</p>
+            <blockquote><p>I&rsquo;ve had the opportunity to take on new challenges and advance professionally in a company that invests in its people. The culture here is rooted in excellence, professionalism, and collaboration across all departments. It&rsquo;s exciting to be part of a company at the forefront of SaaS and payments technology, delivering solutions that shape the future of the industries we serve.</p></blockquote>
+            <p class="voice-card__attr">Tim McKee, Vertical President, BridalLive</p>
           </article>
           <article class="voice-card">
-            <blockquote><p>Fullsteam is a company that cares about their employees. It is refreshing to work at a company where you can feel valued every day in the work that you do. Working with multiple industry verticals on a day to day basis is unique and keeps things exciting.</p></blockquote>
+            <blockquote><p>Fullsteam is a company that cares about their employees. It is refreshing to work at a company where you can feel valued every day in the work that you do. Working with multiple industry verticals on a day to day basis is unique and keeps things exciting and interesting!</p></blockquote>
             <p class="voice-card__attr">Megan Huffman, Senior Talent Acquisition Partner</p>
           </article>
           <article class="voice-card">
-            <blockquote><p>Fullsteam just feels real. Everyone, no matter their role, treats you with respect and kindness. What I love most is that we&rsquo;re all trying to get better together, not just for ourselves but for the company and our customers too.</p></blockquote>
+            <blockquote><p>Fullsteam just feels real - everyone, no matter their role, treats you with respect and kindness. I feel valued every day I walk in, which isn&rsquo;t something most people experience. What I love most is that we&rsquo;re all trying to get better together, not just for ourselves but for the company and our customers too. Honestly, I&rsquo;m just really lucky to be part of a place like this.</p></blockquote>
             <p class="voice-card__attr">Thomas Fancher, Sr. Sales Development Representative</p>
           </article>
+          <article class="voice-card">
+            <blockquote><p>What I&rsquo;ve enjoyed most at Fullsteam is the ownership I&rsquo;ve had over meaningful work and the genuine support to grow into larger roles. Leadership has been both empowering and impactful, creating an environment where, if you&rsquo;re ready to build something, you truly can.</p></blockquote>
+            <p class="voice-card__attr">Xavier Codrington, Operations Manager</p>
+          </article>
+          <article class="voice-card">
+            <blockquote><p>I&rsquo;ve liked working at Fullsteam because they really believe in investing in their employees, with a big focus on promoting from within. It&rsquo;s also been fun getting to come to work every day and solve unique challenges, in an environment where every team member and department wants each other to win and have successes just as much as they do.</p></blockquote>
+            <p class="voice-card__attr">Taylor Straight, Senior Director Finance</p>
+          </article>
+        </div>
+        <div class="posts__nav voices-nav">
+          <button class="posts__btn" id="voicesPrev" type="button" aria-label="Previous testimonials" aria-controls="voicesTrack" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <button class="posts__btn" id="voicesNext" type="button" aria-label="Next testimonials" aria-controls="voicesTrack">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -808,10 +862,11 @@ body.menu-open { overflow: hidden; }
         <div class="roles-layout__main">
           <h2 class="display display--l" id="roles-title">Open roles live on our job site.</h2>
           <p class="section-note">Listings change often, so they are not duplicated here. Search by role, team, or location on Workday &mdash; the link opens in a new tab.</p>
+          <a class="btn roles-layout__cta" href="https://fullsteam.wd1.myworkdayjobs.com/External" target="_blank" rel="noopener noreferrer">See open roles</a>
         </div>
-        <div class="roles-layout__aside">
-          <a class="btn" href="https://fullsteam.wd1.myworkdayjobs.com/External" target="_blank" rel="noopener noreferrer">See open roles</a>
-        </div>
+        <figure class="roles-layout__media">
+          <img src="assets/img/careers.jpg" alt="Fullsteam team members working together around a table" width="1400" height="919" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
 
@@ -1113,6 +1168,99 @@ body.menu-open { overflow: hidden; }
   }
 
 })();
+  </script>
+  <script>
+  /* Scale-stat counters: count up once when the figure scrolls into view,
+     matching the homepage model band. Reduced motion keeps the final figures. */
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var stats = Array.prototype.slice.call(document.querySelectorAll(".values .stat__n[data-count], .factband__n[data-count]"));
+    if (!stats.length || reduce.matches) return;
+
+    function fmt(n, el) {
+      return (el.getAttribute("data-prefix") || "") + Math.round(n).toLocaleString("en-US") + (el.getAttribute("data-suffix") || "");
+    }
+    function run(el) {
+      var to = parseFloat(el.getAttribute("data-count"));
+      var finalText = el.getAttribute("data-final") || el.textContent;
+      var start = null, dur = 1400;
+      function step(ts) {
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / dur);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = t < 1 ? fmt(to * eased, el) : finalText;
+        if (t < 1) window.requestAnimationFrame(step);
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    stats.forEach(function (el) {
+      el.setAttribute("data-final", el.textContent);
+      el.textContent = fmt(0, el);
+    });
+
+    if (!("IntersectionObserver" in window)) {
+      stats.forEach(run);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        run(entry.target);
+      });
+    }, { threshold: 0.5 });
+    stats.forEach(function (el) { io.observe(el); });
+  })();
+  </script>
+  <script>
+  /* Staggered column reveal (Careers "Own the work" cards), as on the homepage. */
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".value-card.r"));
+    if (!cards.length) return;
+    if (!("IntersectionObserver" in window) || reduce.matches) {
+      cards.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    cards.forEach(function (el) { io.observe(el); });
+  })();
+  </script>
+  <script>
+  /* Testimonials slider: one card per step, arrow buttons, disabled at either end. */
+  (function () {
+    var track = document.getElementById("voicesTrack");
+    var prev = document.getElementById("voicesPrev");
+    var next = document.getElementById("voicesNext");
+    if (!track || !prev || !next) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function step() {
+      var card = track.querySelector(".voice-card");
+      return card ? card.getBoundingClientRect().width : 320;
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    }
+    prev.addEventListener("click", function () {
+      track.scrollBy({ left: -step(), behavior: reduce.matches ? "auto" : "smooth" });
+    });
+    next.addEventListener("click", function () {
+      track.scrollBy({ left: step(), behavior: reduce.matches ? "auto" : "smooth" });
+    });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
   </script>
 </body>
 </html>
