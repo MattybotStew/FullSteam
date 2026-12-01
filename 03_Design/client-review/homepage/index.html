@@ -83,7 +83,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('has-js');</script>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/design-notes.css?v=2026-11-27c">
   <style>
     /* ======================================================================
        Fullsteam — homepage-only tokens
@@ -872,7 +871,7 @@
       background: var(--brand-ink);
       color: #fff;
       --focus: #fff;
-      padding: clamp(72px, 8vw, 114px) 0;
+      padding: clamp(72px, 8vw, 114px) 0 clamp(96px, 11vw, 140px);
       overflow: hidden;
     }
     /* 1280×760 stage from the Figma section (11905:2). Copy is centered in
@@ -882,7 +881,7 @@
       position: relative;
       display: flex;
       align-items: center;
-      aspect-ratio: 1280 / 760;
+      min-height: clamp(620px, 64vw, 820px);
       container-type: inline-size;
     }
     .founders__grid::before {
@@ -934,20 +933,26 @@
     .founders__media {
       position: absolute;
       left: 46.81%;
-      top: 12.05%;
+      top: 6%;
       width: 53.71%;
-      height: 79.21%;
+      height: auto;
+      max-height: none;
       margin: 0;
+      display: flex;
+      flex-direction: column;
       overflow: visible;
       background: transparent;
       color: #fff;
       z-index: 1;
     }
     .founders__frame {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      flex: none;
+      width: 100%;
+      aspect-ratio: 688 / 640;
       overflow: hidden;
       border-bottom: 1px solid var(--gold);
+      background: transparent;
     }
     .client-slide {
       display: none;
@@ -966,46 +971,69 @@
       pointer-events: none;
     }
     .client-slide__label {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 100%;
+      position: relative;
       z-index: 2;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "quote quote"
+        "eyebrow eyebrow"
+        "business nav";
+      column-gap: 16px;
+      row-gap: 8px;
+      align-items: baseline;
+      padding-top: 22px;
+      padding-bottom: 8px;
     }
     .client-slide__copy {
       display: none;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      min-width: 0;
     }
-    .client-slide__copy.is-active { display: flex; }
+    .client-slide__copy.is-active,
+    .client-slide__copy.is-active .client-slide__meta {
+      display: contents;
+    }
+    .client-slide__quote {
+      grid-area: quote;
+      margin: 0;
+      max-width: none;
+      width: 100%;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(17px, 1.7cqi, 22px);
+      line-height: 1.35;
+      letter-spacing: -.01em;
+      color: rgba(255, 255, 255, .92);
+      text-wrap: pretty;
+    }
+    .client-slide__meta { min-width: 0; }
     .client-slide__nav {
+      grid-area: nav;
       display: flex;
       gap: 8px;
       flex: none;
-      margin-left: auto;
+      align-items: baseline;
     }
     .client-slide__btn {
-      width: 44px; height: 44px;
-      display: grid; place-content: center;
+      width: 44px;
+      height: 44px;
+      display: inline-grid;
+      place-content: center;
       border: 1px solid rgba(255,255,255,.45);
       border-radius: 50%;
       background: transparent;
       color: #fff;
-      cursor: pointer; padding: 0;
+      cursor: pointer;
+      padding: 0;
     }
     .client-slide__btn:hover { border-color: #fff; background: rgba(255,255,255,.08); }
     .client-slide__btn svg { width: 16px; height: 16px; }
     .client-slide__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-    .client-slide__name {
-      margin: 0;
+    .client-slide__eyebrow {
+      grid-area: eyebrow;
+      /* Space under the testimonial quote before Founders. */
+      margin: 36px 0 0;
+      padding-top: 4px;
       font-family: var(--sans);
       font-size: 15px;
       font-weight: 500;
@@ -1013,15 +1041,31 @@
       line-height: 1.2;
       color: rgba(255,255,255,.78);
     }
-    .client-slide__role {
-      margin: 4px 0 0;
+    .client-slide__business {
+      grid-area: business;
+      margin: 0;
       font-family: var(--sans);
       font-size: clamp(32px, 3.8cqi, 48.62px);
       font-weight: 500;
       letter-spacing: -.03em;
-      line-height: 1.05;
+      line-height: 1;
       color: #fff;
-      white-space: nowrap;
+      white-space: normal;
+    }
+    .client-slide__person {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(17px, 1.7cqi, 22px);
+      letter-spacing: -.01em;
+      line-height: 1;
+      vertical-align: baseline;
+      color: rgba(255, 255, 255, .92);
+    }
+    /* Cap-height / baseline row: share one edge across business type and arrows. */
+    .client-slide__label > .client-slide__business,
+    .client-slide__label > .client-slide__nav {
+      align-self: end;
     }
     /* Statement under the founders grid — same closer role as .ai__exit, not a quote. */
     .founders__quote {
@@ -1277,7 +1321,8 @@
       display: grid; grid-template-columns: minmax(0, 1fr) auto;
       gap: 32px; align-items: end;
     }
-    .close .index { color: rgba(255, 255, 255, .62); margin-bottom: 22px; }
+    /* .62 white on Bio Blue is 4.05:1 — fails AA. .72 clears (~5.0:1). */
+    .close .index { color: rgba(255, 255, 255, .72); margin-bottom: 22px; }
     .close .index b { color: #fff; }
     .close h2 { max-width: 17ch; }
     .close__actions {
@@ -1338,16 +1383,10 @@
         left: auto; top: auto;
         width: 100%;
         height: auto;
-        aspect-ratio: 688 / 640;
       }
-      .founders__frame { height: 86%; bottom: auto; }
+      .founders__frame { aspect-ratio: 688 / 560; }
       .client-slide__people { height: 176%; }
-      .client-slide__label {
-        left: 0; right: 0; top: 86%; bottom: auto;
-        padding-top: 30px;
-      }
-      .client-slide__copy,
-      .client-slide__nav { padding-left: 0; }
+      .client-slide__label { padding-top: 20px; }
       .founders__quote { flex-direction: column; align-items: flex-start; gap: 18px; }
       .founders__quote cite { padding-bottom: 0; }
       .voices {
@@ -1442,6 +1481,8 @@
       --focus: currentColor;
     }
     .dual-cta__block:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+    /* White on gold fails 1.4.11 (1.6:1). Ink clears AA on Advantage; white stays on Story. */
+    .dual-cta__block--advantage:focus-visible { outline-color: var(--brand-ink); }
     .dual-cta__copy {
       position: relative;
       isolation: isolate;
@@ -1514,7 +1555,7 @@
     .dual-cta__top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
       gap: 16px;
     }
     .dual-cta__title {
@@ -1528,13 +1569,13 @@
       flex: none;
       width: 22px;
       height: 22px;
-      margin-bottom: .08em;
       transition: transform .18s var(--e);
     }
     .dual-cta__block:hover .dual-cta__arrow,
     .dual-cta__block:focus-visible .dual-cta__arrow { transform: translateX(4px); }
     .dual-cta__lede {
-      max-width: 28ch;
+      max-width: none;
+      white-space: nowrap;
       margin: 0;
       font-size: clamp(16px, 1.3vw, 18px);
       line-height: 1.4;
@@ -1542,11 +1583,15 @@
     }
     .dual-cta__block--advantage .dual-cta__lede { color: var(--brand-ink); }
     .dual-cta__block--story .dual-cta__lede { color: rgba(255, 255, 255, .88); }
+    /* Gold on Bio Blue is 5.0:1 solid, but thin italic at 16–18px anti-aliases
+       below AA. Size it as large text (≥24px) so the payoff stays gold and clears. */
     .dual-cta__lede em {
       font-family: var(--serif);
       font-style: italic;
       font-weight: 400;
       letter-spacing: 0;
+      font-size: clamp(24px, 1.85vw, 28px);
+      line-height: 1;
       color: var(--gold);
     }
     @media (max-width: 800px) {
@@ -1879,25 +1924,44 @@
               <div class="client-slide">
                 <img class="client-slide__people" src="assets/img/clients/standin-wine.png?v=9" alt="" width="550" height="997">
               </div>
+              <div class="client-slide">
+                <img class="client-slide__people" src="assets/img/clients/standin-bridal.png?v=9" alt="" width="664" height="1024">
+              </div>
             </div>
             <div class="client-slide__label">
               <div class="client-slide__copy is-active">
-                <p class="client-slide__name">Founders</p>
-                <p class="client-slide__role">BridalLive</p>
+                <blockquote class="client-slide__quote">When I joined Fullsteam, I was waiting for a bit of a letdown &mdash; wondering when the honeymoon period would end. That moment never really occurred.</blockquote>
+                <div class="client-slide__meta">
+                  <p class="client-slide__eyebrow">Founders</p>
+                  <p class="client-slide__business">Parking, <span class="client-slide__person">Vicki Pero</span></p>
+                </div>
               </div>
               <div class="client-slide__copy">
-                <p class="client-slide__name">Founders</p>
-                <p class="client-slide__role">Floranext</p>
+                <blockquote class="client-slide__quote">Coming from a small-business background, seeing this kind of growth firsthand has been an incredible experience.</blockquote>
+                <div class="client-slide__meta">
+                  <p class="client-slide__eyebrow">Founders</p>
+                  <p class="client-slide__business">ERP, <span class="client-slide__person">Nate Burns</span></p>
+                </div>
               </div>
               <div class="client-slide__copy">
-                <p class="client-slide__name">Founders</p>
-                <p class="client-slide__role">Commerce7</p>
+                <blockquote class="client-slide__quote">Fullsteam opened my eyes to what&rsquo;s possible and how we can think differently about growth.</blockquote>
+                <div class="client-slide__meta">
+                  <p class="client-slide__eyebrow">Founders</p>
+                  <p class="client-slide__business">Ground Widgets, <span class="client-slide__person">Apurva Patel</span></p>
+                </div>
+              </div>
+              <div class="client-slide__copy">
+                <blockquote class="client-slide__quote">What PIC got was a partner that&rsquo;s here to support us, not to gut us or change us into something we&rsquo;re not.</blockquote>
+                <div class="client-slide__meta">
+                  <p class="client-slide__eyebrow">Founders</p>
+                  <p class="client-slide__business">PIC, <span class="client-slide__person">John Lowry</span></p>
+                </div>
               </div>
               <div class="client-slide__nav">
-                <button type="button" class="client-slide__btn" data-prev aria-label="Previous client">
+                <button type="button" class="client-slide__btn" data-prev aria-label="Previous testimonial">
                   <img src="assets/img/acquisition/figma-icon-prev.svg" alt="" width="16" height="16">
                 </button>
-                <button type="button" class="client-slide__btn" data-next aria-label="Next client">
+                <button type="button" class="client-slide__btn" data-next aria-label="Next testimonial">
                   <img src="assets/img/acquisition/figma-icon-next.svg" alt="" width="16" height="16">
                 </button>
               </div>
@@ -2552,6 +2616,5 @@
       root.querySelector('[data-next]').addEventListener('click', function () { show(i + 1); });
     })();
   </script>
-  <script src="assets/design-notes.js?v=2026-11-27c" defer></script>
 </body>
 </html>

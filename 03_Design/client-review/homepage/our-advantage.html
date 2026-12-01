@@ -96,7 +96,9 @@ body.story-lightbox-open { overflow: hidden; }
 .hero--adv .hero__grid { grid-template-columns: minmax(0, 1fr); }
 .hero--adv .hero__copy { max-width: 100%; }
 .hero--adv .hero__title { max-width: 18ch; }
-.hero--adv .hero__title em { color: var(--green); }
+/* Brand green #84BD00 is 2.2:1 on paper/cream — fails AA even as large text.
+   --green-ink keeps the green payoff and clears 4.5:1 (same token Our Story uses). */
+.hero--adv .hero__title em { color: var(--green-ink); }
 .hero--adv .hero__field {
   mask-image: linear-gradient(180deg, transparent 0%, transparent 18%, rgba(0,0,0,.2) 40%, rgba(0,0,0,.7) 68%, #000 88%);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 18%, rgba(0,0,0,.2) 40%, rgba(0,0,0,.7) 68%, #000 88%);
@@ -648,7 +650,7 @@ body.story-lightbox-open { overflow: hidden; }
         <div class="hero__grid">
           <div class="hero__copy">
             <h1 class="hero__title" id="heroTitle"><span class="hero__line">How we <em>grow</em></span><span class="hero__line">what we own.</span></h1>
-            <p class="lede">Software is the system of record. Embedded fintech, AI, and operational excellence sit on top of it — helping each business scale without changing its name, team, or customer relationship.</p>
+            <p class="lede">Software stays at the center. We add embedded payments, lending, and insurance where they fit. We also bring practical AI and operational expertise. That includes back-office support and enterprise-grade cybersecurity. Each capability can help the product or business grow.</p>
           </div>
         </div>
       </div>
@@ -682,8 +684,8 @@ body.story-lightbox-open { overflow: hidden; }
 
             <article class="panel panel--full panel--ai" id="ai" data-slug="ai" hidden aria-labelledby="title-ai">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-ai">The AI story, in one video.</h2>
-                <p class="lede panel__lede">Proprietary vertical data is the differentiator: the AI starts from the system of record, not a generic model. Never a story about reducing staff. The homepage AI band is a wayfinder; the video lives here.</p>
+                <h2 class="display display--m panel__title" id="title-ai">Practical AI starts with a real use case.</h2>
+                <p class="lede panel__lede">We use AI where it can make software and workflows more useful. It can improve the product, help the customer, and make routine work faster.</p>
               </header>
               <div class="panel__block">
                 <p class="kicker">Overview video</p>
@@ -695,17 +697,17 @@ body.story-lightbox-open { overflow: hidden; }
                     <source src="assets/hero-fallback.mp4" type="video/mp4">
                   </video>
                 </div>
-                <p class="sr-only" id="ai-video-desc">One video for the whole AI story, not a video per use case. Review build uses the homepage hero reel until a dedicated AI story master is supplied.</p>
+                <p class="sr-only" id="ai-video-desc">AI at Fullsteam overview</p>
               </div>
             </article>
 
             <article class="panel panel--full is-active" id="payments" data-slug="payments" aria-labelledby="title-payments">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-payments">Embedded payments beat bolted-on every time.</h2>
-                <p class="lede panel__lede">Payments should feel invisible — the value is how deeply they live inside the software each business already runs.</p>
+                <h2 class="display display--m panel__title" id="title-payments">Embedded payments work better inside the software.</h2>
+                <p class="lede panel__lede">Payments should feel like part of the product customers already use. Fullsteam Pay keeps payments, invoices, and the customer relationship in the same industry workflow.</p>
               </header>
               <div class="panel__copy">
-                <p>One team owns it when something breaks, and the payment is part of the workflow the customer is already in — not a second system reconciled by hand.</p>
+                <p>When payments are built into the software, customers do not have to move between systems. They can accept online, in-person, and mobile payments inside the product. The payment flow stays close to the way each industry works.</p>
               </div>
 
               <div class="panel__block">
@@ -714,19 +716,19 @@ body.story-lightbox-open { overflow: hidden; }
                   <div class="compare__col">
                     <p class="compare__heading">Embedded in the software</p>
                     <ul>
-                      <li>One system of record: the payment, the invoice, and the customer live in the same place.</li>
-                      <li>One team to call when something goes wrong.</li>
-                      <li>Priced inside the software the business already pays for.</li>
-                      <li>The industry&rsquo;s own workflow — deposits, tabs, retainers — not a generic checkout.</li>
+                      <li>One system of record for the payment, invoice, and customer.</li>
+                      <li>One support path when something goes wrong.</li>
+                      
+                      <li>Payment flows shaped around the industry&rsquo;s workflow.</li>
                     </ul>
                   </div>
                   <div class="compare__col">
                     <p class="compare__heading">Bolted on beside it</p>
                     <ul>
-                      <li>The payment lives in a second system that has to be reconciled by hand.</li>
-                      <li>Processor and software vendor point at each other when it breaks.</li>
-                      <li>Another contract, another statement, another support queue.</li>
-                      <li>A generic checkout that the industry has to work around.</li>
+                      <li>A second system to reconcile.</li>
+                      
+                      <li>Another support queue and contract.</li>
+                      <li>A generic checkout the industry has to work around.</li>
                     </ul>
                   </div>
                 </div>
@@ -736,19 +738,19 @@ body.story-lightbox-open { overflow: hidden; }
                 <p class="kicker">Key stats</p>
                 <div class="stats">
                   <div class="stat">
-                    <p class="stat__val">$75B</p>
-                    <p class="stat__label">Sales processed</p>
-                    <p class="stat__note internal-note">Client-supplied · not a settled KPI</p>
+                    <p class="stat__val">$75B+</p>
+                    <p class="stat__label">Processed on Fullsteam Pay, cumulative</p>
+                    
                   </div>
                   <div class="stat">
                     <p class="stat__val">#28</p>
                     <p class="stat__label">U.S. merchant acquirer</p>
-                    <p class="stat__note internal-note">Client-supplied · unreconciled with KB</p>
+                    
                   </div>
                   <div class="stat">
                     <p class="stat__val">480M+</p>
-                    <p class="stat__label">Transactions</p>
-                    <p class="stat__note internal-note">Placeholder · publishability pending</p>
+                    <p class="stat__label">Transactions processed on Fullsteam Pay, cumulative</p>
+                    
                   </div>
                 </div>
               </div>
@@ -759,7 +761,7 @@ body.story-lightbox-open { overflow: hidden; }
                 </figure>
                 <div>
                   <h3 class="display display--m" style="font-size:clamp(20px,2vw,26px);max-width:20ch;">Hardware in the same story.</h3>
-                  <p class="panel__copy" style="margin-top:14px;">The counter, the terminal, the card in hand — how the embedded payment reaches the customer.</p>
+                  <p class="panel__copy" style="margin-top:14px;">The terminal is part of the same embedded payment experience, whether at the counter or in the field.</p>
                 </div>
               </div>
 
@@ -768,40 +770,41 @@ body.story-lightbox-open { overflow: hidden; }
             <article class="panel panel--placeholder" id="lending" data-slug="lending" hidden aria-labelledby="title-lending">
               <header class="panel__head">
                 <h2 class="display display--m panel__title" id="title-lending">Lending as an embedded offering.</h2>
-                <p class="lede panel__lede">Capital that sits inside the software — an offering, not a product sheet.</p>
+                <p class="lede panel__lede">Where it fits, merchant capital can sit inside the software customers already use.</p>
               </header>
-              <div class="panel__copy internal-note"><p>No rates, terms, or eligibility rules in this build.</p></div>
+              <div class="panel__copy"><p>Embedded access to capital gives the software business another way to support customers. It sits alongside the core product.</p></div>
               <div class="panel__block facts facts--4">
-                <div><span>Capital</span><p>Borrow against future transactions.</p></div>
-                <div class="internal-note"><span>Pays back</span><p>Structural label only. Detail unpublished.</p></div>
-                <div><span>Who it is for</span><p>The software businesses already here.</p></div>
-                <div class="internal-note"><span>Constraint</span><p>No rates, terms, or eligibility claims.</p></div>
+                <div><span>Capital</span><p>Merchant capital offered through the software relationship.</p></div>
+                
+                <div><span>Who it is for</span><p>Businesses already using Fullsteam software where the offering is available.</p></div>
+                
               </div>
-              <p class="placeholder-tag internal-note">Panel placeholder · content track</p>
+              
             </article>
 
             <article class="panel panel--placeholder" id="insurance" data-slug="insurance" hidden aria-labelledby="title-insurance">
               <header class="panel__head">
                 <h2 class="display display--m panel__title" id="title-insurance">Insurance embedded in the workflow.</h2>
-                <p class="lede panel__lede">Coverage that sits inside the software the business already runs, not in a separate storefront.</p>
+                <p class="lede panel__lede">Industry-specific insurance can sit inside the same software relationship. Customers do not have to start with a separate storefront.</p>
               </header>
+              <div class="panel__copy"><p>Where it fits, the offering can help customers find relevant coverage. It also gives the software business another way to serve existing customers.</p></div>
               <div class="panel__block facts">
-                <div class="internal-note"><span>What it covers</span><p>Coverage detail unpublished.</p></div>
-                <div><span>How it sits</span><p>Embedded, not a separate storefront.</p></div>
-                <div class="internal-note"><span>Proof</span><p>Generic until the client confirms a story.</p></div>
+                <div><span>How it sits</span><p>Embedded in the software experience.</p></div>
+                <div><span>Customer value</span><p>Coverage designed around industry needs.</p></div>
+                <div><span>Business value</span><p>Another way to serve the existing customer base.</p></div>
               </div>
-              <p class="placeholder-tag internal-note">Panel placeholder · content track</p>
+              
             </article>
 
             <article class="panel panel--placeholder" id="sales-marketing" data-slug="sales-marketing" hidden aria-labelledby="title-sales-marketing">
               <header class="panel__head">
                 <h2 class="display display--m panel__title" id="title-sales-marketing">Sales and marketing as an operational advantage.</h2>
-                <p class="lede panel__lede">The business keeps its name, customers, and team. Fullsteam adds reach — people who know the industry and campaigns written for one niche audience.</p>
+                <p class="lede panel__lede">Fullsteam adds sales and marketing expertise to help a software business reach the right buyers, launch new features, and grow adoption. The approach should fit the vertical, not force every business into the same model.</p>
               </header>
               <div class="panel__block use-grid">
-                <article><span>Sales</span><h4>Speaks the vertical</h4><p>Go-to-market that knows the buyers, the season, and how this industry buys.</p></article>
-                <article><span>Marketing</span><h4>Reaches the right audience</h4><p>Content and campaigns for one niche — real customer stories and local examples.</p></article>
-                <article><span>Cross-sell</span><h4>What the parent can sell in</h4><p>Payments, lending, and insurance to customers the software already serves.</p></article>
+                <article><span>Sales</span><h4>Speaks the vertical</h4><p>Support shaped around the buyers, timing, and sales motion of the industry.</p></article>
+                <article><span>Marketing</span><h4>Reaches the right audience</h4><p>Content and campaigns built around a specific market and real customer needs.</p></article>
+                <article><span>Cross-sell</span><h4>Extends the customer relationship</h4><p>Payments, lending, and insurance can add value for customers the software already serves.</p></article>
               </div>
               <div class="panel__block">
                 <figure class="frame--pending" role="img" aria-label="Sales and marketing team — photography pending">
@@ -811,23 +814,23 @@ body.story-lightbox-open { overflow: hidden; }
                 </figure>
               </div>
               <div class="panel__block facts facts--4">
-                <div><span>Reach</span><p>One sales and marketing organization across every business Fullsteam owns.</p></div>
-                <div><span>Scale</span><p>One go-to-market organization across eleven vertical software businesses.</p></div>
-                <div class="internal-note"><span>Proof</span><p>No pipeline, conversion, or growth-rate figures published.</p></div>
-                <div><span>Constraint</span><p>Never imply the business needed a new sales team to keep running.</p></div>
+                <div><span>Reach</span><p>Sales and marketing expertise available across the portfolio.</p></div>
+                <div><span>Scale</span><p>Support across 11 vertical software markets.</p></div>
+                <div><span>Approach</span><p>Strategies tailored to each vertical.</p></div>
+                
               </div>
-              <p class="placeholder-tag internal-note">Panel placeholder · content track</p>
+              
             </article>
 
             <article class="panel panel--placeholder" id="talent" data-slug="talent" hidden aria-labelledby="title-talent">
               <header class="panel__head">
                 <h2 class="display display--m panel__title" id="title-talent">Talent as an operational advantage.</h2>
-                <p class="lede panel__lede">The team that built the software stays and gains a much larger company behind it — hiring, back office, and career paths from Fullsteam; identity stays with the vertical.</p>
+                <p class="lede panel__lede">Fullsteam businesses can draw on a larger organization for hiring, career growth, and shared expertise. Teams gain more resources while keeping their focus on products and customers.</p>
               </header>
               <div class="panel__block use-grid">
-                <article><span>Hiring</span><h4>A deeper bench</h4><p>When the team needs to grow, it hires from a much larger pipeline.</p></article>
-                <article><span>Mobility</span><h4>A career that can move</h4><p>Move between software businesses Fullsteam owns without leaving the company.</p></article>
-                <article><span>Support</span><h4>Back office at group level</h4><p>Finance, legal, HR, and compliance handled centrally so the business stays focused.</p></article>
+                <article><span>Hiring</span><h4>A deeper bench</h4><p>Access to a broader talent network when a team needs to grow.</p></article>
+                <article><span>Mobility</span><h4>A career that can move</h4><p>Employees can explore new roles and industries across Fullsteam&rsquo;s business units.</p></article>
+                <article><span>Support</span><h4>Back office at group level</h4><p>Finance, legal, HR, and compliance support help teams focus on the work. So do shared technology and enterprise-grade cybersecurity.</p></article>
               </div>
               <div class="panel__block">
                 <figure class="frame--pending" role="img" aria-label="Fullsteam colleagues at work — photography pending">
@@ -837,32 +840,32 @@ body.story-lightbox-open { overflow: hidden; }
                 </figure>
               </div>
               <div class="panel__block facts facts--4">
-                <div><span>Scale</span><p>2,000+ colleagues across the portfolio.</p></div>
-                <div><span>Culture</span><p>A big company that doesn&rsquo;t operate like one — mostly remote, small-team autonomy.</p></div>
-                <div class="internal-note"><span>Proof</span><p>No attrition, hiring, or retention figures published.</p></div>
-                <div><span>Constraint</span><p>Never a story about replacing the team that came with the business.</p></div>
+                <div><span>Scale</span><p>2,000+ employees across Fullsteam companies.</p></div>
+                <div><span>Mobility</span><p>Career paths across 100+ business units.</p></div>
+                <div><span>Work style</span><p>Many roles are remote, with teams kept close to the work.</p></div>
+                <div><span>Support</span><p>Shared back-office expertise without a one-size-fits-all operating model.</p></div>
               </div>
               <p style="margin-top:24px"><a class="btn btn--sm" href="https://fullsteam.wd1.myworkdayjobs.com/External" target="_blank" rel="noopener noreferrer">See open roles</a></p>
-              <p class="placeholder-tag internal-note">Panel placeholder · content track</p>
+              
             </article>
 
             <article class="panel panel--placeholder" id="peer-community" data-slug="peer-community" hidden aria-labelledby="title-peer-community">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-peer-community">Peer community without a corporate playbook.</h2>
-                <p class="lede panel__lede">Fullsteam buys software where deep industry knowledge is the product — sharing patterns across the portfolio without forcing a different playbook on every business.</p>
+                <h2 class="display display--m panel__title" id="title-peer-community">A professional network without a corporate playbook.</h2>
+                <p class="lede panel__lede">Fullsteam connects founders, operators, and leaders across vertical software markets. Teams can share useful lessons without forcing the same answer on every business.</p>
               </header>
               <div class="panel__block use-grid">
-                <article><span>Industry knowledge</span><h4>Expertise stays with the software</h4><p>Workflows, regulations, and buyers in each niche stay inside the business.</p></article>
-                <article><span>Shared learnings</span><h4>Without homogenizing brands</h4><p>When a problem comes up in one vertical, share what worked elsewhere without changing culture.</p></article>
-                <article><span>Peer community</span><h4>Leaders learning from leaders</h4><p>Operators compare notes across software businesses — a community of practice, not a corporate playbook.</p></article>
+                <article><span>Industry knowledge</span><h4>Expertise stays close to the software</h4><p>Each business stays grounded in the workflows, rules, and buyers of its market.</p></article>
+                <article><span>Shared learnings</span><h4>Use what works elsewhere</h4><p>Teams can draw on useful patterns from other verticals, then adapt them to their own market.</p></article>
+                <article><span>Peer community</span><h4>Leaders learning from leaders</h4><p>Operators can compare notes with peers who face similar problems in other software businesses.</p></article>
               </div>
               <div class="panel__block facts facts--4">
-                <div><span>Focus</span><p>Software first — industry-specific, mission-critical.</p></div>
-                <div><span>Scale</span><p>Eleven vertical software businesses.</p></div>
-                <div class="internal-note"><span>Proof</span><p>No cross-vertical metrics published.</p></div>
-                <div><span>Constraint</span><p>Never a one-size-fits-all playbook. Each business keeps its identity.</p></div>
+                <div><span>Focus</span><p>Software first, industry-specific, and mission-critical.</p></div>
+                <div><span>Scale</span><p>11 vertical software markets.</p></div>
+                <div><span>Approach</span><p>Tailored support rather than a single operating playbook.</p></div>
+                <div><span>Network</span><p>Founders, operators, and experts sharing practical experience.</p></div>
               </div>
-              <p class="placeholder-tag internal-note">Panel placeholder · content track</p>
+              
             </article>
 
           </div>
@@ -876,9 +879,9 @@ body.story-lightbox-open { overflow: hidden; }
           <h2 class="display display--l faq__title" id="faq-title"><span class="faq__title-sans">Common<br>questions,</span> answered.</h2>
         </div>
         <div class="faq__list">
-          <details class="faq__item"><summary>Are Payments, Lending, and Insurance separate acquisitions?</summary><p class="faq__answer">No. They are embedded capabilities added to the software businesses we own, helping them grow without changing their core focus.</p></details>
-          <details class="faq__item"><summary>What about AI?</summary><p class="faq__answer">AI at Fullsteam focuses on practical use cases that leverage proprietary vertical data — applied where it helps the business, not as a standalone replacement story.</p></details>
-          <details class="faq__item"><summary>Do these replace what a vertical does?</summary><p class="faq__answer">No. They extend the system of record the industry already depends on.</p></details>
+          <details class="faq__item"><summary>Are Payments, Lending, and Insurance separate acquisitions?</summary><p class="faq__answer">No. They are embedded capabilities offered through Fullsteam software businesses where they fit. They can add value and create new revenue while the software stays at the center.</p></details>
+          <details class="faq__item"><summary>What about AI?</summary><p class="faq__answer">We focus on practical AI inside products and workflows. The goal is better software, a better customer experience, and more efficient work.</p></details>
+          <details class="faq__item"><summary>Do these replace what a vertical does?</summary><p class="faq__answer">No. Software remains the system of record. These capabilities and our operational expertise can simplify work, add value, and support growth.</p></details>
         </div>
       </div>
     </section>
