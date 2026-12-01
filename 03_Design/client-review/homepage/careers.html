@@ -325,27 +325,28 @@ body.menu-open { overflow: hidden; }
   gap: clamp(10px, 1.2vw, 14px);
 }
 
-/* Five testimonials: three across the top, two below, on a 6-column grid. */
-.voices-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0;
+/* Testimonials: a horizontal slider, three cards in view on desktop.
+   New quotes are added as more .voice-card articles; the section height does not change. */
+.voices-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
+.voices-track::-webkit-scrollbar { display: none; }
+.voices-track:focus-visible { outline: 2px solid var(--brand-ink, #0c1b21); outline-offset: 4px; }
 .voice-card {
-  grid-column: span 2;
+  flex: 0 0 calc(100% / 3);
+  scroll-snap-align: start;
   padding: 0 clamp(20px, 3vw, 34px);
   display: flex;
   flex-direction: column;
 }
-.voice-card:nth-child(3n+1) { padding-left: 0; }
-.voice-card:nth-child(3n) { padding-right: 0; }
+.voice-card:first-child { padding-left: 0; }
 .voice-card:last-child { padding-right: 0; }
-.voice-card:nth-child(2),
-.voice-card:nth-child(3),
-.voice-card:nth-child(5) { border-left: 1px solid rgba(0, 0, 0, .14); }
-.band--ink .voice-card:nth-child(2),
-.band--ink .voice-card:nth-child(3),
-.band--ink .voice-card:nth-child(5) { border-left-color: rgba(255, 255, 255, .16); }
+.voice-card + .voice-card { border-left: 1px solid rgba(0, 0, 0, .14); }
+.band--ink .voice-card + .voice-card { border-left-color: rgba(255, 255, 255, .16); }
+.voices-nav { justify-content: flex-end; margin-top: 28px; }
 .band--ink .voice-card__role { color: rgba(255, 255, 255, .55); }
 .band--ink .voice-card__attr { color: rgba(255, 255, 255, .62); }
 .band--ink .voice-card blockquote { color: rgba(255, 255, 255, .94); }
@@ -429,6 +430,13 @@ body.menu-open { overflow: hidden; }
 .posts__btn:hover:not(:disabled) { border-color: var(--ink); background: var(--surface); }
 .posts__btn:disabled { opacity: .32; cursor: default; }
 .posts__btn svg { width: 16px; height: 16px; }
+/* On dark bands: transparent circles with a light outline and white arrows. */
+.band--ink .posts__btn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .42);
+  color: #fff;
+}
+.band--ink .posts__btn:hover:not(:disabled) { border-color: #fff; background: rgba(255, 255, 255, .08); }
 .posts__scroller {
   display: flex; gap: 16px;
   overflow-x: auto;
@@ -555,15 +563,9 @@ body.menu-open { overflow: hidden; }
 }
 
 @media (max-width: 900px) {
-  .voices-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .voice-card { grid-column: auto; padding: 26px 0; }
-  .voice-card + .voice-card {
-    border-left: 0;
-    border-top: 1px solid rgba(0, 0, 0, .14);
-  }
-  .band--ink .voice-card + .voice-card { border-top-color: rgba(255, 255, 255, .16); }
-  .voice-card:first-child { padding-top: 0; }
-  .voice-card:last-child { padding-bottom: 0; }
+  .voice-card { flex-basis: 100%; padding: 0; }
+  .voice-card + .voice-card { border-left: 0; }
+  .voice-card:first-child { padding-left: 0; }
   .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .value-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .faq__head { position: static; max-width: none; }
@@ -822,7 +824,7 @@ body.menu-open { overflow: hidden; }
         <div class="band__head">
           <h2 class="display display--l" id="voices-title">People who work here.</h2>
         </div>
-        <div class="voices-grid">
+        <div class="voices-track" id="voicesTrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Employee testimonials, scrollable">
           <article class="voice-card">
             <blockquote><p>I&rsquo;ve had the opportunity to take on new challenges and advance professionally in a company that invests in its people. The culture here is rooted in excellence, professionalism, and collaboration across all departments. It&rsquo;s exciting to be part of a company at the forefront of SaaS and payments technology, delivering solutions that shape the future of the industries we serve.</p></blockquote>
             <p class="voice-card__attr">Tim McKee, Vertical President, BridalLive</p>
@@ -843,6 +845,14 @@ body.menu-open { overflow: hidden; }
             <blockquote><p>I&rsquo;ve liked working at Fullsteam because they really believe in investing in their employees, with a big focus on promoting from within. It&rsquo;s also been fun getting to come to work every day and solve unique challenges, in an environment where every team member and department wants each other to win and have successes just as much as they do.</p></blockquote>
             <p class="voice-card__attr">Taylor Straight, Senior Director Finance</p>
           </article>
+        </div>
+        <div class="posts__nav voices-nav">
+          <button class="posts__btn" id="voicesPrev" type="button" aria-label="Previous testimonials" aria-controls="voicesTrack" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <button class="posts__btn" id="voicesNext" type="button" aria-label="Next testimonials" aria-controls="voicesTrack">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -1221,6 +1231,35 @@ body.menu-open { overflow: hidden; }
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
     cards.forEach(function (el) { io.observe(el); });
+  })();
+  </script>
+  <script>
+  /* Testimonials slider: one card per step, arrow buttons, disabled at either end. */
+  (function () {
+    var track = document.getElementById("voicesTrack");
+    var prev = document.getElementById("voicesPrev");
+    var next = document.getElementById("voicesNext");
+    if (!track || !prev || !next) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function step() {
+      var card = track.querySelector(".voice-card");
+      return card ? card.getBoundingClientRect().width : 320;
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    }
+    prev.addEventListener("click", function () {
+      track.scrollBy({ left: -step(), behavior: reduce.matches ? "auto" : "smooth" });
+    });
+    next.addEventListener("click", function () {
+      track.scrollBy({ left: step(), behavior: reduce.matches ? "auto" : "smooth" });
+    });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   })();
   </script>
 </body>
