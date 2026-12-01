@@ -1585,3 +1585,26 @@ consolidated record is **KB §30**: current homepage copy, founders/client slide
 AI-card removal on Our Advantage, Vertical Software logo/stats spacing, interior payoff italics,
 and the exact commits (`39fefd1` build tip; `214c234` comment tooling). Do not infer the current
 build from the earlier entries in this file where they conflict.
+
+## 2026-12-01 — Figma homepage frame synced to the build
+
+`FS-Design` → page `✅ Design [WIP] 2` → frame **`home` (11946:1121)** was resynced to this
+page. The frame had stopped before `a54196e`, so the founders band still read **BridalLive** and
+carried no testimonial.
+
+**Changed**
+
+- **Founders** — the photo plate is the build's 688/640 crop at 687.5 wide, with the gold rule
+  at its base; a serif-italic quote, `Founders` eyebrow, and `Parking, Vicki Pero` attribution
+  (Instrument Sans + Instrument Serif italic) sit under the rule, arrows bottom-right. Section
+  988 → 1074.7 to match `#for-founders` (1074); copy column moved down 56px to the build's
+  position (378.8 from the section top).
+- **Close doors** — "Payments, AI, and how the companies grow." was hard-wrapped in two lines;
+  the text frame is 634 wide and reads on one line, as in the build.
+- LinkedIn, the close band and the footer reflowed with the taller band (auto-layout); page
+  6110.45 → 6197.15.
+
+**Not represented in the frame:** the slider's other three slides (the build now carries
+Vicki Pero · Nate Burns · Apurva Patel · John Lowry), the Axis B opening state (its own frame),
+and video standing in for the hero still. Those named quotes are the same placeholders the build
+ships — **OI-16 / KB §29.7** clearance still applies.

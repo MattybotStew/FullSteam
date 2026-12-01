@@ -3199,7 +3199,10 @@ cleared.
 
 Seven client-review pages: `index.html`, `vertical-software.html`, `our-advantage.html`,
 `our-story.html`, `careers.html`, `for-founders.html` (on-page label **Acquisitions**), and
-`contact.html`. Figma was not updated for the 2026-11-18 → 26 client notes.
+`contact.html`. Figma was not updated for the 2026-11-18 → 26 client notes. **Exception
+(2026-12-01):** the homepage frame `home` (`11946:1121`, page `✅ Design [WIP] 2`) was resynced
+to the build — founders testimonial block and the close-door line; interiors and the 2026-11-26
+Our Advantage changes are still not in Figma. Record: `design-notes.md` § 2026-12-01.
 
 ### 30.2 Homepage — current order and copy
 
@@ -3217,9 +3220,11 @@ Seven client-review pages: `index.html`, `vertical-software.html`, `our-advantag
    them.
 4. **Verticals** — “Essential software for key industries.” Five revenue-ordered cards
    (ERP, Wine, Transportation, Hospitality, Automotive) + “All verticals” cell.
-5. **Founders** — “Acquisition is just the first step” + **client slider** with three
-   placeholder slides labelled **BridalLive / Floranext / Commerce7**. Portraits and quotes are
-   placeholders pending client approval (clearance risk, §29.7 / OI-16).
+5. **Founders** — “Acquisition is just the first step” + **client slider** with **four** slides
+   (added `a54196e`, 2026-12-01): Parking / Vicki Pero · ERP / Nate Burns · Ground Widgets /
+   Apurva Patel · PIC / John Lowry, each with a serif-italic quote under a gold rule. Portraits
+   are the stand-in images; quotes and names are **placeholders pending clearance (§29.7 /
+   OI-16)**.
 6. **LinkedIn** — “Life here, as posted.” + five real posts + **See Careers**. The standalone
    strip heading was removed on 2026-11-25.
 7. **Close** — two inset **doors**, Our Advantage and Our Story (no single closing headline);
