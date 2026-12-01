@@ -382,7 +382,10 @@ body.story-lightbox-open { overflow: hidden; }
   background: var(--ink);
   margin-top: 18px;
 }
-.era:not(.era--current) { opacity: .38; }
+/* Inactive eras used opacity, which double-dimmed already-muted labels below
+   AA. Keep full opacity; quiet the name/rule with --muted (5.65:1 on paper). */
+.era:not(.era--current) .era__name { color: var(--muted); }
+.era:not(.era--current) .era__rule { background: var(--muted); }
 
 .chapters-main { min-width: 0; }
 

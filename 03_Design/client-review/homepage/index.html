@@ -83,7 +83,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('has-js');</script>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/design-notes.css?v=2026-11-27c">
   <style>
     /* ======================================================================
        Fullsteam — homepage-only tokens
@@ -1277,7 +1276,8 @@
       display: grid; grid-template-columns: minmax(0, 1fr) auto;
       gap: 32px; align-items: end;
     }
-    .close .index { color: rgba(255, 255, 255, .62); margin-bottom: 22px; }
+    /* .62 white on Bio Blue is 4.05:1 — fails AA. .72 clears (~5.0:1). */
+    .close .index { color: rgba(255, 255, 255, .72); margin-bottom: 22px; }
     .close .index b { color: #fff; }
     .close h2 { max-width: 17ch; }
     .close__actions {
@@ -1442,6 +1442,8 @@
       --focus: currentColor;
     }
     .dual-cta__block:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+    /* White on gold fails 1.4.11 (1.6:1). Ink clears AA on Advantage; white stays on Story. */
+    .dual-cta__block--advantage:focus-visible { outline-color: var(--brand-ink); }
     .dual-cta__copy {
       position: relative;
       isolation: isolate;
@@ -1514,7 +1516,7 @@
     .dual-cta__top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
       gap: 16px;
     }
     .dual-cta__title {
@@ -1528,13 +1530,13 @@
       flex: none;
       width: 22px;
       height: 22px;
-      margin-bottom: .08em;
       transition: transform .18s var(--e);
     }
     .dual-cta__block:hover .dual-cta__arrow,
     .dual-cta__block:focus-visible .dual-cta__arrow { transform: translateX(4px); }
     .dual-cta__lede {
-      max-width: 28ch;
+      max-width: none;
+      white-space: nowrap;
       margin: 0;
       font-size: clamp(16px, 1.3vw, 18px);
       line-height: 1.4;
@@ -1542,11 +1544,15 @@
     }
     .dual-cta__block--advantage .dual-cta__lede { color: var(--brand-ink); }
     .dual-cta__block--story .dual-cta__lede { color: rgba(255, 255, 255, .88); }
+    /* Gold on Bio Blue is 5.0:1 solid, but thin italic at 16–18px anti-aliases
+       below AA. Size it as large text (≥24px) so the payoff stays gold and clears. */
     .dual-cta__lede em {
       font-family: var(--serif);
       font-style: italic;
       font-weight: 400;
       letter-spacing: 0;
+      font-size: clamp(24px, 1.85vw, 28px);
+      line-height: 1;
       color: var(--gold);
     }
     @media (max-width: 800px) {
@@ -2552,6 +2558,5 @@
       root.querySelector('[data-next]').addEventListener('click', function () { show(i + 1); });
     })();
   </script>
-  <script src="assets/design-notes.js?v=2026-11-27c" defer></script>
 </body>
 </html>
