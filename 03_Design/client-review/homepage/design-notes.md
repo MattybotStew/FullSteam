@@ -1747,7 +1747,8 @@ Two throwaway hero rigs for choosing between the new 90s opening cuts. They are
   `.gitignore`; the 160 MB masters stay local (`…-master.mp4`, ignored, never
   committed — over GitHub's 100 MB limit). `pages.yml` stages both tests and both
   clips, and the portal cards go live with the next `main` deploy.
-- Portal: new **Opening video tests** section in the root `index.html`.
+- Portal: both tests sit in the **Visual Design** grid, side by side before the
+  variant-A card (moved up from a separate section, 2026-12-02).
 - Verified 1440 / 1280 / 1024 / 390 and 320: no horizontal overflow, three-line
   copy intact, video decodes and autoplays, menu opens with focus on the first
   link, reduced-motion pauses the clip and leaves the brand field as the poster.
