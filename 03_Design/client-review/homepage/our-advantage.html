@@ -259,6 +259,9 @@ body.story-lightbox-open { overflow: hidden; }
 .panel__copy { max-width: 52ch; color: var(--ink); }
 .panel__copy p + p { margin-top: 1em; }
 .panel__copy p:first-child { font-size: 1.125rem; line-height: 1.5; }
+/* The body copy sat flush against the lede (0px). Same 14–22 gap Vertical
+   Software uses between its title and copy. */
+.panel__head + .panel__copy { margin-top: clamp(14px, 1.6vw, 22px); }
 
 .panel__block {
   margin-top: clamp(28px, 3.4vw, 42px);
@@ -404,7 +407,7 @@ body.story-lightbox-open { overflow: hidden; }
   color: var(--muted);
   margin-bottom: 10px;
 }
-.use-grid h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; letter-spacing: -.01em; }
+.use-grid h4 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; letter-spacing: -.01em; }
 .use-grid p { font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
 
 .facts {
@@ -428,7 +431,7 @@ body.story-lightbox-open { overflow: hidden; }
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .facts p { font-size: var(--t-small); line-height: 1.4; }
 
@@ -554,7 +557,7 @@ body.story-lightbox-open { overflow: hidden; }
   line-height: 1.1;
 }
 .terminal__role {
-  margin-top: 6px;
+  margin-top: 8px;
   color: var(--muted);
   font-size: var(--t-small);
   line-height: 1.4;
