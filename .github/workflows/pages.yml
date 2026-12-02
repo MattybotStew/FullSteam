@@ -7,7 +7,9 @@ on:
 
 permissions:
   contents: read
-  actions: read      # deploy-pages lists this run's artifact
+  # read so deploy-pages can list this run's artifact; write so the job can
+  # drop older deployment artifacts (see the storage step below).
+  actions: write
   pages: write
   id-token: write
 
@@ -24,6 +26,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+
+      # Each deployment uploads a ~174MB `github-pages` artifact. The repo's
+      # artifact storage is 500MB, so three retained deployments fill it and
+      # deploy-pages then reports "Found 0 artifact(s)" even though the upload
+      # succeeded. Drop every earlier pages artifact before uploading this one,
+      # keeping peak usage at a single artifact.
+      - name: Free earlier deployment artifacts
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/artifacts" \
+            --jq '.artifacts[] | select(.name == "github-pages") | .id' |
+          while read -r id; do
+            [ -n "$id" ] || continue
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${id}" >/dev/null || true
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       # Build the site into an explicit allowlist instead of publishing the repo
       # root. `path: "."` served every tracked file, which put PROJECT_KNOWLEDGE_BASE.md
