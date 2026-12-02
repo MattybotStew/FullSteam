@@ -597,6 +597,11 @@ body.story-lightbox-open { overflow: hidden; }
   color: var(--muted);
 }
 
+/* Component grids (.facts, .use-grid, .stats, .split) carry their own 8px top
+   margin, which overrode the block's rule spacing on every tab except Payments.
+   The panel block owns the copy -> rule gap; Payments is the guide. */
+.panel .panel__block { margin-top: clamp(28px, 3.4vw, 42px); }
+
 .panel--placeholder .panel__lede { display: block; }
 .placeholder-tag {
   display: inline-block;
