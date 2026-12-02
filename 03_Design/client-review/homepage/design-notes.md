@@ -1608,3 +1608,50 @@ carried no testimonial.
 Vicki Pero · Nate Burns · Apurva Patel · John Lowry), the Axis B opening state (its own frame),
 and video standing in for the hero still. Those named quotes are the same placeholders the build
 ships — **OI-16 / KB §29.7** clearance still applies.
+
+## 2026-12-02 — founders headshot framing (Nate Burns)
+
+The `nate-burns.png` slide was overscaled: the shared `.client-slide__people` rule sizes every
+slide at `height: 176%`, which suits the stand-in **cutouts** but zoomed the real headshot to a
+face crop that lost the torso.
+
+**Target:** Figma node **`11982:2` → `11982:9`** (the founders photo plate, 687×638). Its image
+fill crops the transparent-padded PNG so the head sits ~1.7% below the plate top and the belt
+meets the gold rule.
+
+**Changed (build only):** added `.client-slide__people--headshot` (scoped
+`.client-slide .client-slide__people--headshot`, so the ≤900px `height: 176%` rescue does not win
+on specificity) and applied it to the Nate slide. Values measured from the Figma node at 688 wide:
+`top: -17.8%`, `left: 11.3%`, `height: 117.3%`, `right: auto`. Stand-in slides are untouched.
+Asset query bumped `?v=3` → `?v=4`.
+
+Verified at 1440 / 1280 / 1024 / 390: head-to-plate gap and belt-at-rule match the Figma crop; no
+horizontal overflow added (320 still overflows from the hero fallback + vertical-panel clouds +
+LinkedIn rail, pre-existing). The ≤900px frame keeps the desktop proportions — a 145% mobile bump
+clipped the crown, so it was reverted.
+
+**Same day — testimonial quote upsized.** `.client-slide__quote` goes from
+`clamp(17px, 1.7cqi, 22px)` / 1.35 to **`clamp(19px, 2.19cqi, 28px)`** / 1.3, letter-spacing
+−0.012em. Applies to all four quotes so the slider stays consistent. The longest quote (Vicki
+Pero) now runs three lines at 1440 and pushes the absolutely positioned media close to the
+section edge, so `.founders` bottom padding’s cap rose 140 → **172px** (`11vw` still governs to
+≈1564px). Gaps under the media at 1440: 78px for 2-line quotes, 28px for the 3-line one; 1280
+and 1024 stay positive (79 / 34 minimum). Re-verified 1440 / 1280 / 1024 / 390.
+
+**Same day — attribution moved onto the photograph.** `Founders / ERP, Nate Burns` is no
+longer a row under the image; it is now a **glass badge inside `.founders__frame`**
+(`.client-slide__badge`, bottom-left, 20px inset — 12px ≤900, above the gold rule). Each
+`.client-slide` carries its own badge so the name swaps with the photo; the quote row keeps
+only the quote plus the prev/next arrows.
+
+- Plate: **solid white** (`#fff`, no border, no blur) with `--ink` type — the badge is the one
+  paper element sitting on the dark photo band, so it reads as a caption card. Sharp corners
+  (no pill — the photo plate and gold rule are square).
+- Type at 1440: `Founders` 12px sans in `rgba(12,27,33,.62)`, `ERP,` 30px sans 500 in `--ink`,
+  name in the serif italic 21px. Padding 14/20/15. ≤900: 10 / 19 / 14px, padding 10/14/11, so
+  the badge does not swallow the shorter mobile photo.
+  (`.client-slide__eyebrow` / `__business` / `__person` now live only inside the badge; the old
+  grid rows and `.client-slide__meta` were removed.)
+- ≤900 the label stacks: quote, then arrows right-aligned below it.
+- Verified 1440 / 1280 / 1024 / 390 across all four slides; no horizontal overflow, badge
+  toggles with its slide (inside `.client-slide`, so no extra JS).
