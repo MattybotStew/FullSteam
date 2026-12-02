@@ -1785,3 +1785,42 @@ wordmark rose ~60px off the bottom edge, clearing the ~30px bottom crop that
 `cover` takes on a 1512×790 viewport, so the reverted full-bleed framing is
 safe again. The page points at `hero-morning-v3-2.mp4?v=3` to bust the Pages
 cache; the transcode is CRF 23, audio dropped, ~25 MB.
+
+## 2026-12-02 — Figma `home` founders section resynced (11946:1282)
+
+The section inside the `home` frame on page `✅ Design [WIP] 2` was still the 2026-12-01 state
+(1280 grid, 688/640 plate, Vicki attribution under the rule). It now matches the build:
+
+- **Grid 1280 → 1150**, centred in the 1440 section (x 145), height 660. Glow repositioned to the
+  new grid percentages.
+- **Plate 688/640 → 615.5 × 501 (688/560)**; portrait box 508.8 × 784.8 at (72.8, 54.7) — the
+  build's 0.89 × 176% bottom-anchored crop, clipped by the plate at the gold rule.
+- **Badge** `Attribution badge` (white, 194 × 76, padding 14/20/15, gap 7) at (20, 405) on the
+  plate: `Founders` 12px `rgba(12,27,33,.62)`, `Nate Burns, ERP` — 24.7 Instrument Sans Medium
+  with `ERP` in Instrument Serif Italic 17.8.
+- **Row under the rule** is now quote + arrows only (old `Meta` removed): quote 495.5 wide at
+  25.185/32.74 (3 lines), arrows bottom-right, 24px gap.
+- **Copy** column repositioned and re-set: h2 66.8/64.05, body 19.32/29.95, CTA at y 274.
+- **Section height 1074.7 → 914**; the `Main` vertical auto-layout reflowed the page
+  (5608.9 total), no overlaps.
+
+The photo is still the bridal stand-in — the client is replacing the portraits. The badge text
+is the build's default slide (Nate Burns, ERP).
+
+## 2026-12-02 — Panel spacing: subheads and paragraphs
+
+Spacing audit across the tabbed pages found the body copy sitting flush against the panel lede
+on Our Advantage (`lede → copy` measured **0px** — title → lede was 14, so the lede and the
+first paragraph read as one block).
+
+- **Our Advantage:** `.panel__head + .panel__copy { margin-top: clamp(14px, 1.6vw, 22px) }` —
+  the same 14–22 gap Vertical Software already uses between its title and copy
+  (`.panel__intro` grid gap). Payments / Lending / Insurance all pick it up; panels whose first
+  block is a `.panel__block` (Sales, Talent, Peer Community, AI) already had the block rhythm.
+- **Subhead → paragraph:** `.use-grid h4` and `.facts span` label gaps 8 → **10px**;
+  `.terminal__role` 6 → **8px**. Paragraph-to-paragraph stays `1em`, kicker → content 14px.
+- **Vertical Software:** no change needed — every panel is title → copy at 22px with no lede,
+  and `p + p` is already 1em. Verified all 11 panels.
+
+Checked at 1440 and 390 across Payments, Lending, Sales & Marketing, Hospitality and Weddings:
+no overflow, gaps read as title 14 lede, 22 copy on desktop and 14 on mobile.
