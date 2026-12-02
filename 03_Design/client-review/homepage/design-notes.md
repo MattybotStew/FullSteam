@@ -1751,11 +1751,3 @@ Two throwaway hero rigs for choosing between the new 90s opening cuts. They are
 - Verified 1440 / 1280 / 1024 / 390 and 320: no horizontal overflow, three-line
   copy intact, video decodes and autoplays, menu opens with focus on the first
   link, reduced-motion pauses the clip and leaves the brand field as the poster.
-
-**Framing fix (2026-12-02).** The cuts carry business-unit logos near the bottom
-edge. `object-fit: cover` scales a 16:9 source by width on any viewport wider
-than 16:9 (e.g. 1512×790), cropping ~30px off the top *and bottom* and bringing
-the logos to the edge. Under `(min-aspect-ratio: 16 / 9)` the test rigs now
-letterbox (`object-fit: contain`) on flat brand ink, so the whole frame is
-always visible; narrower viewports keep `cover` because they crop the sides,
-never the bottom. Stylesheet link carries `?v=2` to bust the Pages cache.
