@@ -1819,8 +1819,15 @@ first paragraph read as one block).
   block is a `.panel__block` (Sales, Talent, Peer Community, AI) already had the block rhythm.
 - **Subhead → paragraph:** `.use-grid h4` and `.facts span` label gaps 8 → **10px**;
   `.terminal__role` 6 → **8px**. Paragraph-to-paragraph stays `1em`, kicker → content 14px.
+- **Copy → stroke (later same day):** `.facts`, `.use-grid`, `.stats` and `.split` each carry
+  `margin-top: 8px`, which overrode the block's rule spacing on every tab except Payments —
+  Lending/Insurance/Talent/Peer/Sales had the hairline sitting **8px** under the copy while
+  Payments had **42px**. Added `.panel .panel__block { margin-top: clamp(28px, 3.4vw, 42px) }`
+  so the block owns the gap: now **42px copy → rule, 36px rule → content** on every tab at
+  1440, 28/24 at 390. Payments is the guide.
 - **Vertical Software:** no change needed — every panel is title → copy at 22px with no lede,
-  and `p + p` is already 1em. Verified all 11 panels.
+  `p + p` is 1em, and the block rhythm is a consistent 42px body → next block. Verified all
+  11 panels.
 
 Checked at 1440 and 390 across Payments, Lending, Sales & Marketing, Hospitality and Weddings:
 no overflow, gaps read as title 14 lede, 22 copy on desktop and 14 on mobile.
