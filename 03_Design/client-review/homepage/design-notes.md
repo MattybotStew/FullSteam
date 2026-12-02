@@ -1751,3 +1751,13 @@ Two throwaway hero rigs for choosing between the new 90s opening cuts. They are
 - Verified 1440 / 1280 / 1024 / 390 and 320: no horizontal overflow, three-line
   copy intact, video decodes and autoplays, menu opens with focus on the first
   link, reduced-motion pauses the clip and leaves the brand field as the poster.
+
+**Rev b of the v3.2 clip (2026-12-02).** Client re-export
+`fullsteam_hero_90s_morning_v3_2b.mp4`: the same 87.5s cut with the business-unit
+logos lifted inside the frame. Only the logo burn-ins changed — the picture is
+otherwise frame-identical, verified by aligning the old and new frames (MAD 0.8
+at zero shift) and bounding the diff to the logo area. In the shopVox shot the
+wordmark rose ~60px off the bottom edge, clearing the ~30px bottom crop that
+`cover` takes on a 1512×790 viewport, so the reverted full-bleed framing is
+safe again. The page points at `hero-morning-v3-2.mp4?v=3` to bust the Pages
+cache; the transcode is CRF 23, audio dropped, ~25 MB.
