@@ -871,10 +871,15 @@
       background: var(--brand-ink);
       color: #fff;
       --focus: #fff;
-      /* Bottom padding leaves room for the tallest slider quote (3 lines at the
-         28px cap); the absolutely positioned media does not drive grid height. */
-      padding: clamp(72px, 8vw, 114px) 0 clamp(96px, 11vw, 172px);
+      /* The plate is in flow now, so the section already grows with the tallest
+         quote; this is just the visual bottom rhythm. */
+      padding: clamp(72px, 8vw, 114px) 0 clamp(96px, 11vw, 140px);
       overflow: hidden;
+    }
+    /* ~10% narrower than the page wrap (1150 vs 1280): the copy and the plate
+       sit tighter, and the cqi type scales down with the container. */
+    .founders > .wrap {
+      width: min(1150px, 100% - (2 * var(--gutter)));
     }
     /* 1280×760 stage from the Figma section (11905:2). Copy is centered in
        the left half; the portrait is a top-aligned crop with a gold rule
@@ -883,7 +888,9 @@
       position: relative;
       display: flex;
       align-items: center;
-      min-height: clamp(620px, 64vw, 820px);
+      /* The 688/560 plate is ~640 tall with its label; the old 820px stage left
+         ~90px of air above and below it. Let the media set the height. */
+      min-height: clamp(520px, 46vw, 660px);
       container-type: inline-size;
     }
     .founders__grid::before {
@@ -933,13 +940,16 @@
     }
     .founders__cta { margin: 28px 0 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .founders__media {
-      position: absolute;
-      left: 46.81%;
-      top: 6%;
+      /* In flow so the grid's align-items:center centres the plate against the
+         copy block; it previously sat absolutely at top:6%, which left its
+         centre ~30px below the copy's. margin-left:auto pins it right. */
+      position: relative;
+      left: auto;
+      top: auto;
       width: 53.71%;
       height: auto;
       max-height: none;
-      margin: 0;
+      margin: 0 0 0 auto;
       display: flex;
       flex-direction: column;
       overflow: visible;
@@ -951,7 +961,10 @@
       position: relative;
       flex: none;
       width: 100%;
-      aspect-ratio: 688 / 640;
+      /* Was 688/640. With every portrait scaled 0.7 and pinned to the rule, the
+         top ~30% of the 640 plate was empty on every slide; the shorter plate
+         keeps the same proportions in less dead height. */
+      aspect-ratio: 688 / 560;
       overflow: hidden;
       border-bottom: 1px solid var(--gold);
       background: transparent;
@@ -976,7 +989,23 @@
        cutout used for the stand-in cutouts overscales them. This framing matches
        the Figma founders frame (688x638): head at the top of the plate, belt at
        the gold rule. Measured from node 11982:9, 2026-12-02. */
+    /* Every portrait is scaled 30% toward the gold rule by this wrapper, so the
+       people shrink and stay bottom-aligned in every slide — the headshot's
+       belt and the stand-ins' cut both land on the rule, just smaller. Put the
+       base crop on the <img>, the 30% here, so the two never fight. */
+    .client-slide__shot {
+      position: absolute;
+      inset: 0;
+      /* .89 of the 688/560 plate ≈ the previous absolute size on the 688/640
+         plate (0.7 × 117.3% × 640), so the people didn't change size when the
+         plate got shorter — their heads just moved up with it. */
+      transform: scale(.89);
+      transform-origin: 50% 100%;
+      pointer-events: none;
+    }
     .client-slide .client-slide__people--headshot {
+      /* Figma framing: the plate's bottom edge (mid-belt) sits on the rule
+         before the 30% scale above brings it in. */
       top: -17.8%;
       right: auto;
       left: 11.3%;
@@ -1945,28 +1974,28 @@
           <figure class="founders__media r" style="--d:110ms">
             <div class="founders__frame">
               <div class="client-slide is-active">
-                <img class="client-slide__people client-slide__people--headshot" src="assets/img/clients/nate-burns.png?v=4" alt="" width="664" height="1024">
+                <div class="client-slide__shot"><img class="client-slide__people client-slide__people--headshot" src="assets/img/clients/nate-burns.png?v=4" alt="" width="664" height="1024"></div>
                 <div class="client-slide__badge">
                   <span class="client-slide__eyebrow">Founders</span>
                   <span class="client-slide__business">Nate Burns, <span class="client-slide__person">ERP</span></span>
                 </div>
               </div>
               <div class="client-slide">
-                <img class="client-slide__people" src="assets/img/clients/standin-bridal.png?v=9" alt="" width="664" height="1024">
+                <div class="client-slide__shot"><img class="client-slide__people" src="assets/img/clients/standin-bridal.png?v=9" alt="" width="664" height="1024"></div>
                 <div class="client-slide__badge">
                   <span class="client-slide__eyebrow">Founders</span>
                   <span class="client-slide__business">Vicki Pero, <span class="client-slide__person">Parking</span></span>
                 </div>
               </div>
               <div class="client-slide">
-                <img class="client-slide__people" src="assets/img/clients/standin-wine.png?v=9" alt="" width="550" height="997">
+                <div class="client-slide__shot"><img class="client-slide__people" src="assets/img/clients/standin-wine.png?v=9" alt="" width="550" height="997"></div>
                 <div class="client-slide__badge">
                   <span class="client-slide__eyebrow">Founders</span>
                   <span class="client-slide__business">Apurva Patel, <span class="client-slide__person">Ground Widgets</span></span>
                 </div>
               </div>
               <div class="client-slide">
-                <img class="client-slide__people" src="assets/img/clients/standin-bridal.png?v=9" alt="" width="664" height="1024">
+                <div class="client-slide__shot"><img class="client-slide__people" src="assets/img/clients/standin-bridal.png?v=9" alt="" width="664" height="1024"></div>
                 <div class="client-slide__badge">
                   <span class="client-slide__eyebrow">Founders</span>
                   <span class="client-slide__business">John Lowry, <span class="client-slide__person">PIC</span></span>
