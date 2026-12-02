@@ -432,6 +432,168 @@ body.story-lightbox-open { overflow: hidden; }
 }
 .facts p { font-size: var(--t-small); line-height: 1.4; }
 
+/* ── Terminals (2026-12-02) ──────────────────────────────────────────────
+   One card component in a horizontal rail that shows 3½ cards, with a count
+   and prev/next. Not tabs: the Our Advantage sidebar is the only tab layer.
+   Field mapping for the Duda collection lives in design-notes.md; every
+   value below is one record field: name · form factor · role · image ·
+   three capabilities · spec chips. */
+.terminals__title { max-width: 22ch; margin-bottom: 12px; }
+.terminals__intro {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+.terminals__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: clamp(26px, 3vw, 38px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.terminals__count {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.terminals__nav { display: flex; gap: 8px; flex: none; }
+.terminals__btn {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-content: center;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.terminals__btn:hover { border-color: var(--ink); }
+.terminals__btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.terminals__btn[disabled] { opacity: .32; cursor: default; }
+.terminals__viewport {
+  position: relative;
+  margin-top: 26px;
+}
+/* Paper fade over the partial card so the cut reads as "more to the right"
+   rather than a clipped card. The panel is white, so a paper gradient is
+   enough and it fades out at the end of the rail (script toggles .is-end). */
+.terminals__viewport::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(36px, 6vw, 72px);
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--paper));
+  pointer-events: none;
+  transition: opacity .18s linear;
+}
+.terminals__viewport.is-end::after { opacity: 0; }
+.terminals__rail {
+  --g: clamp(16px, 2vw, 26px);
+  display: flex;
+  gap: var(--g);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scroll-padding-inline-start: 0;
+}
+.terminals__rail::-webkit-scrollbar { display: none; }
+.terminals__rail:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+.terminal {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 calc((100% - 3 * var(--g)) / 3.5);
+  scroll-snap-align: start;
+}
+.terminal__factor {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.terminal__media {
+  --pad: clamp(16px, 2vw, 26px);
+  position: relative;
+  margin: 0 0 18px;
+  padding: var(--pad);
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+/* The figure owns the square box; the render is absolutely placed inside its
+   padding so the intrinsic image height can't stretch the tile — every card
+   in a band keeps the same media height. */
+.terminal__media img {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  width: calc(100% - var(--pad) * 2);
+  height: calc(100% - var(--pad) * 2);
+  object-fit: contain;
+}
+.terminal__name {
+  font-family: var(--sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.1;
+}
+.terminal__role {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+.terminal__caps {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.terminal__caps li {
+  position: relative;
+  padding-left: 18px;
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+.terminal__caps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 8px;
+  height: 1px;
+  background: var(--brand);
+}
+.terminal__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin: auto 0 0;
+  padding-top: 16px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .panel--placeholder .panel__lede { display: block; }
 .placeholder-tag {
   display: inline-block;
@@ -520,6 +682,8 @@ body.story-lightbox-open { overflow: hidden; }
   .compare { grid-template-columns: 1fr; }
   .compare__col + .compare__col { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 24px; }
   .stats, .facts, .facts--4, .use-grid, .split { grid-template-columns: 1fr; }
+  /* 2½ cards visible once the rail goes horizontal */
+  .terminal { flex-basis: calc((100% - 2 * var(--g)) / 2.4); }
   .stat { border-right: 0; border-bottom: 1px solid var(--line); padding-left: 0 !important; }
   .stat:last-child { border-bottom: 0; }
   .faq__head { position: static; }
@@ -529,6 +693,16 @@ body.story-lightbox-open { overflow: hidden; }
 @media (max-width: 860px) {
   .footer__top { grid-template-columns: 1fr 1fr; gap: 34px 24px; }
   .footer__brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  /* one card with a narrow peek of the next — enough to read as a rail,
+     not enough to slice a paragraph in half */
+  .terminal { flex-basis: calc((100% - 1 * var(--g)) / 1.08); }
+  .terminals__count { font-size: 10px; letter-spacing: .08em; }
+  /* the mobile peek is only ~25px, so softening it would erase it —
+     keep the crisp sliver of the next card */
+  .terminals__viewport::after { display: none; }
 }
 
 @media (max-width: 600px) {
@@ -755,13 +929,132 @@ body.story-lightbox-open { overflow: hidden; }
                 </div>
               </div>
 
-              <div class="panel__block split">
-                <figure class="frame-photo" style="margin:0;">
-                  <img src="assets/img/payments-hardware.jpg" alt="A hand taking a card payment on a point-of-sale terminal in a salon" width="1200" height="900" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:4px;">
-                </figure>
-                <div>
-                  <h3 class="display display--m" style="font-size:clamp(20px,2vw,26px);max-width:20ch;">Hardware in the same story.</h3>
-                  <p class="panel__copy" style="margin-top:14px;">The terminal is part of the same embedded payment experience, whether at the counter or in the field.</p>
+              <div class="panel__block terminals">
+                <p class="kicker">Terminals</p>
+                <h3 class="display display--m terminals__title">One platform, every form factor.</h3>
+                <p class="terminals__intro">Every terminal runs the same Fullsteam Terminal experience and is managed centrally through Payments Dashboard &amp; PAXSTORE.</p>
+
+                <div class="terminals__bar">
+                  <p class="terminals__count"><span id="terminalsRange">1&ndash;3</span> of 7 terminals</p>
+                  <div class="terminals__nav">
+                    <button class="terminals__btn" type="button" data-term-prev aria-label="Previous terminals" aria-controls="terminalsRail">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+                    </button>
+                    <button class="terminals__btn" type="button" data-term-next aria-label="Next terminals" aria-controls="terminalsRail">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="terminals__viewport">
+                <div class="terminals__rail" id="terminalsRail" role="region" aria-label="Terminal line-up" tabindex="0">
+
+                  <article class="terminal">
+                    <p class="terminal__factor">Handheld &amp; mobile</p>
+                    <figure class="terminal__media">
+                      <img src="assets/img/terminals/a6630.jpg" alt="PAX A6630 handheld payment device" width="827" height="1200" loading="lazy" decoding="async">
+                    </figure>
+                    <h4 class="terminal__name">A6630</h4>
+                    <p class="terminal__role">Slim handheld with integrated scanner</p>
+                    <ul class="terminal__caps">
+                      <li>Checkout beyond the counter, with battery, Wi-Fi and cellular.</li>
+                      <li>Scan barcodes and QR codes on the same device.</li>
+                      <li>6.5-inch touchscreen for payment prompts and apps.</li>
+                    </ul>
+                    <p class="terminal__specs"><span>Android 12</span><span>6.5&quot; screen</span><span>Wi-Fi &middot; BT &middot; Cellular</span></p>
+                  </article>
+
+                  <article class="terminal">
+                    <p class="terminal__factor">Handheld &amp; mobile</p>
+                    <figure class="terminal__media">
+                      <img src="assets/img/terminals/a920-pro.jpg" alt="PAX A920 Pro mobile payment terminal with printer" width="671" height="1200" loading="lazy" decoding="async">
+                    </figure>
+                    <h4 class="terminal__name">A920 Pro</h4>
+                    <p class="terminal__role">Mobile terminal with integrated printer</p>
+                    <ul class="terminal__caps">
+                      <li>Bring payment to the customer with battery, Wi-Fi and cellular.</li>
+                      <li>Print receipts on the spot with the built-in thermal printer.</li>
+                      <li>6.56-inch touchscreen for prompts, tipping and signatures.</li>
+                    </ul>
+                    <p class="terminal__specs"><span>Android 14</span><span>6.56&quot; touchscreen</span><span>Printer</span></p>
+                  </article>
+
+                  <article class="terminal">
+                    <p class="terminal__factor">Handheld &amp; mobile</p>
+                    <figure class="terminal__media">
+                      <img src="assets/img/terminals/m11.jpg" alt="PAX M11 rugged mobile payment tablet" width="1053" height="777" loading="lazy" decoding="async">
+                    </figure>
+                    <h4 class="terminal__name">M11</h4>
+                    <p class="terminal__role">Rugged mobile tablet, hot-swap battery</p>
+                    <ul class="terminal__caps">
+                      <li>10.95-inch screen for POS apps away from the workstation.</li>
+                      <li>Swap the battery without shutting the tablet down.</li>
+                      <li>IP65 dust and water resistance, 1.5-meter drop rating.</li>
+                    </ul>
+                    <p class="terminal__specs"><span>Android 15</span><span>10.95&quot; display</span><span>Hot-swap battery</span></p>
+                  </article>
+
+                  <article class="terminal">
+                    <p class="terminal__factor">Countertop</p>
+                    <figure class="terminal__media">
+                      <img src="assets/img/terminals/a35.jpg" alt="PAX A35 countertop payment device" width="1200" height="976" loading="lazy" decoding="async">
+                    </figure>
+                    <h4 class="terminal__name">A35</h4>
+                    <p class="terminal__role">Tethered, customer-facing payment device</p>
+                    <ul class="terminal__caps">
+                      <li>Staff start payment from the POS; customers finish on the A35.</li>
+                      <li>4-inch touchscreen plus a physical keypad for PIN entry.</li>
+                      <li>Ethernet, USB and Wi-Fi to fit the register setup.</li>
+                    </ul>
+                    <p class="terminal__specs"><span>Android 10</span><span>4&quot; touchscreen</span><span>Physical PIN pad</span></p>
+                  </article>
+
+                  <article class="terminal">
+                    <p class="terminal__factor">Countertop</p>
+                    <figure class="terminal__media">
+                      <img src="assets/img/terminals/a3700.jpg" alt="PAX A3700 Elys payment tablet" width="346" height="367" loading="lazy" decoding="async">
+                    </figure>
+                    <h4 class="terminal__name">A3700</h4>
+                    <p class="terminal__role">Elys payment tablet, docked or mobile</p>
+                    <ul class="terminal__caps">
+                      <li>Customers get their own payment screen beside the workstation.</li>
+                      <li>Magnetic docking and a battery for counter or mobile use.</li>
+                      <li>On-screen PIN, tipping and signatures.</li>
+                    </ul>
+                    <p class="terminal__specs"><span>Android 11</span><span>7&quot; display</span><span>PIN on glass</span></p>
+                  </article>
+
+                  <article class="terminal">
+                    <p class="terminal__factor">Countertop</p>
+                    <figure class="terminal__media">
+                      <img src="assets/img/terminals/elys-station-14.jpg" alt="PAX Elys Station 14 countertop workstation" width="481" height="383" loading="lazy" decoding="async">
+                    </figure>
+                    <h4 class="terminal__name">Elys Station 14</h4>
+                    <p class="terminal__role">Countertop workstation for POS software</p>
+                    <ul class="terminal__caps">
+                      <li>14-inch full-HD merchant screen for the POS and checkout.</li>
+                      <li>Pairs with the A3700 for staff- and customer-facing screens.</li>
+                      <li>Connects printers and cash drawers as a checkout hub.</li>
+                    </ul>
+                    <p class="terminal__specs"><span>Android 11</span><span>14&quot; full HD</span><span>Pairs with A3700</span></p>
+                  </article>
+
+                  <article class="terminal">
+                    <p class="terminal__factor">Unattended</p>
+                    <figure class="terminal__media">
+                      <img src="assets/img/terminals/im30.jpg" alt="PAX IM30 unattended payment terminal" width="804" height="1200" loading="lazy" decoding="async">
+                    </figure>
+                    <h4 class="terminal__name">IM30</h4>
+                    <p class="terminal__role">Weather-resistant terminal for kiosks</p>
+                    <ul class="terminal__caps">
+                      <li>Self-service chip, contactless and magnetic-stripe payment.</li>
+                      <li>5-inch touchscreen guides customers through checkout.</li>
+                      <li>IP65 and IK08 ratings for exposed, unattended settings.</li>
+                    </ul>
+                    <p class="terminal__specs"><span>Android 10</span><span>5&quot; screen</span><span>IP65 &middot; QR reader</span></p>
+                  </article>
+
+                </div>
                 </div>
               </div>
 
@@ -1117,6 +1410,57 @@ body.story-lightbox-open { overflow: hidden; }
     });
   });
 })();
+  </script>
+  <script>
+  /* Terminals rail: prev/next step one card; the count reports the fully
+     visible range. No state beyond scrollLeft, so the collection list in Duda
+     only needs the same two controls wired to the scroller. */
+  (function () {
+    var rail = document.getElementById('terminalsRail');
+    if (!rail) return;
+    var prev = document.querySelector('[data-term-prev]');
+    var next = document.querySelector('[data-term-next]');
+    var range = document.getElementById('terminalsRange');
+    var cards = Array.prototype.slice.call(rail.querySelectorAll('.terminal'));
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!prev || !next || !range || !cards.length) return;
+
+    function gap() {
+      return parseFloat(getComputedStyle(rail).columnGap) || 0;
+    }
+    function step() {
+      return cards[0].getBoundingClientRect().width + gap();
+    }
+    function update() {
+      var s = step();
+      var full = Math.max(1, Math.floor((rail.clientWidth + gap()) / s));
+      var max = rail.scrollWidth - rail.clientWidth;
+      var start = Math.min(cards.length, Math.round(rail.scrollLeft / s) + 1);
+      /* the end position can stop mid-card, so report the last full window
+         rather than a window that starts on a sliver */
+      if (rail.scrollLeft >= max - 2) start = Math.max(1, cards.length - full + 1);
+      var end = Math.min(cards.length, start + full - 1);
+      range.textContent = start === end ? String(start) : start + '\u2013' + end;
+      prev.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollLeft >= max - 2;
+      var viewport = rail.parentElement;
+      if (viewport) viewport.classList.toggle('is-end', rail.scrollLeft >= max - 2);
+    }
+    prev.addEventListener('click', function () {
+      rail.scrollBy({ left: -step(), behavior: reduce.matches ? 'auto' : 'smooth' });
+    });
+    next.addEventListener('click', function () {
+      rail.scrollBy({ left: step(), behavior: reduce.matches ? 'auto' : 'smooth' });
+    });
+    rail.addEventListener('scroll', update, { passive: true });
+    /* keyboard users can page the rail once it has focus */
+    rail.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+    });
+    window.addEventListener('resize', update);
+    update();
+  })();
   </script>
 </body>
 </html>

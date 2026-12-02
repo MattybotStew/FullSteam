@@ -1657,3 +1657,76 @@ only the quote plus the prev/next arrows.
 - ≤900 the label stacks: quote, then arrows right-aligned below it.
 - Verified 1440 / 1280 / 1024 / 390 across all four slides; no horizontal overflow, badge
   toggles with its slide (inside `.client-slide`, so no extra JS).
+
+**Same day — Figma section 11982:2 updated to match.** The founders section frame on
+`🏞 Cover` now carries the same treatment, so the design and the build agree before the
+portraits are replaced:
+
+- New **`Attribution badge`** auto-layout inside photo frame `11982:7` at (20, 540.5),
+  211×79, solid white, padding 14/20/15, gap 7. Text: `Founders` (Instrument Sans Medium 12,
+  62% ink) and `Nate Burns, ERP` — name in Instrument Sans Medium 27.52 with `ERP` in
+  Instrument Serif Italic 19.84.
+- The below-rule row lost its eyebrow/business (nodes `11982:13`, `11982:15`/`11982:16`
+  removed with the old `Meta`); `11982:10` is now a horizontal auto-layout — quote 567 wide at
+  bottom-left, arrows at bottom-right. Quote is Nate's, Instrument Serif Italic 28/36.4.
+- Figure `11982:6` reflowed 851.5 → **779.5** (plate 639.5 + label 140). Photos are still the
+  stand-ins; client will replace them.
+
+## 2026-12-02 — Our Advantage · Payments: Terminals rail
+
+Built from the client's **Fullsteam Terminal Marketing Deck** (`clientDocs/…pptx`, still
+gitignored — never commit it). The deck's seven devices, role lines and capabilities are now a
+catalogue inside `#payments`, replacing the single "Hardware in the same story" split block
+(`payments-hardware.jpg` is no longer referenced).
+
+**Layout — a rail, not tabs.** The Our Advantage sidebar is the only tab layer on the page, so
+the module is one horizontal rail:
+
+- Shows **3½ cards** at desktop (`flex-basis: calc((100% - 3*g)/3.5)`), **2½** at ≤1080 and
+  **1 + a ~25px sliver** at ≤640 (1.08 cards). The partial card is the scroll affordance.
+- A bar above the rail: mono **count** on the left (`1–3 of 7 terminals`, collapsing to `2 of 7`
+  when one card is in view), **prev/next** 44px hairline circles on the right, ink rule under
+  both.
+- Scroll-snap per card; arrows step exactly one card; disabled at both ends; honours
+  `prefers-reduced-motion`. The rail is focusable and pages with ←/→.
+- **Mobile:** the peek is deliberately tight so no paragraph is sliced; the desktop paper fade
+  (`.terminals__viewport::after`, removed at the end of the rail) is switched off ≤640 because a
+  36px fade would erase a 25px peek. Swipe is native (`overflow-x`, `overscroll-behavior-x:
+  contain`, `-webkit-overflow-scrolling: touch`), so vertical page scroll is never trapped.
+- Desktop only: the right edge carries a 36–72px paper gradient that fades the partial card.
+- **No band sections.** Form factor is a mono tag on each card (`HANDHELD & MOBILE`, `COUNTERTOP`,
+  `UNATTENDED`) and the cards are sorted by it, so the grouping still reads as you scroll without
+  a second nav layer.
+
+**One card component.** `.terminal` = square white media tile (1:1, hairline, `object-fit:
+contain`, absolutely placed inside its padding so the image can't stretch the tile), factor tag,
+name, role line, three capability bullets with the brand hairline marker, mono spec row pinned
+to the card bottom.
+
+**Assets.** Seven renders pulled from the deck's `ppt/media`, trimmed to the device, flattened on
+white and saved as JPEG (`assets/img/terminals/`). A3700 is the smallest source (346×367) and is
+the one image that will soften on retina; swap it if the deck gets a larger render.
+
+**Duda mapping.** Every card is one collection record:
+
+| Element | Collection field |
+| --- | --- |
+| `A6630` | Name (text) |
+| factor tag | Form factor (select: Handheld · Countertop · Unattended) |
+| role line | Role (text) |
+| image | Image |
+| three bullets | Capability 1–3 (text) |
+| spec row | OS · Screen · Connectivity (text) |
+| rail order | Sort (number) |
+
+In Duda this is **one** Collection List (not three): a horizontal list styled with `overflow-x`
+and scroll-snap, sorted by Form factor then Sort. The count and the two arrows need a small
+custom-widget script; the list, cards and copy stay editor-owned. No dynamic filters, no nested
+tabs, no page state — adding a device is one row.
+
+**Copy note.** Device names, PAX/Elys model names and the specifications are the client's own
+from the deck (approved as-is, 2026-12-02). Publishability of named hardware still runs through
+**KB §29.7 / OI-16** like other client proof.
+
+Verified at 1440 / 1280 / 1024 / 390: 3½ / 2½ / 1 cards, arrows step one card, count updates,
+ends disable, no horizontal page overflow.
