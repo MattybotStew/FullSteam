@@ -1647,9 +1647,11 @@ only the quote plus the prev/next arrows.
 - Plate: **solid white** (`#fff`, no border, no blur) with `--ink` type — the badge is the one
   paper element sitting on the dark photo band, so it reads as a caption card. Sharp corners
   (no pill — the photo plate and gold rule are square).
-- Type at 1440: `Founders` 12px sans in `rgba(12,27,33,.62)`, `ERP,` 30px sans 500 in `--ink`,
-  name in the serif italic 21px. Padding 14/20/15. ≤900: 10 / 19 / 14px, padding 10/14/11, so
-  the badge does not swallow the shorter mobile photo.
+- Type at 1440: `Founders` 12px sans in `rgba(12,27,33,.62)`, then the **name as the display
+  line** — `Nate Burns,` 30px sans 500 in `--ink` — with the **company in the serif italic**,
+  `ERP` 21px (order reversed 2026-12-02: name first and large, company second and serif).
+  Padding 14/20/15. ≤900: 10 / 19 / 14px, padding 10/14/11, so the badge does not swallow the
+  shorter mobile photo.
   (`.client-slide__eyebrow` / `__business` / `__person` now live only inside the badge; the old
   grid rows and `.client-slide__meta` were removed.)
 - ≤900 the label stacks: quote, then arrows right-aligned below it.
