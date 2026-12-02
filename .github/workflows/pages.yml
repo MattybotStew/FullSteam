@@ -78,6 +78,8 @@ jobs:
              03_Design/client-review/homepage/assets/hero-fallback.mp4 \
              03_Design/client-review/homepage/assets/hero-sizzle.mp4 \
              03_Design/client-review/homepage/assets/hero-sizzle-mobile.mp4 \
+             03_Design/client-review/homepage/assets/hero-morning-v3.mp4 \
+             03_Design/client-review/homepage/assets/hero-morning-v3-2.mp4 \
              03_Design/client-review/homepage/assets/site.css \
              03_Design/client-review/homepage/assets/hero.css \
              _site/03_Design/client-review/homepage/assets/
@@ -105,6 +107,13 @@ jobs:
           mkdir -p _site/03_Design/client-review/homepage/variants
           cp 03_Design/client-review/homepage/variants/hero-A-paper-mesh-2026-10-29.html \
              _site/03_Design/client-review/homepage/variants/
+          # Opening video tests (2026-12-02), linked from the portal. They link
+          # ../../assets/site.css and the two ~25 MB clips above, both staged.
+          mkdir -p _site/03_Design/client-review/homepage/variants/video-tests
+          cp 03_Design/client-review/homepage/variants/video-tests/hero-morning-v3.html \
+             03_Design/client-review/homepage/variants/video-tests/hero-morning-v3-2.html \
+             03_Design/client-review/homepage/variants/video-tests/hero-video-test.css \
+             _site/03_Design/client-review/homepage/variants/video-tests/
           echo "--- published ---"
           find _site -type f | sort
           echo "--- confirm nothing internal leaked in ---"

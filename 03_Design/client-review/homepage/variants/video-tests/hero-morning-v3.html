@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  HERO VIDEO TEST — Morning v3
+  Test rig only. Header chrome + Axis A copy copied from ../index.html.
+  No pin, no Axis B swap: the clip is the only variable.
+
+  Clip: assets/hero-morning-v3.mp4 (1920×1080, 24fps, 87.5s, silent)
+  Source master: client export fullsteam_hero_90s_morning_v3.mp4
+  Not staged by pages.yml — local review only until the client picks a clip.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#04141B">
+  <title>Hero video test — Morning v3 · Fullsteam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="hero-video-test.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="bar" id="bar">
+    <a class="bar__logo" href="../../index.html" aria-label="Fullsteam home">
+      <img class="logo--w" src="../../assets/fullsteam-logo.svg" alt="Fullsteam" width="222" height="60" decoding="async">
+      <img class="logo--ink" src="../../assets/fullsteam-logo-dark.svg" alt="" aria-hidden="true" width="222" height="60" decoding="async">
+    </a>
+    <div class="bar__actions">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="btn btn--sm bar__cta" href="../../vertical-software.html">
+        <span class="bar__cta-long">Explore our verticals</span>
+        <span class="bar__cta-short">Explore</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="menu" id="siteMenu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="menu__panel" id="menuPanel">
+      <a href="../../vertical-software.html">Vertical Software</a>
+      <a href="../../our-advantage.html">Our Advantage</a>
+      <a href="../../our-advantage.html#ai">AI at Fullsteam</a>
+      <a href="../../our-story.html">Our Story</a>
+      <a href="../../for-founders.html">Acquisitions</a>
+      <a href="../../careers.html">Careers</a>
+      <div class="menu__foot">
+        <span>Building on Great</span>
+        <span>&copy; 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="hero hero--axis-a" id="hero" aria-labelledby="heroTitle">
+      <div class="hero__media" aria-hidden="true">
+        <div class="hero__media-fallback"></div>
+        <video class="hero__media-video" id="heroVideo"
+               autoplay muted loop playsinline disablepictureinpicture
+               preload="auto" tabindex="-1">
+          <source src="../../assets/hero-morning-v3.mp4" type="video/mp4">
+        </video>
+        <div class="hero__media-scrim"></div>
+      </div>
+      <p class="sr-only">Hero background video: test clip Morning v3.</p>
+
+      <div class="hero__center">
+        <div class="hero__headlines">
+          <h1 class="hero__title hero__title--portfolio" id="heroTitle">
+            <span class="line"><span class="ln">We Acquire</span></span>
+            <span class="line"><span class="ln"><em>Great</em> Vertical</span></span>
+            <span class="line line--payoff"><span class="ln">Software</span></span>
+          </h1>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="test-tag">Video test · Morning v3</p>
+
+  <script>
+    (function () {
+      var hero = document.getElementById('hero');
+      requestAnimationFrame(function () { hero.classList.add('is-enter'); });
+
+      /* Quality floor: no autoplay for reduced-motion users — the brand field
+         stays as the poster, which is what the official build falls back to. */
+      var video = document.getElementById('heroVideo');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reduce.matches && video) { video.autoplay = false; video.pause(); }
+      if (reduce.addEventListener) {
+        reduce.addEventListener('change', function (e) {
+          if (e.matches) { video.autoplay = false; video.pause(); }
+          else { video.play().catch(function () {}); }
+        });
+      }
+
+      /* Menu: same behaviour as the official chrome. */
+      var menu = document.getElementById('siteMenu');
+      var menuBtn = document.getElementById('menuBtn');
+      var panel = document.getElementById('menuPanel');
+      var lastFocus = null;
+
+      function openMenu() {
+        lastFocus = document.activeElement;
+        menu.hidden = false;
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', 'Close menu');
+        document.body.style.overflow = 'hidden';
+        document.body.classList.add('menu-open');
+        var first = panel.querySelector('a');
+        if (first) first.focus();
+      }
+      function closeMenu() {
+        menu.hidden = true;
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Menu');
+        document.body.style.overflow = '';
+        document.body.classList.remove('menu-open');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      if (menuBtn && menu) {
+        menuBtn.addEventListener('click', function () {
+          if (menu.hidden) openMenu(); else closeMenu();
+        });
+        menu.addEventListener('click', function (e) {
+          if (e.target === menu) closeMenu();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (menu.hidden) return;
+          if (e.key === 'Escape') { closeMenu(); return; }
+          if (e.key !== 'Tab') return;
+          var f = Array.prototype.slice.call(panel.querySelectorAll('a, button'))
+            .filter(function (el) { return el.offsetParent !== null; });
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Hero video test rig — 2026-12-02
+   Purpose: judge two candidate opening clips against the locked Axis A copy.
+   Deliberately NOT the official opening: no pin, no copy swap. Header chrome
+   and the hero plate/copy are copied from index.html byte-for-byte where
+   possible so the clip is the only variable. Shared tokens come from
+   ../../assets/site.css; this file holds only the pieces site.css excludes
+   (the homepage bar surface) plus the hero plate.
+   ========================================================================== */
+
+:root {
+  /* homepage-only tokens, copied from index.html */
+  --display-xl: clamp(26px, 7.64vw, 110px);
+  --track-display-xl: -.03em;
+}
+
+html, body { height: 100%; }
+body { background: var(--brand-ink); }
+
+/* ---------------------------------------------------------------- header
+   Over the opening plate the bar floats fully transparent (no scrim): the
+   official build is exempt from .is-on-dark while the plate is pinned. */
+.bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 90;
+  height: var(--bar);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px;
+  padding: 0 var(--gutter);
+  color: #fff;
+  --focus: #fff;
+  border-bottom: 1px solid transparent;
+}
+.logo--w { opacity: 1; }
+.logo--ink { opacity: 0; }
+@media (max-width: 620px) {
+  .bar__cta { padding-inline: 18px; }
+  .bar__cta-long { display: none; }
+  .bar__cta-short { display: inline; }
+}
+
+/* ---------------------------------------------------------------- hero */
+.hero--axis-a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  background: var(--brand-ink);
+  color: #fff;
+  --focus: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: calc(var(--bar) + 24px) var(--gutter);
+}
+
+/* media plane: field (poster) → clip → scrim */
+.hero__media {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden; pointer-events: none; contain: paint;
+}
+.hero__media-fallback {
+  position: absolute; inset: -6%;
+  background:
+    radial-gradient(90% 70% at 8% -6%, #00719b 0%, rgba(0,113,155,0) 58%),
+    radial-gradient(70% 60% at 96% 12%, #0089bd 0%, rgba(0,137,189,0) 52%),
+    radial-gradient(80% 70% at 50% 108%, #004a68 0%, rgba(0,74,104,0) 62%),
+    linear-gradient(158deg, #004b68 0%, #002b3d 56%, #001821 100%);
+}
+.hero__media-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  background: transparent;
+}
+.hero__media-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(64% 46% at 50% 47%, rgba(0, 15, 22, 0) 0%, rgba(0, 15, 22, 0) 45%, rgba(0, 15, 22, .2) 78%, rgba(0, 15, 22, .2) 100%),
+    linear-gradient(180deg, rgba(0, 15, 22, .12) 0%, rgba(0, 15, 22, .22) 18%, rgba(0, 15, 22, .22) 72%, rgba(0, 15, 22, .12) 100%);
+}
+
+.hero__center {
+  position: relative;
+  z-index: 2;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  width: 100%;
+}
+
+.hero__headlines {
+  --title-max: var(--display-xl);
+  position: relative;
+  width: min(1180px, calc(100vw - 48px));
+  min-height: clamp(8.4rem, 22.8vw, 18.6rem);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__title {
+  --lh: 0.95;
+  margin: 0;
+  line-height: var(--lh);
+  font-weight: 500;
+  font-synthesis: none;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: none;
+}
+.hero__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--accent);
+  line-height: 0;
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+}
+.hero--axis-a .hero__title { color: #fff; text-shadow: 0 2px 30px rgba(0,20,28,.45); }
+.hero--axis-a .hero__title em { color: var(--accent); }
+.hero__title .line {
+  display: block;
+  position: relative;
+  line-height: var(--lh);
+  margin: 0;
+  overflow: visible;
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: 0.16em;
+  white-space: nowrap;
+}
+.hero--axis-a .hero__title .line {
+  padding-block: 0.18em;
+  margin-block: -0.18em;
+  overflow: hidden;
+}
+.hero--axis-a .hero__title .line--payoff { padding-block: 0.26em; margin-block: -0.26em; }
+.hero__title .ln { display: block; --ln-blur: 9px; }
+.hero--axis-a .hero__title .line--payoff .ln { --ln-blur: 13px; }
+.hero__title--portfolio {
+  font-size: var(--title-max);
+  letter-spacing: var(--track-display-xl);
+  font-feature-settings: "kern" 1, "liga" 1, "ss01" 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.02em;
+}
+.hero__title .line em:only-child { line-height: 1.05; overflow: visible; }
+@media (max-width: 389px) {
+  .hero__title .line { padding-inline: 0.08em; }
+}
+
+/* entrance: each line rises out of its own baseline, out of a DoF blur.
+   260ms stagger; same timings as the official opening. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero--axis-a.is-enter .hero__title .ln {
+    animation: h4-line 1180ms cubic-bezier(.16,1,.3,1) 100ms both;
+    will-change: transform, opacity, filter;
+  }
+  .hero--axis-a.is-enter .line:nth-child(2) .ln { animation-delay: 360ms; }
+  .hero--axis-a.is-enter .line--payoff .ln {
+    animation-name: h4-payoff;
+    animation-duration: 1500ms;
+    animation-delay: 620ms;
+    transform-origin: 50% 62%;
+  }
+}
+@keyframes h4-line {
+  0%   { transform: translate3d(0,112%,0); opacity: 0; filter: blur(var(--ln-blur,9px)); }
+  32%  { opacity: 1; }
+  100% { transform: translate3d(0,0,0);    opacity: 1; filter: blur(0); }
+}
+@keyframes h4-payoff {
+  0%   { transform: translate3d(0,118%,0) scale(.93); opacity: 0; filter: blur(var(--ln-blur,9px)); }
+  30%  { opacity: 1; }
+  100% { transform: translate3d(0,0,0) scale(1);      opacity: 1; filter: blur(0); }
+}
+@media (max-width: 760px) {
+  .hero__title .ln { --ln-blur: 5px; }
+  .hero--axis-a .hero__title .line--payoff .ln { --ln-blur: 7px; }
+}
+
+/* harness label — not part of the design, identifies the clip side by side */
+.test-tag {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 95;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .62);
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  :root { --bar: 68px; }
+  .bar__logo { width: 126px; height: 34px; }
+}
+@media (max-width: 380px) {
+  .bar { padding-inline: 16px; }
+  .bar__logo img { width: 124px; height: auto; }
+  .bar__cta { padding: 0 14px; }
+}

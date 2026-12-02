@@ -1730,3 +1730,24 @@ from the deck (approved as-is, 2026-12-02). Publishability of named hardware sti
 
 Verified at 1440 / 1280 / 1024 / 390: 3½ / 2½ / 1 cards, arrows step one card, count updates,
 ends disable, no horizontal page overflow.
+
+## 2026-12-02 — opening video tests: Morning v3 / v3.2
+
+Two throwaway hero rigs for choosing between the new 90s opening cuts. They are
+**not** new official pages and they do not change the locked opening.
+
+- **`variants/video-tests/hero-morning-v3.html`** and **`…-v3-2.html`**. Header
+  chrome and the Axis A copy are copied from `index.html`; the hero is a plain
+  100svh plate with **no pin and no Axis B copy swap**, so the clip is the only
+  variable. Shared tokens come from `assets/site.css`; `hero-video-test.css`
+  carries the bar surface and the plate only.
+- **Clips** (client export, 1920×1080, 24fps, 87.5s, silent) live in
+  `assets/hero-morning-v3.mp4` and `assets/hero-morning-v3-2.mp4`. These are the
+  **web transcodes** (CRF 23, audio dropped, ~25 MB each) and are allow-listed in
+  `.gitignore`; the 160 MB masters stay local (`…-master.mp4`, ignored, never
+  committed — over GitHub's 100 MB limit). `pages.yml` stages both tests and both
+  clips, and the portal cards go live with the next `main` deploy.
+- Portal: new **Opening video tests** section in the root `index.html`.
+- Verified 1440 / 1280 / 1024 / 390 and 320: no horizontal overflow, three-line
+  copy intact, video decodes and autoplays, menu opens with focus on the first
+  link, reduced-motion pauses the clip and leaves the brand field as the poster.
