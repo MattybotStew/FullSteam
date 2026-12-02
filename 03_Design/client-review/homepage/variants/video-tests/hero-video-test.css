@@ -73,6 +73,18 @@ body { background: var(--brand-ink); }
   display: block;
   background: transparent;
 }
+/* The sources are 16:9 and carry business-unit logos close to the bottom edge
+   (client note, 2026-12-02). On a viewport WIDER than 16:9, `cover` scales by
+   width and crops the frame top and bottom — which clips those logos on a
+   short laptop screen. Letterbox there instead, on flat ink, so the whole
+   frame is always visible. Narrower viewports keep `cover`: they crop the
+   sides, never the bottom. */
+@media (min-aspect-ratio: 16 / 9) {
+  .hero__media-video {
+    object-fit: contain;
+    background: var(--brand-ink);
+  }
+}
 .hero__media-scrim {
   position: absolute;
   inset: 0;
