@@ -1647,6 +1647,29 @@ only the quote plus the prev/next arrows.
 - Plate: **solid white** (`#fff`, no border, no blur) with `--ink` type — the badge is the one
   paper element sitting on the dark photo band, so it reads as a caption card. Sharp corners
   (no pill — the photo plate and gold rule are square).
+- **Portrait sizing — one scale, shorter plate (2026-12-02, later):** every portrait shares
+  `transform: scale(.89)` on `.client-slide__shot` (`transform-origin: 50% 100%`), so all four
+  slides are bottom-anchored to the gold rule at the same scale, and the headshot's belt /
+  the stand-ins' cut land on the rule. Base crops stay on the `<img>` (headshot = the Figma
+  framing, stand-ins = 176% full-bleed).
+  - The plate went **688/640 → 688/560**, and the shared scale rose .7 → .89 so the people keep
+    the same **absolute** size (0.89 × 117.3% × 560 ≈ 0.7 × 117.3% × 640). The shorter plate
+    removes ~90px of empty height; the figures' heads move from ~31% down to ~13%.
+  - Grid `min-height` went `clamp(620px, 64vw, 820px)` → **`clamp(520px, 46vw, 660px)`**; the
+    media (~629 tall with its label at 1440) now sets the height with ~15px of slack, so the
+    section tightens 1074 → **914** and copy/media centres still land on the same line.
+  - The full-body stand-ins' heads still read a little smaller than the headshot's — a
+    head-and-torso portrait and a full-body pair at one shared scale cannot resolve that; the
+    only fix is cropping the stand-ins' source to a waist-up shot.
+- **Section width (2026-12-02, later):** the band runs **~10% narrower than the page wrap** —
+  `.founders > .wrap { width: min(1150px, 100% - 2*gutter) }` (1280 → 1150). The copy column and
+  plate are percentages of the grid, and the type is in `cqi`, so both scale with the narrower
+  container; the headline still sets on two lines and the copy/plate centres stay aligned.
+- **Vertical centring:** `.founders__media` is **in flow** (`position: relative; margin-left:
+  auto`, width 53.71%) instead of absolute at `top: 6%`, so the grid's `align-items: center`
+  centres the plate against the copy block — measured equal at 1440 (both 410px from the grid
+  top). The bottom padding returns to `clamp(96px, 11vw, 140px)` now that the section grows with
+  the plate/quote instead of hiding it in padding.
 - Type at 1440: `Founders` 12px sans in `rgba(12,27,33,.62)`, then the **name as the display
   line** — `Nate Burns,` 30px sans 500 in `--ink` — with the **company in the serif italic**,
   `ERP` 21px (order reversed 2026-12-02: name first and large, company second and serif).
