@@ -606,19 +606,24 @@ body.story-lightbox-open { overflow: hidden; }
   min-height: 220px;
 }
 
+/* Statement + two doors share one ink field (same gutter as .dual-cta on other pages). */
+.close-suite {
+  background: var(--brand-ink);
+  padding: clamp(12px, 1.4vw, 20px);
+  display: grid;
+  gap: clamp(12px, 1.4vw, 20px);
+}
+.close-suite .dual-cta {
+  padding: 0;
+  background: transparent;
+}
 .close {
   position: relative;
-  background: var(--brand);
-  color: #fff;
-  --focus: #fff;
-  padding: clamp(76px, 9vw, 124px) 0;
+  background: #fff;
+  color: var(--brand-ink);
+  --focus: var(--brand);
+  padding: clamp(28px, 3.2vw, 48px) clamp(20px, 2vw, 28px);
   overflow: hidden;
-}
-.close::before {
-  content: "";
-  position: absolute; inset: 0;
-  background: radial-gradient(80% 130% at 88% 0%, rgba(255, 255, 255, .10), transparent 58%);
-  pointer-events: none;
 }
 .close__inner {
   position: relative;
@@ -632,7 +637,7 @@ body.story-lightbox-open { overflow: hidden; }
 .close__lede {
   margin-top: 18px;
   font-size: var(--t-lede);
-  color: rgba(255, 255, 255, .78);
+  color: var(--muted);
   max-width: 48ch;
 }
 .close__actions {
@@ -672,7 +677,7 @@ body.story-lightbox-open { overflow: hidden; }
   .era:not(.era--current) { opacity: 1; }
   .era__rule { width: 32px; margin-top: 12px; }
   .leaders { grid-template-columns: 1fr 1fr; }
-  .close__inner { grid-template-columns: 1fr; }
+  .close__inner { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 860px) {
@@ -982,13 +987,16 @@ body.story-lightbox-open { overflow: hidden; }
       </div>
     </section>
 
-    <section class="close" id="close" data-surface="dark" aria-labelledby="close-title">
-      <div class="wrap close__inner">
+    <div class="close-suite">
+    <section class="close" id="close" data-surface="light" aria-labelledby="close-title">
+      <div class="close__inner">
         <div>
           <h2 class="display display--l" id="close-title">A home for your business.</h2>
           <p class="close__lede">Software first, then AI and payments. Certainty of close, brands that keep their names, and a team that scales what you built.</p>
         </div>
-        <!-- Single CTA retired 2026-12-04: the Vertical Software door below carries the same link. -->
+        <div class="close__actions">
+          <a class="btn" href="for-founders.html">Acquisitions</a>
+        </div>
       </div>
     </section>
     <!-- Two doors — the 50/50 closing CTAs from the homepage (added 2026-12-04). -->
@@ -1000,7 +1008,13 @@ body.story-lightbox-open { overflow: hidden; }
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
           <p class="dual-cta__lede">Payments, AI, and how the companies grow.</p>
-          <div class="dual-cta__wash" aria-hidden="true"></div>
+          <div class="dual-cta__wash" aria-hidden="true">
+            <span class="dual-cta__top">
+            <span class="dual-cta__title">Our Advantage</span>
+            <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+            <p class="dual-cta__lede">Payments, AI, and how the companies grow.</p>
+          </div>
         </div>
       </a>
       <a class="dual-cta__block dual-cta__block--story" href="vertical-software.html">
@@ -1010,10 +1024,17 @@ body.story-lightbox-open { overflow: hidden; }
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
           <p class="dual-cta__lede">Essential software for key industries.</p>
-          <div class="dual-cta__wash" aria-hidden="true"></div>
+          <div class="dual-cta__wash" aria-hidden="true">
+            <span class="dual-cta__top">
+            <span class="dual-cta__title">Vertical Software</span>
+            <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+            <p class="dual-cta__lede">Essential software for key industries.</p>
+          </div>
         </div>
       </a>
     </section>
+    </div>
 
   </main>
 
