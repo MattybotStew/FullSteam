@@ -338,7 +338,7 @@ button { font: inherit; color: inherit; }
   justify-content: space-between;
   gap: 16px;
   padding: clamp(20px, 2vw, 28px);
-  transition: color .35s var(--e);
+  transition: color .35s var(--e), background-color .35s var(--e);
 }
 /* Resting fills. Hover blooms a masked brand field behind the type (wash is
    background-only so globals like `svg { max-width: 100% }` cannot blow up). */
@@ -381,7 +381,10 @@ button { font: inherit; color: inherit; }
 .dual-cta__block--advantage:hover .dual-cta__lede,
 .dual-cta__block--advantage:focus-visible .dual-cta__lede { color: rgba(255, 255, 255, .88); }
 .dual-cta__block--story:hover .dual-cta__copy,
-.dual-cta__block--story:focus-visible .dual-cta__copy { color: var(--brand-ink); }
+.dual-cta__block--story:focus-visible .dual-cta__copy {
+  color: var(--brand-ink);
+  background: var(--gold);
+}
 .dual-cta__block--story:hover .dual-cta__lede,
 .dual-cta__block--story:focus-visible .dual-cta__lede { color: var(--brand-ink); }
 .dual-cta__block--story:hover .dual-cta__lede em,
