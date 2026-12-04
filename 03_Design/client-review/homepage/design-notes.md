@@ -1831,3 +1831,42 @@ first paragraph read as one block).
 
 Checked at 1440 and 390 across Payments, Lending, Sales & Marketing, Hospitality and Weddings:
 no overflow, gaps read as title 14 lede, 22 copy on desktop and 14 on mobile.
+
+## 2026-12-04 — two-door close applied to every page
+
+The homepage's 50/50 close (`.dual-cta`, KB §30.2 step 7) now ships on all seven pages as the
+band directly above the footer.
+
+- **Component moved to `assets/site.css`.** `.dual-cta` / `.dual-cta__*` lived inline in
+  `index.html`; it is now shared, and the inline copy was removed. No visual change to the
+  homepage — the rules were moved verbatim.
+- **Placement:** the section is the last child of `<main>` on every page, so it sits between the
+  page's last band and the footer.
+- **Door pairs** (the page you are on is swapped for Vertical Software so no door self-links):
+  | Page | Door 1 (gold slot) | Door 2 (blue slot) |
+  | --- | --- | --- |
+  | Homepage, Vertical Software, Careers, Contact, Acquisitions | Our Advantage | Our Story |
+  | Our Advantage | **Vertical Software** | Our Story |
+  | Our Story | Our Advantage | **Vertical Software** |
+- **Copy:** the three door ledes reuse approved lines — "Payments, AI, and how the companies
+  grow.", "The company, building on *great*.", and the existing verticals heading
+  "Essential software for key industries." No new claims.
+- **Class-name note:** the swapped Vertical Software door keeps its slot's modifier
+  (`--advantage` on Our Advantage, `--story` on Our Story) so the palette stays two-colour.
+  The modifier names the fill, not the destination.
+- **Our Story:** the old `.close` single CTA ("Explore our verticals") was retired — the
+  Vertical Software door carries the same link. The statement (H2 + lede) is unchanged.
+  Acquisitions keeps its "Contact us" close above the doors, since no door covers Contact.
+- **Tokens:** `--e`, `--sans`, `--serif`, `--gold`, `--brand`, `--brand-ink` all come from
+  `site.css`. No page-local overrides.
+
+Checked at 1440 / 1280 / 1024 / 390 on all seven pages: doors side by side from 800px up,
+stacked below; no horizontal overflow; no clipped ledes; section directly above the footer.
+
+**Markup fix (2026-12-04).** `.dual-cta__copy` and `.dual-cta__wash` are `<div>`s, not
+`<span>`s — each holds a `<p class="dual-cta__lede">`, and span cannot wrap flow content.
+**Wash is background-only** (no duplicate type/SVGs): hover recolors the single copy layer while
+the masked wash supplies the bloom. Arrows carry `width`/`height` and CSS `max-width` so the
+shared `svg { max-width: 100% }` reset cannot inflate them when component rules are missing.
+Open: whether Our Advantage / Our Story should also lose their older `.close` band the way the
+homepage did, and whether the doors should ever replace that band rather than sit under it.

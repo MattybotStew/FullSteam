@@ -310,6 +310,157 @@ button { font: inherit; color: inherit; }
 .footer__social:hover { color: #fff; }
 
 
+/* ---------------------------------------------------------------------- dual-cta (two-door close) */
+/* Gold and Bio Blue fill each half, inset on the dark field. */
+.dual-cta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  padding: clamp(12px, 1.4vw, 20px);
+  background: var(--brand-ink);
+}
+.dual-cta__block {
+  display: flex;
+  min-height: clamp(140px, 16vw, 210px);
+  text-decoration: none;
+  --focus: currentColor;
+}
+.dual-cta__block:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+/* White on gold fails 1.4.11 (1.6:1). Ink clears AA on Advantage; white stays on Story. */
+.dual-cta__block--advantage:focus-visible { outline-color: var(--brand-ink); }
+.dual-cta__copy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(20px, 2vw, 28px);
+  transition: color .35s var(--e);
+}
+/* Resting fills. Hover blooms a masked brand field behind the type (wash is
+   background-only so globals like `svg { max-width: 100% }` cannot blow up). */
+.dual-cta__block--advantage .dual-cta__copy { background: var(--gold); color: var(--brand-ink); }
+.dual-cta__block--story .dual-cta__copy { background: var(--brand); color: #fff; }
+.dual-cta__wash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 280% 280%;
+  mask-size: 280% 280%;
+  transition: mask-position .8s var(--e), -webkit-mask-position .8s var(--e);
+}
+.dual-cta__block--advantage .dual-cta__wash {
+  -webkit-mask-position: -40% 160%;
+  mask-position: -40% 160%;
+  background: var(--brand);
+}
+.dual-cta__block--story .dual-cta__wash {
+  -webkit-mask-position: 140% -60%;
+  mask-position: 140% -60%;
+  background:
+    radial-gradient(80% 100% at 88% -10%, #fff1a8 0%, rgba(255, 241, 168, 0) 52%),
+    radial-gradient(70% 90% at 8% 120%, #e2a800 0%, rgba(226, 168, 0, 0) 55%),
+    linear-gradient(158deg, #FFC600 0%, #f0b800 100%);
+  background-size: 140% 140%, 140% 140%, 100% 100%;
+}
+.dual-cta__block:hover .dual-cta__wash,
+.dual-cta__block:focus-visible .dual-cta__wash {
+  -webkit-mask-position: 50% 50%;
+  mask-position: 50% 50%;
+}
+.dual-cta__block--advantage:hover .dual-cta__copy,
+.dual-cta__block--advantage:focus-visible .dual-cta__copy { color: #fff; }
+.dual-cta__block--advantage:hover .dual-cta__lede,
+.dual-cta__block--advantage:focus-visible .dual-cta__lede { color: rgba(255, 255, 255, .88); }
+.dual-cta__block--story:hover .dual-cta__copy,
+.dual-cta__block--story:focus-visible .dual-cta__copy { color: var(--brand-ink); }
+.dual-cta__block--story:hover .dual-cta__lede,
+.dual-cta__block--story:focus-visible .dual-cta__lede { color: var(--brand-ink); }
+.dual-cta__block--story:hover .dual-cta__lede em,
+.dual-cta__block--story:focus-visible .dual-cta__lede em { color: var(--brand); }
+@media (prefers-reduced-motion: no-preference) {
+  .dual-cta__block:hover .dual-cta__wash,
+  .dual-cta__block:focus-visible .dual-cta__wash {
+    animation: dualCtaDrift 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes dualCtaDrift {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to   { background-position: 8% -5%, -7% 6%, 0 0; }
+}
+.dual-cta__top,
+.dual-cta__lede { position: relative; z-index: 1; }
+.dual-cta__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.dual-cta__title {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(32px, 3.5vw, 56px);
+  line-height: .98;
+  letter-spacing: -0.03em;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.dual-cta__arrow {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  max-width: 22px;
+  max-height: 22px;
+  transition: transform .18s var(--e);
+}
+.dual-cta__block:hover .dual-cta__arrow,
+.dual-cta__block:focus-visible .dual-cta__arrow { transform: translateX(4px); }
+.dual-cta__lede {
+  max-width: none;
+  white-space: nowrap;
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.4;
+  letter-spacing: 0;
+  transition: color .35s var(--e);
+}
+.dual-cta__block--advantage .dual-cta__lede { color: var(--brand-ink); }
+.dual-cta__block--story .dual-cta__lede { color: rgba(255, 255, 255, .88); }
+/* Gold on Bio Blue is 5.0:1 solid, but thin italic at 16–18px anti-aliases
+  below AA. Size it as large text (≥24px) so the payoff stays gold and clears. */
+.dual-cta__lede em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: clamp(24px, 1.85vw, 28px);
+  line-height: 1;
+  color: var(--gold);
+  transition: color .35s var(--e);
+}
+@media (max-width: 800px) {
+  .dual-cta { grid-template-columns: minmax(0, 1fr); }
+  .dual-cta__block { min-height: 180px; }
+      /* Below the two-up breakpoint the ledger's one-line lede no longer fits a
+  320 px door; let it wrap instead of widening the grid. */
+  .dual-cta__lede { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dual-cta__wash,
+  .dual-cta__arrow { transition: none; animation: none; }
+  .dual-cta__block:hover .dual-cta__arrow,
+  .dual-cta__block:focus-visible .dual-cta__arrow { transform: none; }
+}
+
 /* ---------------------------------------------------------------------- internal notes
    Production notes (ticket ids, publishability caveats, "content track"
    markers) stay in the markup for the content team but never render in the
