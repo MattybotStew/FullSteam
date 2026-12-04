@@ -57,10 +57,9 @@
   exit + arrival copy swap over one continuous shot, and the --b-wash floor.
 
   Adapted for this build:
-    · assets/hero-sizzle.mp4 (the client's verticals montage) is the FIRST
-      <source>; assets/hero-fallback.mp4 (free licence) is the last-resort
-      source behind it. A 1280×720 cut of the same film is served under 900px
-      via <source media>, so a phone decodes 18 MB, not 40 MB.
+    · assets/hero-morning-v3-2.mp4 (client opening cut, rev b 2026-12-02) is the
+      hero <source>; assets/hero-fallback.mp4 (free licence) is the last-resort
+      source behind it (~25 MB 1920×1080 web transcode; no separate mobile cut).
     · The official lets its ink band swallow Axis B. This page's next band is
       PAPER, so B rises with the leaving plate (--b-lift) and dissolves
       (--b-out); a pure fade left white type on white for the last ~130px.
@@ -1709,9 +1708,9 @@
          field (poster) → clip → scrim → Axis B wash. The scrim sits over both
          the poster and the footage, so type contrast does not move when the
          clip changes.
-         Clip: assets/hero-sizzle.mp4 (client master, 1920×1080, 89s, silent,
-         40 MB, CRF 20) with a 1280×720 mobile cut behind a media query.
-         assets/hero-fallback.mp4 is the free-licence last resort.
+         Clip: assets/hero-morning-v3-2.mp4 (client master rev b, 1920×1080,
+         87.5s, silent, ~25 MB, CRF 23). assets/hero-fallback.mp4 is the
+         free-licence last resort.
          =================================================================== -->
     <div class="opening-stage" id="top" data-surface="dark">
       <section class="hero hero--axis-a" data-surface="dark" id="heroAxisA" aria-labelledby="heroTitle">
@@ -1720,14 +1719,13 @@
           <video class="hero__media-video" id="heroSizzle"
                  autoplay muted loop playsinline disablepictureinpicture
                  preload="auto" tabindex="-1">
-            <source src="assets/hero-sizzle-mobile.mp4" type="video/mp4" media="(max-width: 900px)">
-            <source src="assets/hero-sizzle.mp4" type="video/mp4">
+            <source src="assets/hero-morning-v3-2.mp4?v=3" type="video/mp4">
             <source src="assets/hero-fallback.mp4" type="video/mp4">
           </video>
           <div class="hero__media-scrim"></div>
           <div class="hero__media-wash"></div>
         </div>
-        <p class="sr-only">Hero background video: a Fullsteam sizzle reel.</p>
+        <p class="sr-only">Hero background video: Fullsteam opening montage (Morning v3.2).</p>
 
         <div class="hero__center" id="heroCenter">
           <div class="hero__headlines">

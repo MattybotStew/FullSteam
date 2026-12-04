@@ -1,0 +1,78 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "03_Design/client-review/homepage/index.html"
+        ],
+        "createdAt": "2026-11-18T21:35:22.031Z",
+        "reason": "user confirmed: hero AI. reuses the existing Our Advantage AI-tab shimmer"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "03_Design/client-review/homepage/index.html"
+        ],
+        "createdAt": "2026-11-23T15:28:51.208Z",
+        "reason": "Client-approved Instrument Serif italic payoff words (KB §27.4). One word per headline, not a full italic display headline."
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "03_Design/client-review/homepage/vertical-software.html"
+        ],
+        "createdAt": "2026-11-25T23:30:32.438Z",
+        "reason": "One payoff word in Instrument Serif italic is the locked hero emphasis; the rest of the headline stays Instrument Sans."
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "03_Design/client-review/homepage/careers.html",
+          "03_Design/client-review/homepage/contact.html",
+          "03_Design/client-review/homepage/for-founders.html",
+          "03_Design/client-review/homepage/our-advantage.html",
+          "03_Design/client-review/homepage/our-story.html"
+        ],
+        "createdAt": "2026-11-25T23:35:47.968Z",
+        "reason": "One payoff word in Instrument Serif italic is the locked hero emphasis; the rest of the headline stays Instrument Sans."
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-04T17:16:34.841Z",
+        "reason": "Locked Fullsteam brand typography (KB §27, Instrument Sans display/body)."
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-04T17:16:34.862Z",
+        "reason": "Locked Fullsteam brand typography (KB §27.4, client-approved Instrument Serif italic payoff)."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "03_Design/client-review/homepage/index.html"
+        ],
+        "createdAt": "2026-12-04T17:16:34.883Z",
+        "reason": "False positive: bands use .wrap side padding (90/48/32); model .step cells use border-split gutters (34px). Detector flags semantic section/li wrappers without child inset."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "03_Design/client-review/homepage/index.html"
+        ],
+        "createdAt": "2026-12-04T17:16:34.905Z",
+        "reason": "Intentional brand cloud radial wash on homepage vp--all ink field (locked hi-fi, not decorative slop)."
+      }
+    ]
+  }
+}

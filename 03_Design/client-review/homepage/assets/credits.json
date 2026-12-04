@@ -287,7 +287,7 @@
   "videos": [
     {
       "file": "assets/hero-sizzle.mp4",
-      "slot": "Homepage opening (Axis A/B media plane); also the AI panel video on Our Advantage, the mission video on Our Story, and the Acquisitions founder-film tabs (they share this one placeholder). Desktop cut.",
+      "slot": "Our Advantage AI panel, Our Story mission slot, and Acquisitions founder-film tabs (shared placeholder). Homepage opening uses hero-morning-v3-2.mp4 as of 2026-12-04. Desktop cut.",
       "subject": "Fullsteam verticals montage \u2014 15 shots across the portfolio (1920\u00d71080 H.264, 89s, silent, 40 MB). Transcoded 2026-11-16 from the client master `fullsteam-hero-video-2.mp4` at full quality (CRF 20, no denoise).",
       "source": "Client-supplied (fullsteam-hero-video-2.mp4)",
       "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB \u00a729.7 / OI-16) before launch."
