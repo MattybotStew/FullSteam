@@ -1042,10 +1042,10 @@ html:not(.has-js) .story-carousel__controls { display: none; }
      under a comfortable thumb size. Padding rather than margin keeps the
      blocks even. */
   .footer li + li { margin-top: 2px; }
-  .footer li a { display: inline-block; padding-block: 9px; }
+  .footer li a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
   .footer__sub li + li { margin-top: 0; }
-  .footer__sub a { padding-block: 7px; }
-  .footer__social { padding-block: 10px; }
+  .footer__sub a { padding-block: 0; }
+  .footer__social { min-height: 44px; padding-block: 0; }
 }
 
 /* Hit area without moving the underline: the border stays where the
@@ -1264,7 +1264,7 @@ html:not(.has-js) .story-carousel__controls { display: none; }
             </div>
           </div>
 
-          <div class="screens" aria-label="Product screenshots">
+          <div class="screens" role="group" aria-label="Product screenshots">
             <figure class="screen screen--photo"><img src="assets/img/ui/bridallive-1610.png" alt="BridalLive software showing the fitting-room calendar and appointment detail" loading="lazy" decoding="async"><figcaption class="screen__tag">BridalLive · Screen 01</figcaption></figure><figure class="screen screen--photo"><img src="assets/img/ui/floranext.svg" alt="Floranext UI preview — floral order overview" loading="lazy" decoding="async"><figcaption class="screen__tag">Floranext · UI placeholder</figcaption></figure><figure class="screen screen--photo"><img src="assets/img/ui/aisle-planner-pro.svg" alt="Aisle Planner Pro UI preview — wedding task schedule" loading="lazy" decoding="async"><figcaption class="screen__tag">Aisle Planner Pro · UI placeholder</figcaption></figure>
           </div>
         </article>
@@ -1671,7 +1671,13 @@ html:not(.has-js) .story-carousel__controls { display: none; }
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
           <p class="dual-cta__lede">Payments, AI, and how the companies grow.</p>
-          <div class="dual-cta__wash" aria-hidden="true"></div>
+          <div class="dual-cta__wash" aria-hidden="true">
+            <span class="dual-cta__top">
+            <span class="dual-cta__title">Our Advantage</span>
+            <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+            <p class="dual-cta__lede">Payments, AI, and how the companies grow.</p>
+          </div>
         </div>
       </a>
       <a class="dual-cta__block dual-cta__block--story" href="our-story.html">
@@ -1681,7 +1687,13 @@ html:not(.has-js) .story-carousel__controls { display: none; }
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
           <p class="dual-cta__lede">The company, building on <em>great.</em></p>
-          <div class="dual-cta__wash" aria-hidden="true"></div>
+          <div class="dual-cta__wash" aria-hidden="true">
+            <span class="dual-cta__top">
+            <span class="dual-cta__title">Our Story</span>
+            <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+            <p class="dual-cta__lede">The company, building on <em>great.</em></p>
+          </div>
         </div>
       </a>
     </section>
@@ -1956,6 +1968,7 @@ html:not(.has-js) .story-carousel__controls { display: none; }
     }
     group.hidden = false;
     if (wrap) wrap.hidden = false;
+    group.setAttribute("role", "group");
     group.setAttribute("aria-label", label);
     var title = group.querySelector(".logos__title");
     if (title) {

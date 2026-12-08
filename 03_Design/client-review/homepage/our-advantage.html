@@ -196,15 +196,19 @@ body.story-lightbox-open { overflow: hidden; }
 }
 .rail__item[aria-current="true"] .rail__dot { background: var(--gold); }
 
-/* AI tab — brand shimmer (ink base + Bio Blue→Green→Gold sweep) */
+/* AI tab — brand shimmer, surface-safe (ink base + Bio Blue + green-ink sweep).
+   This label sits on paper. Bio Blue (#00587C, 7.8:1) and green-ink
+   (#4F750E, 5.4:1) clear AA on white; the raw brand green (#84BD00, 2.2:1)
+   and gold (#FFC600, 1.6:1) do not, so they are not used as text here —
+   matching the site rule that gold is never text on paper. */
 .rail__name--ai {
   background-image: linear-gradient(
     90deg,
     currentColor 0%,
     currentColor 33%,
     #00587C 40%,
-    #84BD00 50%,
-    #FFC600 60%,
+    #4F750E 50%,
+    #00587C 60%,
     currentColor 67%,
     currentColor 100%
   );
@@ -748,10 +752,10 @@ body.story-lightbox-open { overflow: hidden; }
      under a comfortable thumb size. Padding rather than margin keeps the
      blocks even. */
   .footer li + li { margin-top: 2px; }
-  .footer li a { display: inline-block; padding-block: 9px; }
+  .footer li a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
   .footer__sub li + li { margin-top: 0; }
-  .footer__sub a { padding-block: 7px; }
-  .footer__social { padding-block: 10px; }
+  .footer__sub a { padding-block: 0; }
+  .footer__social { min-height: 44px; padding-block: 0; }
 }
 
 /* Hit area without moving the underline: the border stays where the
@@ -894,7 +898,7 @@ body.story-lightbox-open { overflow: hidden; }
 
               <div class="panel__block">
                 <p class="kicker">Embedded vs. bolted on</p>
-                <div class="compare" aria-label="Embedded versus bolted-on payments">
+                <div class="compare" role="group" aria-label="Embedded versus bolted-on payments">
                   <div class="compare__col">
                     <p class="compare__heading">Embedded in the software</p>
                     <ul>
@@ -1195,7 +1199,13 @@ body.story-lightbox-open { overflow: hidden; }
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
           <p class="dual-cta__lede">Essential software for key industries.</p>
-          <div class="dual-cta__wash" aria-hidden="true"></div>
+          <div class="dual-cta__wash" aria-hidden="true">
+            <span class="dual-cta__top">
+            <span class="dual-cta__title">Vertical Software</span>
+            <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+            <p class="dual-cta__lede">Essential software for key industries.</p>
+          </div>
         </div>
       </a>
       <a class="dual-cta__block dual-cta__block--story" href="our-story.html">
@@ -1205,7 +1215,13 @@ body.story-lightbox-open { overflow: hidden; }
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
           <p class="dual-cta__lede">The company, building on <em>great.</em></p>
-          <div class="dual-cta__wash" aria-hidden="true"></div>
+          <div class="dual-cta__wash" aria-hidden="true">
+            <span class="dual-cta__top">
+            <span class="dual-cta__title">Our Story</span>
+            <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+            <p class="dual-cta__lede">The company, building on <em>great.</em></p>
+          </div>
         </div>
       </a>
     </section>

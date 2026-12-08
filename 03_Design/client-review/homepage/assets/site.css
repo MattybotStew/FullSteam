@@ -338,17 +338,31 @@ button { font: inherit; color: inherit; }
   justify-content: space-between;
   gap: 16px;
   padding: clamp(20px, 2vw, 28px);
-  transition: color .35s var(--e), background-color .35s var(--e);
 }
-/* Resting fills. Hover blooms a masked brand field behind the type (wash is
-   background-only so globals like `svg { max-width: 100% }` cannot blow up). */
+/* Resting fills. Hover blooms a second brand field from one corner, with its
+   own type inside the mask (wash duplicate is aria-hidden). */
 .dual-cta__block--advantage .dual-cta__copy { background: var(--gold); color: var(--brand-ink); }
 .dual-cta__block--story .dual-cta__copy { background: var(--brand); color: #fff; }
 .dual-cta__wash {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(20px, 2vw, 28px);
   pointer-events: none;
+  /* Hover fill: the sub-hero blob field (green, navy, gold) on a brand-ink base.
+     Blobs sit to the right and bottom so the white copy on the left stays on dark. */
+  background-color: var(--brand-ink);
+  background-image:
+    radial-gradient(closest-side, rgba(132, 189, 0, .9) 0%, rgba(132, 189, 0, .55) 60%, rgba(132, 189, 0, 0) 100%),
+    radial-gradient(closest-side, rgba(0, 88, 124, .95) 0%, rgba(0, 88, 124, .6) 62%, rgba(0, 88, 124, 0) 100%),
+    radial-gradient(closest-side, rgba(255, 198, 0, .9) 0%, rgba(255, 198, 0, .5) 60%, rgba(255, 198, 0, 0) 100%);
+  background-size: 60% 90%, 75% 110%, 50% 80%;
+  background-position: 100% 0%, 45% 115%, 100% 100%;
+  background-repeat: no-repeat;
   -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
   -webkit-mask-repeat: no-repeat;
@@ -360,35 +374,21 @@ button { font: inherit; color: inherit; }
 .dual-cta__block--advantage .dual-cta__wash {
   -webkit-mask-position: -40% 160%;
   mask-position: -40% 160%;
-  background: var(--brand);
+  color: #fff;
 }
+.dual-cta__block--advantage .dual-cta__wash .dual-cta__lede { color: rgba(255, 255, 255, .88); }
 .dual-cta__block--story .dual-cta__wash {
   -webkit-mask-position: 140% -60%;
   mask-position: 140% -60%;
-  background:
-    radial-gradient(80% 100% at 88% -10%, #fff1a8 0%, rgba(255, 241, 168, 0) 52%),
-    radial-gradient(70% 90% at 8% 120%, #e2a800 0%, rgba(226, 168, 0, 0) 55%),
-    linear-gradient(158deg, #FFC600 0%, #f0b800 100%);
-  background-size: 140% 140%, 140% 140%, 100% 100%;
+  color: #fff;
 }
+.dual-cta__block--story .dual-cta__wash .dual-cta__lede { color: rgba(255, 255, 255, .9); }
+.dual-cta__block--story .dual-cta__wash .dual-cta__lede em { color: var(--gold); }
 .dual-cta__block:hover .dual-cta__wash,
 .dual-cta__block:focus-visible .dual-cta__wash {
   -webkit-mask-position: 50% 50%;
   mask-position: 50% 50%;
 }
-.dual-cta__block--advantage:hover .dual-cta__copy,
-.dual-cta__block--advantage:focus-visible .dual-cta__copy { color: #fff; }
-.dual-cta__block--advantage:hover .dual-cta__lede,
-.dual-cta__block--advantage:focus-visible .dual-cta__lede { color: rgba(255, 255, 255, .88); }
-.dual-cta__block--story:hover .dual-cta__copy,
-.dual-cta__block--story:focus-visible .dual-cta__copy {
-  color: var(--brand-ink);
-  background: var(--gold);
-}
-.dual-cta__block--story:hover .dual-cta__lede,
-.dual-cta__block--story:focus-visible .dual-cta__lede { color: var(--brand-ink); }
-.dual-cta__block--story:hover .dual-cta__lede em,
-.dual-cta__block--story:focus-visible .dual-cta__lede em { color: var(--brand); }
 @media (prefers-reduced-motion: no-preference) {
   .dual-cta__block:hover .dual-cta__wash,
   .dual-cta__block:focus-visible .dual-cta__wash {
@@ -396,8 +396,8 @@ button { font: inherit; color: inherit; }
   }
 }
 @keyframes dualCtaDrift {
-  from { background-position: 0 0, 0 0, 0 0; }
-  to   { background-position: 8% -5%, -7% 6%, 0 0; }
+  from { background-position: 100% 0%, 45% 115%, 100% 100%; }
+  to   { background-position: 96% 6%, 50% 108%, 92% 96%; }
 }
 .dual-cta__top,
 .dual-cta__lede { position: relative; z-index: 1; }
@@ -434,7 +434,6 @@ button { font: inherit; color: inherit; }
   font-size: clamp(16px, 1.3vw, 18px);
   line-height: 1.4;
   letter-spacing: 0;
-  transition: color .35s var(--e);
 }
 .dual-cta__block--advantage .dual-cta__lede { color: var(--brand-ink); }
 .dual-cta__block--story .dual-cta__lede { color: rgba(255, 255, 255, .88); }
@@ -448,7 +447,6 @@ button { font: inherit; color: inherit; }
   font-size: clamp(24px, 1.85vw, 28px);
   line-height: 1;
   color: var(--gold);
-  transition: color .35s var(--e);
 }
 @media (max-width: 800px) {
   .dual-cta { grid-template-columns: minmax(0, 1fr); }

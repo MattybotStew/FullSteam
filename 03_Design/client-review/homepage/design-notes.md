@@ -1865,8 +1865,7 @@ stacked below; no horizontal overflow; no clipped ledes; section directly above 
 
 **Markup fix (2026-12-04).** `.dual-cta__copy` and `.dual-cta__wash` are `<div>`s, not
 `<span>`s — each holds a `<p class="dual-cta__lede">`, and span cannot wrap flow content.
-**Wash is background-only** (no duplicate type/SVGs): hover recolors the single copy layer while
-the masked wash supplies the bloom. Arrows carry `width`/`height` and CSS `max-width` so the
-shared `svg { max-width: 100% }` reset cannot inflate them when component rules are missing.
+**Wash carries a masked duplicate** of the title/lede (aria-hidden) for the corner bloom hover;
+arrows keep `width`/`height` plus CSS `max-width` so `svg { max-width: 100% }` cannot inflate them.
 Open: whether Our Advantage / Our Story should also lose their older `.close` band the way the
 homepage did, and whether the doors should ever replace that band rather than sit under it.
