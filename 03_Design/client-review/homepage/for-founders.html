@@ -794,19 +794,24 @@ body.menu-open { overflow: hidden; }
   color: rgba(255, 255, 255, .94);
 }
 
+/* Statement + two doors share one ink field (same gutter as .dual-cta on other pages). */
+.close-suite {
+  background: var(--brand-ink);
+  padding: clamp(12px, 1.4vw, 20px);
+  display: grid;
+  gap: clamp(12px, 1.4vw, 20px);
+}
+.close-suite .dual-cta {
+  padding: 0;
+  background: transparent;
+}
 .close {
   position: relative;
-  background: var(--brand);
-  color: #fff;
-  --focus: #fff;
-  padding: clamp(76px, 9vw, 124px) 0;
+  background: #fff;
+  color: var(--brand-ink);
+  --focus: var(--brand);
+  padding: clamp(28px, 3.2vw, 48px) clamp(20px, 2vw, 28px);
   overflow: hidden;
-}
-.close::before {
-  content: "";
-  position: absolute; inset: 0;
-  background: radial-gradient(80% 130% at 88% 0%, rgba(255, 255, 255, .10), transparent 58%);
-  pointer-events: none;
 }
 .close__inner {
   position: relative;
@@ -820,7 +825,7 @@ body.menu-open { overflow: hidden; }
 .close__lede {
   margin-top: 18px;
   font-size: var(--t-lede);
-  color: rgba(255, 255, 255, .78);
+  color: var(--muted);
   max-width: 48ch;
 }
 .close__actions {
@@ -869,6 +874,10 @@ body.menu-open { overflow: hidden; }
 .faq__item[open] summary::after { content: "\2212"; color: var(--ink); }
 .faq__item summary:hover { color: var(--brand); }
 .faq__answer { padding: 0 46px 26px 0; color: var(--muted); max-width: 62ch; }
+/* Acquisitions copy pass (2026-12-08): band lede spans the head, left-aligned under the headline. */
+.band__head .band__lede { grid-column: 1 / -1; max-width: 62ch; margin: clamp(16px, 2.2vw, 24px) 0 0; color: var(--muted); }
+.founders-split__body { max-width: 52ch; margin-top: 20px; color: rgba(255, 255, 255, .78); }
+.close__email { margin-top: 14px; font-weight: 600; }
 .footer a { transition: color .14s var(--e-quick); }
 
 @media (max-width: 1080px) {
@@ -1026,10 +1035,10 @@ body.menu-open { overflow: hidden; }
      under a comfortable thumb size. Padding rather than margin keeps the
      blocks even. */
   .footer li + li { margin-top: 2px; }
-  .footer li a { display: inline-block; padding-block: 9px; }
+  .footer li a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
   .footer__sub li + li { margin-top: 0; }
-  .footer__sub a { padding-block: 7px; }
-  .footer__social { padding-block: 10px; }
+  .footer__sub a { padding-block: 0; }
+  .footer__social { min-height: 44px; padding-block: 0; }
 }
 
 /* Hit area without moving the underline: the border stays where the
@@ -1103,6 +1112,7 @@ body.menu-open { overflow: hidden; }
       <div class="wrap hero__center">
         <div class="hero__grid">
           <div class="hero__copy">
+                        <p class="hero__eyebrow">For software founders</p>
                         <h1 class="hero__title" id="acq-title"><span class="hero__line">Build on what</span><span class="hero__line">you already made</span><span class="hero__line"><em>great.</em></span></h1>
             <p class="lede">More relevant. More capable. More competitive.</p>
             <div class="founder-film" id="founderGallery" role="group" aria-label="Fullsteam stories">
@@ -1180,16 +1190,16 @@ body.menu-open { overflow: hidden; }
     <section class="band band--paper" id="why" data-surface="light" aria-labelledby="why-title">
       <div class="wrap">
         <header class="band__head band__head--solo">
-          <h2 class="display display--l" id="why-title">Your name stays.<br>Your team stays.</h2>
+          <h2 class="display display--l" id="why-title">What you built is the starting point.</h2>
         </header>
         <div class="two-col">
           <div class="two-col__cell">
-            <h3>The product keeps its name.</h3>
-            <p>We don&rsquo;t buy your business and shelve it. The people keep their jobs, and the roadmap keeps moving &mdash; with room to run the company you built.</p>
+            <h3>Your product knowledge matters</h3>
+            <p>Great industry software is shaped by the people who built it and the customers who use it. We take time to learn how the product works, what sets it apart and what matters to the team behind it.</p>
           </div>
           <div class="two-col__cell">
-            <h3>A bigger org behind the brand.</h3>
-            <p>Shared engineering, go-to-market support, payments, and capital when it is needed &mdash; without folding the product into a generic platform.</p>
+            <h3>More resources for the next stage</h3>
+            <p>Fullsteam can bring engineering, sales, marketing, finance and operational support to a growing software business. Embedded payments, lending and insurance can add value where they fit. Teams can also share ideas with experienced peers across the group.</p>
           </div>
         </div>
       </div>
@@ -1198,7 +1208,8 @@ body.menu-open { overflow: hidden; }
     <section class="band band--surface" id="how" data-surface="light" aria-labelledby="how-title">
       <div class="wrap">
         <header class="band__head">
-          <h2 class="display display--l" id="how-title">How it works &mdash; certain and low-risk.</h2>
+          <h2 class="display display--l" id="how-title">A thoughtful process, from first conversation onward.</h2>
+          <p class="band__lede">We know a sale is a major decision. We aim for a clear process, from the first conversation through due diligence and a plan for what comes next. Terms and timing differ by transaction.</p>
         </header>
         <ol class="steps">
           <li class="step">
@@ -1206,31 +1217,31 @@ body.menu-open { overflow: hidden; }
               <span class="step__n">Step 01</span>
               <svg class="step__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </div>
-            <h3 class="step__name">We talk first.</h3>
-            <p class="step__copy">You share how the business runs, who depends on the software, and what you want next. We listen for industry depth &mdash; not a quick flip.</p>
+            <h3 class="step__name">Start with a conversation</h3>
+            <p class="step__copy">Tell us about your software, its customers and your goals. We want to understand the industry it serves and what matters most to you.</p>
           </li>
           <li class="step">
             <div class="step__top">
               <span class="step__n">Step 02</span>
               <svg class="step__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </div>
-            <h3 class="step__name">We test the fit.</h3>
-            <p class="step__copy">Culture, product, and economics have to work for your team and for Fullsteam. Either side can walk away if the match is not right.</p>
+            <h3 class="step__name">Explore the fit</h3>
+            <p class="step__copy">We look at the business, its market and its goals. You can ask about our approach. Both sides can decide whether the fit is right.</p>
           </li>
           <li class="step">
             <div class="step__top">
               <span class="step__n">Step 03</span>
               <svg class="step__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </div>
-            <h3 class="step__name">A close you can count on.</h3>
-            <p class="step__copy">When we commit, we mean it. Founders consistently cite certainty of close as the reason they chose Fullsteam.</p>
+            <h3 class="step__name">Work toward a clear close</h3>
+            <p class="step__copy">Certainty of close matters to founders. If we decide to move ahead together, we work through due diligence, deal terms and next steps with clear communication. We take commitments seriously and address issues as they arise.</p>
           </li>
           <li class="step">
             <div class="step__top">
               <span class="step__n">Step 04</span>
             </div>
-            <h3 class="step__name">The business keeps going.</h3>
-            <p class="step__copy">We work toward a smooth transition, then add operational expertise, back-office support, enterprise-grade cybersecurity, and embedded tools to help it grow.</p>
+            <h3 class="step__name">Plan for the next stage</h3>
+            <p class="step__copy">Each business has different needs. Together, we talk through growth goals, useful support and next steps after a sale.</p>
           </li>
         </ol>
       </div>
@@ -1239,7 +1250,9 @@ body.menu-open { overflow: hidden; }
     <section class="band band--ink" id="fit" data-surface="dark" aria-labelledby="fit-title">
       <div class="wrap founders-split">
         <div>
-          <h2 class="display display--l" id="fit-title">Software built for one industry.</h2>
+          <h2 class="display display--l" id="fit-title">We start with essential vertical software.</h2>
+          <p class="founders-split__body">Fullsteam focuses on software that sits at the center of how an industry works. These systems of record support daily jobs that customers depend on. The product, the team behind it and its customer ties are the starting point.</p>
+          <p class="founders-split__body">We look for ways to make that software more useful, whether through embedded payments, other tools or shared expertise. The goal is to build on its strengths and help it serve its market better.</p>
           <p class="founders-split__cta"><a class="btn" href="vertical-software.html">Explore our verticals</a></p>
         </div>
         <figure class="founders-split__media">
@@ -1247,7 +1260,7 @@ body.menu-open { overflow: hidden; }
         </figure>
       </div>
       <div class="wrap">
-        <blockquote class="founders-quote">&ldquo;It wasn&rsquo;t an exit &mdash; it was a home for the business we built.&rdquo;</blockquote>
+        <blockquote class="founders-quote">Good software is already built on deep industry knowledge. What comes next should start there.</blockquote>
       </div>
     </section>
 
@@ -1257,23 +1270,25 @@ body.menu-open { overflow: hidden; }
           <h2 class="display display--l faq__title" id="faq-title"><span class="faq__title-sans">Founder questions,</span> answered.</h2>
         </div>
         <div class="faq__list">
-          <details class="faq__item"><summary>Do you only care about our payments?</summary><p class="faq__answer">Software comes first. Payments is how the business grows after that. We acquire systems of record for an industry, then expand with embedded payments, lending, and insurance when it fits the product.</p></details>
-          <details class="faq__item"><summary>Is this an exit?</summary><p class="faq__answer">No. Fullsteam is a home for the business you built &mdash; not a turn-and-burn exit. The brand stays, the team stays, and the product keeps its name.</p></details>
-          <details class="faq__item"><summary>What happens to our name and our team?</summary><p class="faq__answer">The business unit keeps its identity. People stay in their roles; growth comes from shared services behind the scenes, not from replacing the team you built.</p></details>
-          <details class="faq__item"><summary>How sure is the close?</summary><p class="faq__answer">Certainty of close is central to how we work. When we commit to a transaction, we intend to finish &mdash; founders should not plan around a deal that might fall through at the last mile.</p></details>
-          <details class="faq__item"><summary>Do you understand what we do?</summary><p class="faq__answer">We buy vertical software, not generic roll-ups. Diligence focuses on the industry, the customers, and the product &mdash; not on forcing the business into a one-size-fits-all platform.</p></details>
-          <details class="faq__item"><summary>When do our customers hear about this?</summary><p class="faq__answer">Not at close. Announcements are case by case, usually after the business has settled into the portfolio &mdash; not as a day-one press release.</p></details>
-          <details class="faq__item"><summary>What does Fullsteam actually buy?</summary><p class="faq__answer">System-of-record software built for one industry &mdash; the application a business runs on every day. Software is most of the story; payments and AI expand the model after the core product is right.</p></details>
-          <details class="faq__item"><summary>Does AI replace my team?</summary><p class="faq__answer">No. AI is used to make the software better and to take repetitive work off small teams. Use cases come first; it is never framed as staff reduction.</p></details>
+          <details class="faq__item"><summary>Do you only care about payments?</summary><p class="faq__answer">No. Software comes first. We buy products built for specific industries. Payments, lending, insurance and AI tools can add value when they fit the product and customers.</p></details>
+          <details class="faq__item"><summary>Is selling to Fullsteam simply an exit?</summary><p class="faq__answer">A sale is a big decision. But the product story does not end with a sale. We want to help strong software grow and serve its market better.</p></details>
+          <details class="faq__item"><summary>What happens to our company name and team?</summary><p class="faq__answer">We begin with a close look at your brand, team and customer ties. The plan for each depends on the business and deal terms. We talk through those choices together.</p></details>
+          <details class="faq__item"><summary>How certain is the close?</summary><p class="faq__answer">It matters a great deal. We take each agreement seriously, communicate throughout due diligence and work toward a clear decision. The close depends on the facts, the terms and both sides’ final approval.</p></details>
+          <details class="faq__item"><summary>Will Fullsteam understand our industry?</summary><p class="faq__answer">We look for software built around the day-to-day work of one industry. We learn about the product, its customers and the people who know that market.</p></details>
+          <details class="faq__item"><summary>When will our customers hear about an acquisition?</summary><p class="faq__answer">The timing depends on the deal. We work with the people involved on a plan that aims to support customer confidence and a smooth transition.</p></details>
+          <details class="faq__item"><summary>What kinds of companies does Fullsteam acquire?</summary><p class="faq__answer">We buy mission-critical software that businesses use every day, often built for one industry. We review each company on its own merits rather than rely on one fixed checklist.</p></details>
+          <details class="faq__item"><summary>How does AI fit into Fullsteam’s approach?</summary><p class="faq__answer">We look for ways AI can improve a feature, help a customer or cut repeat work. It must fit the software and the work its users do.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="close" id="close" data-surface="dark" aria-labelledby="close-title">
-      <div class="wrap close__inner">
+    <div class="close-suite">
+    <section class="close" id="close" data-surface="light" aria-labelledby="close-title">
+      <div class="close__inner">
         <div>
           <h2 class="display display--l" id="close-title">Ready to explore more?</h2>
-          <p class="close__lede">This page confirms who Fullsteam is. When you want to go further, start with a conversation &mdash; or write to the acquisitions team directly.</p>
+          <p class="close__lede">If you are thinking about the next stage for your software business, start with a conversation. Founders, advisors and brokers can contact our acquisitions team to find out whether Fullsteam could be a fit.</p>
+          <p class="close__email"><a href="mailto:acquisitions@fullsteam.com">acquisitions@fullsteam.com</a></p>
         </div>
         <div class="close__actions">
           <a class="btn" href="contact.html">Contact us</a>
@@ -1290,7 +1305,13 @@ body.menu-open { overflow: hidden; }
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
           <p class="dual-cta__lede">Payments, AI, and how the companies grow.</p>
-          <div class="dual-cta__wash" aria-hidden="true"></div>
+          <div class="dual-cta__wash" aria-hidden="true">
+            <span class="dual-cta__top">
+            <span class="dual-cta__title">Our Advantage</span>
+            <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+            <p class="dual-cta__lede">Payments, AI, and how the companies grow.</p>
+          </div>
         </div>
       </a>
       <a class="dual-cta__block dual-cta__block--story" href="our-story.html">
@@ -1300,10 +1321,17 @@ body.menu-open { overflow: hidden; }
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
           <p class="dual-cta__lede">The company, building on <em>great.</em></p>
-          <div class="dual-cta__wash" aria-hidden="true"></div>
+          <div class="dual-cta__wash" aria-hidden="true">
+            <span class="dual-cta__top">
+            <span class="dual-cta__title">Our Story</span>
+            <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+            <p class="dual-cta__lede">The company, building on <em>great.</em></p>
+          </div>
         </div>
       </a>
     </section>
+    </div>
 
   </main>
 

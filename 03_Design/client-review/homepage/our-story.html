@@ -95,6 +95,10 @@ body.story-lightbox-open { overflow: hidden; }
 .hero--narrative-full {
   position: relative;
   overflow: hidden;
+  /* clip, not hidden: overflow:hidden makes this section a scroll container,
+     which stops the mission heading's position:sticky from working.
+     hidden stays as the fallback for browsers without clip. */
+  overflow: clip;
   padding: 0;
   border-bottom: 0;
   background: var(--paper);
@@ -283,6 +287,10 @@ body.story-lightbox-open { overflow: hidden; }
   max-width: 46ch;
   margin-inline: 0;
 }
+/* How we got here: intro sits under the headline on the same left edge,
+   not in the right column bottom-aligned against it (2026-12-08). */
+.band__head .chapters-intro { grid-column: 1 / -1; align-self: start; padding-bottom: 0; margin-top: clamp(16px, 2.2vw, 24px); }
+.band__head .chapters-intro .lede { max-width: 62ch; }
 .band__head--solo h2 { grid-column: 1 / -1; max-width: 20ch; }
 #leadership .band__head--solo {
   justify-items: center;
@@ -309,6 +317,32 @@ body.story-lightbox-open { overflow: hidden; }
   line-height: 1.6;
 }
 .split-head__aside .arrow-link { margin-top: 0; }
+.split-head__aside p + p { margin-top: 1em; }
+/* Mission block: heading top-aligned in its own column and sticky while the
+   copy and video scroll past it (2026-12-08). Stacks on tablet and phone. */
+.company-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.35fr) minmax(0, 0.65fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+}
+.company-grid .split-head__main {
+  position: sticky;
+  top: calc(var(--bar) + 32px);
+  align-self: start;
+}
+.company-grid { margin-bottom: clamp(32px, 4vw, 48px); }
+/* The split-head rules pin the heading to columns 1–5 and the copy to 7–12,
+   which overrides the 50/50 tracks above. Reset those placements here. */
+.company-grid > .split-head__main,
+.company-grid > .split-head__aside { grid-column: auto; }
+.company-grid .split-head__aside { min-width: 0; }
+@media (max-width: 1080px) {
+  .company-grid { grid-template-columns: 1fr; }
+  .company-grid .split-head__main { position: static; }
+}
+.split-head__aside .arrow-link { margin-top: 1.25em; }
+.band__head .leadership__lede { grid-column: 1 / -1; max-width: 72ch; width: 100%; margin: clamp(16px, 2.2vw, 24px) auto 0; padding-bottom: 0; text-align: center; }
 .split-head--center { align-items: center; }
 .arrow-link {
   display: inline-flex; align-items: center; gap: 10px;
@@ -722,10 +756,10 @@ body.story-lightbox-open { overflow: hidden; }
      under a comfortable thumb size. Padding rather than margin keeps the
      blocks even. */
   .footer li + li { margin-top: 2px; }
-  .footer li a { display: inline-block; padding-block: 9px; }
+  .footer li a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
   .footer__sub li + li { margin-top: 0; }
-  .footer__sub a { padding-block: 7px; }
-  .footer__social { padding-block: 10px; }
+  .footer__sub a { padding-block: 0; }
+  .footer__social { min-height: 44px; padding-block: 0; }
 }
 
 /* Hit area without moving the underline: the border stays where the
@@ -819,21 +853,24 @@ body.story-lightbox-open { overflow: hidden; }
         <div class="wrap hero__center">
           <div class="hero__grid">
             <div class="hero__copy">
-              <h1 class="hero__title hero__title--wrap" id="story-title"><span class="hero__line">Many businesses,</span><span class="hero__line">one <em>permanent</em> home.</span></h1>
-              <p class="lede">We acquire industry-specific software, grow it with AI, embedded payments, and operational excellence, and lead the category it serves.</p>
+              <h1 class="hero__title hero__title--wrap" id="story-title"><span class="hero__line">Many businesses.</span><span class="hero__line"><em>One focus</em> on growth.</span></h1>
+              <p class="lede">Fullsteam began in 2018 with a clear goal: help software businesses grow. Each business serves a specific industry. We add payments, useful tools and shared expertise to the products their customers rely on.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="hero__company" id="company" data-surface="light" aria-labelledby="company-title">
+      <div class="hero__company" id="company" role="group" data-surface="light" aria-labelledby="company-title">
         <div class="wrap">
-          <div class="split-head split-head--center">
+          <div class="company-grid">
             <div class="split-head__main">
               <h2 class="display display--l" id="company-title">Mission and vision, in their words.</h2>
             </div>
             <div class="split-head__aside">
-              <p><span class="internal-note">The holding-company story lives here in prose until the mission and vision video is ready. Narrative first —</span> Who Fullsteam is, why vertical software, and how the portfolio compounds. Embedded expansion — payments, lending, insurance, and AI — sits on the software each business already runs. That layer is <a class="arrow-link" href="our-advantage.html">Our Advantage<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+              <p>Every business has work it cannot put off. A winery needs to know its customers. A repair shop needs to manage jobs and payments. A hospitality team needs to keep service moving. Our software is built around those daily jobs, with people who know each industry. That expertise, and the trust customers place in each product, is where we start.</p>
+              <p>We buy mission-critical software and help the businesses behind it grow. Where it fits, we add embedded payments, lending and insurance. We also offer back-office support and enterprise-grade cybersecurity. Our teams use practical AI for things like better search and simpler workflows. The goal is useful software and more time for customers.</p>
+              <p>Each business serves a different market, so growth takes different forms. We pair local industry knowledge with the reach of a larger group. Leaders can share lessons, employees can explore opportunities across our companies and product teams can draw on more expertise. Building on Great means using what already works as the starting point for what comes next.</p>
+              <a class="arrow-link" href="our-advantage.html">Explore Our Advantage<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
           </div>
           <div class="ai-video">
@@ -847,7 +884,7 @@ body.story-lightbox-open { overflow: hidden; }
         </div>
       </div>
 
-      <div class="hero__lower" data-surface="dark" aria-labelledby="story-proof-label">
+      <div class="hero__lower" role="group" data-surface="dark" aria-labelledby="story-proof-label">
         <div class="wrap">
           <div class="story-proof">
             <p class="story-proof__label" id="story-proof-label">Scale at a glance</p>
@@ -858,7 +895,7 @@ body.story-lightbox-open { overflow: hidden; }
               </div>
               <div class="story-proof__cell">
                 <p class="story-proof__n" data-count="2" data-suffix="K+">2K+</p>
-                <p class="story-proof__c">Colleagues</p>
+                <p class="story-proof__c">Employees across our companies</p>
               </div>
               <div class="story-proof__cell">
                 <p class="story-proof__n" data-count="70" data-suffix="K+">70K+</p>
@@ -866,7 +903,7 @@ body.story-lightbox-open { overflow: hidden; }
               </div>
               <div class="story-proof__cell">
                 <p class="story-proof__n" data-count="75" data-prefix="$" data-suffix="B+">$75B+</p>
-                <p class="story-proof__c">Processed on Fullsteam Pay</p>
+                <p class="story-proof__c">Processed on Fullsteam Pay, cumulative</p>
               </div>
             </div>
           </div>
@@ -879,6 +916,7 @@ body.story-lightbox-open { overflow: hidden; }
         <header class="band__head">
           <h2 class="display display--l" id="chapters-title">How we got here.</h2>
           <div class="chapters-intro">
+            <p class="lede">From our founding to today’s work in AI and sales, Fullsteam has grown by adding businesses and skills. The common thread is essential software built for the way each industry works.</p>
           </div>
         </header>
         <div class="chapters-layout">
@@ -914,7 +952,7 @@ body.story-lightbox-open { overflow: hidden; }
                 <figure class="tl-entry__thumb"><img src="assets/img/founders.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
                 <div class="tl-entry__body">
                   <h3 class="tl-entry__title">Founding</h3>
-                  <p class="tl-entry__copy">Fullsteam launched to power vertical software through integrated payments and shared services — a permanent home for the companies that join, with their names and teams intact.</p>
+                  <p class="tl-entry__copy">Fullsteam began in 2018 with a focus on software built for each industry. Its first year brought six acquisitions. We also began building a payments platform for these businesses.</p>
                 </div>
               </article>
               <article class="tl-entry" id="milestone-offices" data-era="offices">
@@ -922,7 +960,7 @@ body.story-lightbox-open { overflow: hidden; }
                 <figure class="tl-entry__thumb"><img src="assets/img/careers.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
                 <div class="tl-entry__body">
                   <h3 class="tl-entry__title">Office openings</h3>
-                  <p class="tl-entry__copy">The first offices opened in Auburn and New York, close to the operators building the software and the customers running it.</p>
+                  <p class="tl-entry__copy">The first offices opened in Auburn and New York. Since then, more teams have brought software, payment tools and industry knowledge into the group.</p>
                 </div>
               </article>
               <article class="tl-entry" id="milestone-llms" data-era="llms">
@@ -930,7 +968,7 @@ body.story-lightbox-open { overflow: hidden; }
                 <figure class="tl-entry__thumb"><img src="assets/img/erp.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
                 <div class="tl-entry__body">
                   <h3 class="tl-entry__title">Building on LLMs</h3>
-                  <p class="tl-entry__copy">AI tools are built on the vertical data the software already holds — large language models applied to one industry’s work, not a generic model set on top.</p>
+                  <p class="tl-entry__copy">Large language models can help software make better use of the data it already holds. We focus on tools that help customers search, find answers and get work done.</p>
                 </div>
               </article>
               <article class="tl-entry" id="milestone-sdr" data-era="sdr">
@@ -938,7 +976,7 @@ body.story-lightbox-open { overflow: hidden; }
                 <figure class="tl-entry__thumb"><img src="assets/img/hospitality.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
                 <div class="tl-entry__body">
                   <h3 class="tl-entry__title">SDR team expansion</h3>
-                  <p class="tl-entry__copy">Sales and marketing investment grew the team that opens conversations with founders and customers. The people who built the software stay. The bench behind them gets deeper.</p>
+                  <p class="tl-entry__copy">We have built up sales and marketing teams that connect with founders and customers. They help our software businesses reach new buyers and share what they learn across Fullsteam.</p>
                 </div>
               </article>
             </div>
@@ -950,7 +988,8 @@ body.story-lightbox-open { overflow: hidden; }
     <section class="band band--ink" id="leadership" data-surface="dark" aria-labelledby="leadership-title">
       <div class="wrap">
         <header class="band__head band__head--solo">
-          <h2 class="display display--l" id="leadership-title">Management team</h2>
+          <h2 class="display display--l" id="leadership-title">The people leading what comes next.</h2>
+          <p class="lede leadership__lede">Our leaders know software, payments, finance, tech and acquisitions. They work with teams across Fullsteam to support products and customers. The people who know each market bring the insight that guides this work.</p>
         </header>
         <div class="leaders">
           <article class="leader-card">
@@ -991,11 +1030,11 @@ body.story-lightbox-open { overflow: hidden; }
     <section class="close" id="close" data-surface="light" aria-labelledby="close-title">
       <div class="close__inner">
         <div>
-          <h2 class="display display--l" id="close-title">A home for your business.</h2>
-          <p class="close__lede">Software first, then AI and payments. Certainty of close, brands that keep their names, and a team that scales what you built.</p>
+          <h2 class="display display--l" id="close-title">See what we’re building on.</h2>
+          <p class="close__lede">Explore the software behind Fullsteam and the industries it serves.</p>
         </div>
         <div class="close__actions">
-          <a class="btn" href="for-founders.html">Acquisitions</a>
+          <a class="btn" href="vertical-software.html">Explore our verticals</a>
         </div>
       </div>
     </section>
