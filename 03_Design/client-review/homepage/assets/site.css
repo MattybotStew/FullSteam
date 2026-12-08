@@ -144,15 +144,30 @@ button { font: inherit; color: inherit; }
 
 /* ---------------------------------------------------------------------- buttons */
 .btn {
+  position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 44px; padding: 0 28px;
   border: 0; border-radius: 999px;
   background: var(--gold); color: var(--ink);
   font-weight: 700; font-size: 14px; letter-spacing: -.01em;
   white-space: nowrap; cursor: pointer;
-  transition: background-color 160ms var(--e-quick), transform 160ms var(--e-quick);
+  transition: color 420ms var(--e), background-color 420ms var(--e), transform 160ms var(--e-quick);
 }
-.btn:hover { background: color-mix(in srgb, var(--gold) 90%, #000); }
+/* Universal button hover: the sub-hero blob field fades in behind the label on
+   a dark base, and the label turns white. Applies to every .btn, ghost included. */
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-color: var(--brand-ink);
+  background-image:
+    radial-gradient(60% 120% at 100% 30%, rgba(132, 189, 0, .7) 0%, rgba(132, 189, 0, 0) 100%),
+    radial-gradient(50% 120% at 0% 100%, rgba(0, 88, 124, .75) 0%, rgba(0, 88, 124, 0) 100%);
+  background-repeat: no-repeat;
+  opacity: 0; transition: opacity 520ms var(--e);
+}
+.btn:hover::before,
+.btn:focus-visible::before { opacity: 1; }
+.btn:hover,
+.btn:focus-visible { color: #fff; }
 .btn:active { transform: translateY(1px); }
 .btn--sm { padding: 0 18px; font-size: 13px; }
 .btn svg { width: 12px; height: 12px; flex: none; }
@@ -160,7 +175,8 @@ button { font: inherit; color: inherit; }
   background: transparent; color: #fff;
   border: 1px solid rgba(255, 255, 255, .34);
 }
-.btn--ghost:hover { background: rgba(255, 255, 255, .1); }
+.btn.btn--ghost:hover,
+.btn.btn--ghost:focus-visible { color: #fff; border-color: transparent; }
 
 /* ---------------------------------------------------------------------- header chrome */
 .bar__logo {
@@ -360,7 +376,7 @@ button { font: inherit; color: inherit; }
     radial-gradient(closest-side, rgba(132, 189, 0, .9) 0%, rgba(132, 189, 0, .55) 60%, rgba(132, 189, 0, 0) 100%),
     radial-gradient(closest-side, rgba(0, 88, 124, .95) 0%, rgba(0, 88, 124, .6) 62%, rgba(0, 88, 124, 0) 100%),
     radial-gradient(closest-side, rgba(255, 198, 0, .9) 0%, rgba(255, 198, 0, .5) 60%, rgba(255, 198, 0, 0) 100%);
-  background-size: 60% 90%, 75% 110%, 50% 80%;
+  background-size: 110% 150%, 140% 170%, 100% 130%;
   background-position: 100% 0%, 45% 115%, 100% 100%;
   background-repeat: no-repeat;
   -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
@@ -389,15 +405,27 @@ button { font: inherit; color: inherit; }
   -webkit-mask-position: 50% 50%;
   mask-position: 50% 50%;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .dual-cta__block:hover .dual-cta__wash,
-  .dual-cta__block:focus-visible .dual-cta__wash {
-    animation: dualCtaDrift 9s ease-in-out infinite alternate;
-  }
+/* Hover fills. Our Advantage: blobs weighted right on an ink base.
+   Vertical Software: blobs weighted left on a navy base. Static (no drift). */
+.dual-cta__block--advantage .dual-cta__wash {
+  background-color: var(--brand);
+  background-image:
+    radial-gradient(55% 90% at 82% 35%, rgba(132, 189, 0, .9) 0%, rgba(132, 189, 0, .5) 55%, rgba(132, 189, 0, 0) 100%),
+    radial-gradient(45% 90% at 4% 110%, rgba(255, 198, 0, .85) 0%, rgba(255, 198, 0, .45) 58%, rgba(255, 198, 0, 0) 100%),
+    radial-gradient(40% 80% at 100% 0%, rgba(4, 20, 27, .9) 0%, rgba(4, 20, 27, 0) 100%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
 }
-@keyframes dualCtaDrift {
-  from { background-position: 100% 0%, 45% 115%, 100% 100%; }
-  to   { background-position: 96% 6%, 50% 108%, 92% 96%; }
+.dual-cta__block--story .dual-cta__wash {
+  background-color: var(--green-ink);
+  background-image:
+    radial-gradient(55% 90% at 18% 35%, rgba(132, 189, 0, .9) 0%, rgba(132, 189, 0, .5) 55%, rgba(132, 189, 0, 0) 100%),
+    radial-gradient(45% 90% at 96% 110%, rgba(255, 198, 0, .85) 0%, rgba(255, 198, 0, .45) 58%, rgba(255, 198, 0, 0) 100%),
+    radial-gradient(40% 80% at 0% 0%, rgba(0, 88, 124, .9) 0%, rgba(0, 88, 124, 0) 100%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
 }
 .dual-cta__top,
 .dual-cta__lede { position: relative; z-index: 1; }
