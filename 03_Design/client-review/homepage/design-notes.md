@@ -1904,3 +1904,22 @@ test rigs.
 - Verified: homepage and both rigs decode their new source (readyState 4, no media error); the
   three interior pages ship their restored player and decode `hero-sizzle.mp4`; no horizontal
   overflow at 1440 / 1280 / 1024 / 390.
+
+## 2026-12-10 — Hero video rigs reviewed: contrast measured, scrim locked (no code change)
+
+Read-only review of `variants/video-tests/hero-morning-v3.html` and `…-v3-2.html` at 1440×900,
+1280×800, 1024×768 and 390×844. Canonical record: KB **§30.8**. Nothing in the rig was edited.
+
+- **Layout passes:** no horizontal overflow at any width; the three-line h1 survives at 44vw
+  throughout (636/110 px at 1440 → 172/29.8 at 390); 0 console errors.
+- **Reduced motion passes:** the clip does not autoplay under `prefers-reduced-motion: reduce`.
+- **Contrast is the finding, and it is now closed by decision.** Glyph-masked measurement against
+  the rendered plate, scrim included: at 1440 the worst 5% of headline pixels sit below 3:1 in 7 of
+  8 sampled seconds (worst 1.68:1 at t≈85, the sunlit wedding arch); at 390, 3 of 8. Cause is the
+  scrim's clear centre (`.hero__media-scrim`, `hero-video-test.css:76`).
+- **Owner decision: the scrim stays as drawn.** No scrim change and no text-local workaround
+  (no shadow, gradient or backing plate). The measurement is the record of the accepted risk.
+- Still open: no mobile rendition (26–27 MB, `preload="auto"`, no poster); `.bar__logo` is 126×34
+  at 390, under the 44 px floor; `.test-tag` must not ship.
+- Do not re-litigate that the two cuts are "the same film": the logo lockup differs by frame rows
+  (§30.7), and `…_v3_2` is the homepage source because of it.

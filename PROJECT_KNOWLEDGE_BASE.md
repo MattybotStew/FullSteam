@@ -3327,3 +3327,39 @@ The interior placeholder players stay. **No IA, copy or hero composition changed
 - Record: `design-notes.md` § 2026-12-10. Verified: homepage + both rigs decode their new source
   (readyState 4, no media error); the three interior pages decode `hero-sizzle.mp4`; no horizontal
   overflow at 1440/1280/1024/390.
+
+### 30.8 Hero video rigs — contrast review and scrim decision (2026-12-10)
+
+Review of `variants/video-tests/hero-morning-v3.html` and `…-v3-2.html` at 1440×900, 1280×800,
+1024×768 and 390×844. Read-only pass; **no code changed**. Served locally on a Range-capable
+server — Python's `http.server` sends no byte ranges, so the MP4 is not seekable there and any
+"frame at t=60" read off it is really frame 0.
+
+- **Layout:** no horizontal overflow at any width (`scrollWidth == innerWidth`). The h1 holds
+  three lines at every width, box pinned to **44vw**: 636 px / 110 px type at 1440, 566 / 97.8 at
+  1280, 453 / 78.2 at 1024, 172 / 29.8 at 390. Nothing clipped. Console: 0 errors, 0 warnings.
+- **Reduced motion:** verified — with `prefers-reduced-motion: reduce` the clip does not
+  autoplay (`autoplay=false`, paused at t=0), leaving the brand field as the plate.
+- **Contrast, measured** (glyph-masked: text screenshot minus background screenshot at the same
+  paused frame; white h1 against the rendered plate *including* the scrim; samples at 0/10/20/30/
+  45/60/75/85 s). At **1440** the worst 5% of glyph pixels fall below **3:1 in 7 of 8** samples and
+  below 4.5:1 in 8 of 8; worst **1.68:1 at t≈85** (the sunlit wedding arch). At **390**, 3 of 8
+  below 3:1, worst 1.72:1.
+- **Cause:** `.hero__media-scrim` (`variants/video-tests/hero-video-test.css:76`) is
+  `rgba(0,15,22,0)` from 0–45% of the radial radius at `50% 47%` — i.e. clear at the centre of the
+  plate, exactly where the headline sits. Legibility is whatever the current frame is; only the
+  0.12–0.22 linear layer darkens it.
+- **DECISION — scrim (owner, 2026-12-10): do not change it.** No scrim change, no text-shadow, no
+  text-local gradient, no per-letter backing plate. The figures above are an **accepted, recorded
+  risk** concentrated in the bright late shots. Do not reopen this as a polish finding.
+- **Open, not fixed:** (1) no mobile rendition of the opening cut — 26–27 MB at 1920×1080 with
+  `preload="auto"` and no `poster`; the `hero-sizzle-mobile.mp4` precedent exists but is no longer
+  staged. (2) `.bar__logo` is **126×34 at 390** (`hero-video-test.css:204`), under the 44 px tap
+  floor; menu 46×46 and CTA 83×44 pass. (3) `.test-tag` is harness furniture and must not travel
+  into `index.html`.
+- **Correction to an earlier read:** the two cuts are **not** interchangeable. The business-unit
+  lockup is burned at different heights (rows 934–963 of 1080, §30.7), which is why `index.html`
+  takes `…_v3_2`. Independent check agrees with §30.7 rather than contradicting it: SSIM 0.9958,
+  PSNR 35.5 dB average, mean per-pixel difference 0.0–0.93/255 — a logo-bounded diff inside an
+  otherwise identical picture.
+- Record: `03_Design/client-review/homepage/design-notes.md` § 2026-12-10 (review).
