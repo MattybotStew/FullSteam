@@ -80,11 +80,15 @@ jobs:
           # band, verticals accordion, AI, founders, way-finder), plus the
           # interior pages: Vertical Software, Our Advantage, Our Story, Careers, Acquisitions.
           # HTML + logos + hero clip + local section photography (2026-11-02
-          # ledger build; hero clip replaced 2026-11-16). design-notes.md and
-          # linkedin-slots.md stay out of _site on purpose. The hero plays
-          # assets/hero-sizzle.mp4 (client montage, 1920×1080, 40 MB) — the
-          # 1280×720 hero-sizzle-mobile.mp4 (18 MB) is picked by <source media>
-          # under 900px, and hero-fallback.mp4 is the last-resort source.
+          # ledger build; hero clip replaced 2026-11-16, re-cut 2026-12-10).
+          # design-notes.md and linkedin-slots.md stay out of _site on purpose.
+          # The homepage opening plays assets/hero-morning-v3-2.mp4 (the lifted-logo
+          # cut, because the 100svh plate crops ~30px off the bottom); the interior
+          # video slots (Our Advantage AI panel, Our Story mission, Acquisitions
+          # founder tabs) play assets/hero-morning-v3.mp4 at a true 16:9 frame.
+          # hero-fallback.mp4 is the last-resort source. hero-sizzle.mp4 and its
+          # mobile cut are retired (2026-12-10): no page references them, so they
+          # are no longer staged. The files stay on disk and in git history.
           mkdir -p _site/03_Design/client-review/homepage/assets/img
           cp 03_Design/client-review/homepage/index.html \
              03_Design/client-review/homepage/vertical-software.html \
@@ -97,8 +101,6 @@ jobs:
           cp 03_Design/client-review/homepage/assets/fullsteam-logo.svg \
              03_Design/client-review/homepage/assets/fullsteam-logo-dark.svg \
              03_Design/client-review/homepage/assets/hero-fallback.mp4 \
-             03_Design/client-review/homepage/assets/hero-sizzle.mp4 \
-             03_Design/client-review/homepage/assets/hero-sizzle-mobile.mp4 \
              03_Design/client-review/homepage/assets/hero-morning-v3.mp4 \
              03_Design/client-review/homepage/assets/hero-morning-v3-2.mp4 \
              03_Design/client-review/homepage/assets/site.css \

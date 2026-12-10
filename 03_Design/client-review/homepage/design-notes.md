@@ -1890,10 +1890,36 @@ media replaced the old files, so no page references moved.
   `?v=4` in `index.html` to bust the Pages cache; the two video-test rigs are bumped the same
   way. Both masters are ~160 MB, so they stay outside git (`.gitignore` already allow-lists the
   two web cuts).
-- **Unchanged:** `hero-sizzle.mp4` still serves the Our Advantage AI panel, Our Story mission
-  slot and the Acquisitions founder-film tabs; `hero-fallback.mp4` is still the last-resort
-  homepage source; no poster or still was regenerated (neither page's poster is a frame of
-  these clips).
 - Verified both cuts decode and play in the homepage opening and both test rigs (local static
   server). No layout change — media only.
+
+### Then the interior players were removed (same day)
+
+Client direction: **the only video the site ships is the homepage opening**, plus the two
+video-test rigs. Every interior placeholder player was deleted rather than pointed at the new
+cuts.
+
+- **Removed:** the Our Advantage `#ai` panel's "Overview video" block (player + kicker + its
+  `sr-only` description), the Our Story mission-slot player, and the Acquisitions founder strip
+  (`#founderGallery`) together with its `<dialog id="filmModal">` player and the 24 lines of
+  modal JS. No trigger remains, so no dead wiring: `<div>`, `<article>`, `<section>`, `<video>`
+  and `<script>` tags all balance, and the remaining page JS (menu, panel switching) still runs.
+- **Why it is a deletion, not a swap:** all three were placeholders standing in for real masters
+  (a dedicated AI story, Mike and Greg's mission film, actual founder interviews). Pointing them
+  at an opening montage would have put the same 87s film on four pages and implied content the
+  client has not produced. `content-slots.md` now records all three slots as **not shipped**.
+- **Cut assignment is therefore moot for the interiors.** Only the homepage keeps a video, and it
+  keeps **v3-2** because its `100svh` plate with `object-fit: cover` crops ~30px off the bottom,
+  which would clip the low logo band. The two cuts differ only there: a 30px band in rows
+  934–963 of 1080; every other pixel is identical at 15 sampled timestamps.
+- **What stays:** `hero-morning-v3-2.mp4` (homepage, `?v=4`) and `hero-morning-v3.mp4` (the
+  `hero-morning-v3.html` test rig, `?v=4`). `hero-fallback.mp4` remains the homepage's
+  last-resort `<source>`. `hero-morning-v3-2.mp4` is also the `…-v3-2.html` test rig's clip.
+- **Retired:** `hero-sizzle.mp4` and `hero-sizzle-mobile.mp4` (no references, no longer staged by
+  `pages.yml`; files kept on disk and in git history). The `.ai-video` / `.film-*` CSS is left in
+  place in the two pages, unused, for when the real masters arrive.
+- Verified: index ships exactly one `<video>` and it decodes (readyState 4, no media error); Our
+  Advantage, Our Story and Acquisitions ship **zero** `<video>` elements; menu and panel-switch JS
+  still work; no horizontal overflow at 1440 / 1280 / 1024 / 390.
+
 

@@ -1115,76 +1115,9 @@ body.menu-open { overflow: hidden; }
                         <p class="hero__eyebrow">For software founders</p>
                         <h1 class="hero__title" id="acq-title"><span class="hero__line">Build on what</span><span class="hero__line">you already made</span><span class="hero__line"><em>great.</em></span></h1>
             <p class="lede">More relevant. More capable. More competitive.</p>
-            <div class="founder-film" id="founderGallery" role="group" aria-label="Fullsteam stories">
-              <div class="founder-film__viewport">
-                <div class="founder-film__track">
-                  <!-- One film slot. The four founder stories all played the same placeholder
-                       demo reel (design-notes 2026-11-09), so the strip is a single card under
-                       the copy until the client supplies the real founder films. -->
-                  <button type="button" class="founder-film__tab" id="founder-tab-0" aria-haspopup="dialog" data-video="assets/hero-sizzle.mp4">
-                    <span class="founder-film__thumb">
-                      <img class="founder-film__media" src="assets/img/careers/voice-founder.jpg" alt="" width="720" height="405" decoding="async">
-                      <span class="founder-film__scrim" aria-hidden="true"></span>
-                      <span class="founder-film__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-                    </span>
-                    <span class="founder-film__body">
-                      <span class="founder-film__badge">Company film</span>
-                      <span class="founder-film__name">See a Featured Story</span>
-                    </span>
-                                    </button>
-                  <!-- Dormant: the other three stories return as soon as the client supplies
-                       the real founder films. To restore — remove this wrapper comment and set
-                       .founder-film__track back to repeat(4, minmax(0,1fr)) (see the CSS note).
-
-                  <button type="button" class="founder-film__tab" id="founder-tab-1" aria-haspopup="dialog" data-video="assets/hero-sizzle.mp4">
-                    <span class="founder-film__thumb">
-                      <img class="founder-film__media" src="assets/img/careers/voice-founder-stayed.jpg" alt="" width="720" height="405" loading="lazy" decoding="async">
-                      <span class="founder-film__scrim" aria-hidden="true"></span>
-                      <span class="founder-film__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-                    </span>
-                    <span class="founder-film__body">
-                      <span class="founder-film__badge">Founder story</span>
-                      <span class="founder-film__name">Why the founder stayed</span>
-                    </span>
-                                    </button>
-
-                  <button type="button" class="founder-film__tab" id="founder-tab-2" aria-haspopup="dialog" data-video="assets/hero-sizzle.mp4">
-                    <span class="founder-film__thumb">
-                      <img class="founder-film__media" src="assets/img/careers/voice-employee.jpg" alt="" width="720" height="405" loading="lazy" decoding="async">
-                      <span class="founder-film__scrim" aria-hidden="true"></span>
-                      <span class="founder-film__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-                    </span>
-                    <span class="founder-film__body">
-                      <span class="founder-film__badge">Employee story</span>
-                      <span class="founder-film__name">A day on the operating team</span>
-                    </span>
-                                    </button>
-
-                  <button type="button" class="founder-film__tab" id="founder-tab-3" aria-haspopup="dialog" data-video="assets/hero-sizzle.mp4">
-                    <span class="founder-film__thumb">
-                      <img class="founder-film__media" src="assets/img/founders.jpg" alt="" width="720" height="405" loading="lazy" decoding="async">
-                      <span class="founder-film__scrim" aria-hidden="true"></span>
-                      <span class="founder-film__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-                    </span>
-                    <span class="founder-film__body">
-                      <span class="founder-film__badge">Leadership</span>
-                      <span class="founder-film__name">Built to keep its name</span>
-                    </span>
-                                    </button>
-                  -->
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
-      <dialog class="film-modal" id="filmModal" aria-label="Video player">
-        <button type="button" class="film-modal__close" aria-label="Close video">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-        <video class="film-modal__video" controls playsinline preload="metadata"></video>
-        <p class="film-modal__caption" id="filmModalCaption"></p>
-      </dialog>
     </section>
 
     <section class="band band--paper" id="why" data-surface="light" aria-labelledby="why-title">
@@ -1481,52 +1414,6 @@ body.menu-open { overflow: hidden; }
     });
     menuPanel.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () { closeMenu(); });
-    });
-  }
-
-  var founderFilm = document.getElementById("founderGallery");
-  var filmModal = document.getElementById("filmModal");
-  if (founderFilm && filmModal && typeof filmModal.showModal === "function") {
-    var fgTabs = founderFilm.querySelectorAll(".founder-film__tab");
-    var filmVideo = filmModal.querySelector(".film-modal__video");
-    var filmCaption = document.getElementById("filmModalCaption");
-    var filmClose = filmModal.querySelector(".film-modal__close");
-    var filmTrigger = null;
-
-    function openFilm(tab) {
-      var src = tab.getAttribute("data-video");
-      if (!src) return;
-      filmTrigger = tab;
-      var badge = tab.querySelector(".founder-film__badge");
-      var name = tab.querySelector(".founder-film__name");
-      filmCaption.textContent = (badge ? badge.textContent.trim() : "") +
-        (name ? " — " + name.textContent.trim() : "");
-      filmVideo.src = src;
-      filmModal.showModal();
-      filmVideo.play().catch(function () { /* autoplay policy: controls remain */ });
-    }
-
-    function closeFilm() {
-      if (filmModal.open) filmModal.close();
-    }
-
-    fgTabs.forEach(function (tab) {
-      tab.addEventListener("click", function () { openFilm(tab); });
-    });
-
-    filmClose.addEventListener("click", closeFilm);
-
-    filmModal.addEventListener("click", function (e) {
-      if (e.target === filmModal) closeFilm();
-    });
-
-    filmModal.addEventListener("close", function () {
-      filmVideo.pause();
-      filmVideo.removeAttribute("src");
-      filmVideo.load();
-      filmCaption.textContent = "";
-      if (filmTrigger) filmTrigger.focus();
-      filmTrigger = null;
     });
   }
 

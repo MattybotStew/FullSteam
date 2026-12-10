@@ -3294,3 +3294,35 @@ Our Advantage changes are still not in Figma. Record: `design-notes.md` § 2026-
 **Reconciliation rule:** this section and the built HTML win for *what exists*; §14/§23/§24 win
 for *what is locked*; `design.md`/`wireframes.md` remain the intent and wireframe tracks and
 should be amended deliberately, not silently overwritten from the build.
+
+### 30.7 Video media — one hero, three pages, nothing else (2026-12-10)
+
+The client re-exported both opening cuts **in place** (names unchanged:
+`assets/hero-morning-v3.mp4`, `assets/hero-morning-v3-2.mp4`), then directed that **the only
+video the site ships is the homepage opening plus the two video-test rigs**. Every interior
+placeholder player was deleted. **No IA, copy or hero composition changed** — media only.
+
+- **The two cuts are one film.** Frame comparison at 15 timestamps: identical wherever no logo is
+  burned in (PSNR `inf`–71 dB), 30–36 dB where one is. The differing pixels are bounded to
+  **rows 934–963 of 1080** — the business-unit lockup sits lower in v3, higher in v3-2.
+- **Where video still exists:**
+
+  | Page | Slot | Clip |
+  | --- | --- | --- |
+  | Homepage `index.html` | Opening plate (Axis A) | **v3-2** — `100svh` + `object-fit: cover` crops ~30px off the bottom, so the low logo band would clip |
+  | `variants/video-tests/hero-morning-v3.html` | Test rig plate | **v3** |
+  | `variants/video-tests/hero-morning-v3-2.html` | Test rig plate | **v3-2** |
+
+- **Removed 2026-12-10 (placeholder players, no replacement):** the Our Advantage `#ai` panel's
+  "Overview video" block; the Our Story mission-slot player; the Acquisitions founder strip
+  (`#founderGallery`) with its `<dialog id="filmModal">` player and modal JS. They now ship
+  **zero** `<video>` elements. All three had been standing in for real masters — a dedicated AI
+  story, the Mike/Greg mission film, actual founder interviews — so pointing them at an opening
+  montage would have implied content the client has not produced.
+  `content-slots.md` records all three slots as **not shipped**.
+- **`hero-sizzle.mp4` + `hero-sizzle-mobile.mp4` retired from publication.** No page references
+  them; `pages.yml` no longer stages them (≈58 MB less payload). Files stay on disk and in git
+  history — pruning history is a separate decision. `credits.json` marks both RETIRED.
+  `hero-fallback.mp4` is still the homepage's last-resort `<source>`.
+- Record: `design-notes.md` § 2026-12-10. Verified: index ships one decoding `<video>`; the three
+  interior pages ship none; menu and panel JS intact; no horizontal overflow at 1440/1280/1024/390.

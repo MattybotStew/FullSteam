@@ -135,7 +135,7 @@ On-page name is **Acquisitions** (2026-10-22). File name is unchanged. Sitemap l
 | Beat "Acquisitions" + **H1** (intent) | Page promise | Draft — rename | Never "exit". Preferred name over For Founders; lock not amended |
 | Lede | Support | Draft | Systems of record + AI/payments/operational excellence; software first, certainty of close (2026-10-01) |
 | 01 "Why Fullsteam" + H2 (intent) | The offer | Draft | Values fit, close, scale |
-| Founder video slots (featured + 3) | Video | Placeholder | One featured slot plus three more, each with a caption. No assets. Do not name a founder until confirmed |
+| Founder video slots (featured + 3) | Video | Placeholder | One featured slot plus three more, each with a caption. No assets. Do not name a founder until confirmed. **Not shipped** — the film strip and its modal player were removed 2026-12-10 until real founder films exist |
 | → 4-step list (We talk → real fit → clean close → keeps going) | Process | Placeholder | Structural only: no timelines, multiples, or deal terms |
 | 03 "What we look for" + H2 "Software built for one industry." | Fit | Draft | Lead with industry, not an acquisition count; software = system of record, AI/payments added after |
 | 03 CTA "Explore our vertical solutions" | Cross-link | Locked | |
@@ -251,7 +251,7 @@ On-page name is **Our Advantage** (client rename 2026-10-22, propagated repo-wid
 | Payments — hardware photo + text | Detail | Placeholder | Stays inside Payments |
 | Payments — testimonial | Proof | Placeholder | Optional. Do not publish a named quote until confirmed |
 | AI — three use-case examples | Detail | **Draft — review** | Hi-fi `#ai` cards use homepage AI list copy (Modernize / Build / Automate; 01–03 mono). No `.ex` example lines. Never headcount |
-| AI — video | Video | **Draft — review** | Brings the three use cases together. Client-review `#ai` panel wires homepage hero sources (`assets/hero-sizzle.mp4` → `assets/hero-fallback.mp4`; poster `assets/img/hero.jpg`; native controls, 16:9) until a dedicated AI story master is supplied. Homepage AI band is still a wayfinder only |
+| AI — video | Video | Placeholder | Brings the three use cases together. **No player shipped** — the 2026-12-10 pass removed the placeholder video from the `#ai` panel. Needs a dedicated AI story master before the slot returns. Homepage AI band is still a wayfinder only |
 | Lending / Insurance panels | Detail | **Intent** | Unchanged overviews. No rates or terms |
 | **Sales & Marketing — overview** | Detail | **Intent** | How the group's go-to-market strength grows a business after the close. An overview, not a service menu — no CRM, lead source, or campaign names |
 | **Sales & Marketing — three cards** | Detail | **Intent** | Sales (knows the vertical) · Marketing (niche campaigns, real customer stories) · Cross-sell (payments, lending, insurance into the existing base). Body detail is `[placeholder]` |
@@ -277,7 +277,7 @@ On-page name is **Our Advantage** (client rename 2026-10-22, propagated repo-wid
 | KPI strip — 100+ businesses · 2,000+ people · 70,000+ customers · $75B+ on Fullsteam Pay* | Proof | **Placeholder** | All `[placeholder]`; *cumulative; **no revenue/run-rate/profitability** |
 | Marquee backers (Aquiline · Sixth Street · ADIA) | Trust signal | Draft | **Confirm publishability** |
 | 01 "The company" + H2 (intent) | Identity | Draft | |
-| Mission / vision video | Video | Placeholder | Mike and Greg will produce it. Slot only — no asset |
+| Mission / vision video | Video | Placeholder | Mike and Greg will produce it. Slot only — no asset. **Not shipped** — the placeholder player was removed 2026-12-10 |
 | 02 "Chapters" + H2 "How the home came together." | Story | Draft | **Do not invent a timeline.** Year labels stay blank |
 | 02 chapter cards (6 × year + title + body) | Chapters | Placeholder | Narratives, not a company timeline |
 | 03 "Leadership" + H2 (intent) — **section below the chapters** | People | Draft | Standalone page retired (client, 2026-10-28); mirrors the live leadership page |
