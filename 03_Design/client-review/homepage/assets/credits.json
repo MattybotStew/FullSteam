@@ -286,18 +286,18 @@
   ],
   "videos": [
     {
-      "file": "assets/hero-morning-v3-2.mp4",
-      "slot": "Homepage opening plate (Axis A); also the video-test rig variants/video-tests/hero-morning-v3-2.html",
-      "subject": "Fullsteam opening film, lifted-logo cut \u2014 the business-unit logo lockup sits ~60px above the bottom edge so a 100svh cover crop does not clip it (1920\u00d71080 H.264, 87.4s, silent, 27 MB).",
-      "source": "Client-supplied (fullsteam_hero_90s_morning_v3_2.mp4, re-exported 2026-12-10)",
+      "file": "assets/hero-sizzle.mp4",
+      "slot": "Our Advantage AI panel, Our Story mission slot, and Acquisitions founder-film tabs (shared placeholder). Homepage opening uses hero-morning-v3-2.mp4 as of 2026-12-04. Desktop cut.",
+      "subject": "Fullsteam verticals montage \u2014 15 shots across the portfolio (1920\u00d71080 H.264, 89s, silent, 40 MB). Transcoded 2026-11-16 from the client master `fullsteam-hero-video-2.mp4` at full quality (CRF 20, no denoise).",
+      "source": "Client-supplied (fullsteam-hero-video-2.mp4)",
       "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB \u00a729.7 / OI-16) before launch."
     },
     {
-      "file": "assets/hero-morning-v3.mp4",
-      "slot": "Video-test rig variants/video-tests/hero-morning-v3.html only. The 2026-12-10 pass removed the placeholder players from the Our Advantage AI panel, the Our Story mission slot and the Acquisitions founder strip, so no interior page ships video.",
-      "subject": "Fullsteam opening film, original logo placement (1920\u00d71080 H.264, 87.4s, silent, 26.7 MB). Same cut as v3-2 except the logo band sits at ~87% down the frame.",
-      "source": "Client-supplied (fullsteam_hero_90s_morning_v3.mp4, re-exported 2026-12-10)",
-      "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB \u00a729.7 / OI-16) before launch."
+      "file": "assets/hero-sizzle-mobile.mp4",
+      "slot": "Homepage opening \u2014 same clip under 900px viewport (chosen by <source media>)",
+      "subject": "1280\u00d7720 cut of the same montage (89s, silent, 18 MB)",
+      "source": "Client-supplied (fullsteam-hero-video-2.mp4)",
+      "license": "Fullsteam-owned footage, cleared for the review build"
     },
     {
       "file": "assets/hero-fallback.mp4",
@@ -305,20 +305,6 @@
       "subject": "Mixkit free-licence kitchen clip",
       "source": "Mixkit",
       "license": "Mixkit Free License"
-    },
-    {
-      "file": "assets/hero-sizzle.mp4",
-      "slot": "RETIRED 2026-12-10 \u2014 replaced by hero-morning-v3.mp4 in Our Advantage, Our Story and the Acquisitions founder tabs. No page references it; kept in git history, no longer staged for Pages.",
-      "subject": "Fullsteam verticals montage \u2014 15 shots across the portfolio (1920\u00d71080 H.264, 89s, silent, 40 MB). Transcoded 2026-11-16 from the client master `fullsteam-hero-video-2.mp4` at full quality (CRF 20, no denoise).",
-      "source": "Client-supplied (fullsteam-hero-video-2.mp4)",
-      "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB \u00a729.7 / OI-16) before launch."
-    },
-    {
-      "file": "assets/hero-sizzle-mobile.mp4",
-      "slot": "RETIRED 2026-12-10 \u2014 the homepage has shipped one 1920\u00d71080 source with no <source media> cut since 2026-12-04. No page references it; no longer staged.",
-      "subject": "1280\u00d7720 cut of the same montage (89s, silent, 18 MB)",
-      "source": "Client-supplied (fullsteam-hero-video-2.mp4)",
-      "license": "Fullsteam-owned footage, cleared for the review build"
     }
   ]
 }

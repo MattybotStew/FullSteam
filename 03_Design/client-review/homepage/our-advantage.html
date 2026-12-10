@@ -873,6 +873,18 @@ body.story-lightbox-open { overflow: hidden; }
                 <h2 class="display display--m panel__title" id="title-ai">Practical AI starts with a real use case.</h2>
                 <p class="lede panel__lede">We use AI where it can make software and workflows more useful. It can improve the product, help the customer, and make routine work faster.</p>
               </header>
+              <div class="panel__block">
+                <p class="kicker">Overview video</p>
+                <div class="ai-video">
+                  <video class="ai-video__el" controls playsinline preload="metadata"
+                         poster="assets/img/hero.jpg" width="1920" height="1080"
+                         aria-describedby="ai-video-desc">
+                    <source src="assets/hero-sizzle.mp4" type="video/mp4">
+                    <source src="assets/hero-fallback.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <p class="sr-only" id="ai-video-desc">AI at Fullsteam overview</p>
+              </div>
             </article>
 
             <article class="panel panel--full is-active" id="payments" data-slug="payments" aria-labelledby="title-payments">
