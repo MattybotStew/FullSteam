@@ -1870,30 +1870,37 @@ arrows keep `width`/`height` plus CSS `max-width` so `svg { max-width: 100% }` c
 Open: whether Our Advantage / Our Story should also lose their older `.close` band the way the
 homepage did, and whether the doors should ever replace that band rather than sit under it.
 
-## 2026-12-10 — opening clips re-exported in place
+## 2026-12-10 — opening clips re-exported, published copies renamed to the client's filenames
 
-The client re-exported both 90s opening cuts. The deliverable names did not change — the new
-media replaced the old files, so no page references moved.
+The client re-exported both 90s opening cuts and asked that the published copies **carry the
+client's own filenames** rather than the `hero-morning-v3` names invented for the 2026-12-02
+test rigs.
 
-- **Sources** (Desktop, 2026-12-10): `fullsteam_hero_90s_morning_v3.mp4` and
+- **Sources** (2026-12-10): `fullsteam_hero_90s_morning_v3.mp4` and
   `fullsteam_hero_90s_morning_v3_2.mp4`. Both 1920×1080, 24 fps, 87.4 s, AAC stereo in the
-  master. Copied into `assets/` as the local masters (`…-master.mp4`, ignored, never committed).
-- **Transcodes** (same recipe as 2026-12-02 — CRF 23, `preset slow`, audio dropped,
-  `+faststart`, yuv420p, High profile):
+  master. The 160 MB masters sit at the repo root (`/*.mp4`, ignored, never committed).
+- **Published copies** (same transcode recipe as 2026-12-02 — CRF 23, `preset slow`, audio
+  dropped, `+faststart`, yuv420p, High profile), now named after the masters:
 
   | File | Size | Serves |
   | --- | --- | --- |
-  | `assets/hero-morning-v3.mp4` | 26.7 MB | video-test rig `hero-morning-v3.html` |
-  | `assets/hero-morning-v3-2.mp4` | 27.1 MB | homepage opening (Axis A), video-test rig |
+  | `assets/fullsteam_hero_90s_morning_v3_2.mp4` | 27.1 MB | homepage opening (Axis A) + rig `hero-morning-v3-2.html` |
+  | `assets/fullsteam_hero_90s_morning_v3.mp4` | 26.7 MB | rig `hero-morning-v3.html` |
 
-- **Homepage stays on v3.2** (client direction, 2026-12-10). The `<source>` is bumped to
-  `?v=4` in `index.html` to bust the Pages cache; the two video-test rigs are bumped the same
-  way. Both masters are ~160 MB, so they stay outside git (`.gitignore` already allow-lists the
-  two web cuts).
-- **Unchanged:** `hero-sizzle.mp4` still serves the Our Advantage AI panel, Our Story mission
-  slot and the Acquisitions founder-film tabs; `hero-fallback.mp4` is still the last-resort
-  homepage source; no poster or still was regenerated (neither page's poster is a frame of
-  these clips).
-- Verified both cuts decode and play in the homepage opening and both test rigs (local static
-  server). No layout change — media only.
-
+  Both are referenced at `?v=5` to bust the Pages cache after the rename.
+- **The two cuts are one film.** Frame comparison at 15 timestamps: identical wherever no logo is
+  burned in (PSNR `inf`–71 dB), 30–36 dB where one is. The differing pixels are bounded to
+  **rows 934–963 of 1080** — the business-unit lockup sits lower in v3, higher in v3_2. The
+  homepage takes **v3_2** because its `100svh` plate with `object-fit: cover` crops ~30px off the
+  bottom, which would clip the low logo band.
+- **Interiors keep their placeholder players.** Our Advantage `#ai`, Our Story mission slot and
+  the Acquisitions founder tabs still ship the `hero-sizzle.mp4` montage as a placeholder for
+  masters the client has not produced (dedicated AI story, the Mike/Greg mission film, real
+  founder interviews). They were restored on client direction, not pointed at the new cuts.
+- **`hero-sizzle-mobile.mp4` is no longer referenced** by any page; it is no longer staged for
+  Pages. The file stays on disk. `hero-fallback.mp4` remains the homepage's last-resort source.
+- **No poster regenerated** — `assets/img/hero.jpg` is a generic 2000×1334 still, not a frame of
+  either cut.
+- Verified: homepage and both rigs decode their new source (readyState 4, no media error); the
+  three interior pages ship their restored player and decode `hero-sizzle.mp4`; no horizontal
+  overflow at 1440 / 1280 / 1024 / 390.

@@ -80,11 +80,18 @@ jobs:
           # band, verticals accordion, AI, founders, way-finder), plus the
           # interior pages: Vertical Software, Our Advantage, Our Story, Careers, Acquisitions.
           # HTML + logos + hero clip + local section photography (2026-11-02
-          # ledger build; hero clip replaced 2026-11-16). design-notes.md and
-          # linkedin-slots.md stay out of _site on purpose. The hero plays
-          # assets/hero-sizzle.mp4 (client montage, 1920×1080, 40 MB) — the
-          # 1280×720 hero-sizzle-mobile.mp4 (18 MB) is picked by <source media>
-          # under 900px, and hero-fallback.mp4 is the last-resort source.
+          # ledger build). design-notes.md and linkedin-slots.md stay out of
+          # _site on purpose.
+          # Video (2026-12-10): the homepage opening plays
+          # assets/fullsteam_hero_90s_morning_v3_2.mp4 (the lifted-logo cut, because
+          # the 100svh plate crops ~30px off the bottom). The two video-test rigs
+          # play the _v3 and _v3_2 cuts respectively. The published copies keep the
+          # client's own filenames; the 160 MB masters live at the repo root and are
+          # never committed. hero-sizzle.mp4 is still staged because the interior
+          # placeholder players (Our Advantage AI panel, Our Story mission slot,
+          # Acquisitions founder tabs) still reference it. hero-fallback.mp4 is the
+          # homepage's last-resort source. hero-sizzle-mobile.mp4 is no longer
+          # referenced by any page, so it is not staged.
           mkdir -p _site/03_Design/client-review/homepage/assets/img
           cp 03_Design/client-review/homepage/index.html \
              03_Design/client-review/homepage/vertical-software.html \
@@ -98,9 +105,8 @@ jobs:
              03_Design/client-review/homepage/assets/fullsteam-logo-dark.svg \
              03_Design/client-review/homepage/assets/hero-fallback.mp4 \
              03_Design/client-review/homepage/assets/hero-sizzle.mp4 \
-             03_Design/client-review/homepage/assets/hero-sizzle-mobile.mp4 \
-             03_Design/client-review/homepage/assets/hero-morning-v3.mp4 \
-             03_Design/client-review/homepage/assets/hero-morning-v3-2.mp4 \
+             03_Design/client-review/homepage/assets/fullsteam_hero_90s_morning_v3.mp4 \
+             03_Design/client-review/homepage/assets/fullsteam_hero_90s_morning_v3_2.mp4 \
              03_Design/client-review/homepage/assets/site.css \
              03_Design/client-review/homepage/assets/hero.css \
              _site/03_Design/client-review/homepage/assets/

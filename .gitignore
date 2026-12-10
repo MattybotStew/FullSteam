@@ -82,12 +82,13 @@ _site/
 !03_Design/client-review/homepage/assets/hero-fallback.mp4
 !03_Design/client-review/homepage/assets/hero-sizzle.mp4
 !03_Design/client-review/homepage/assets/hero-sizzle-mobile.mp4
-# 2026-12-02: opening video tests. Transcodes of the client's two 90s candidate
-# cuts (CRF 23, 1080p, audio dropped — the hero is muted). Masters stay local /
-# gitignored; only these ~25 MB web cuts are tracked. Add the pages.yml `cp`
+# 2026-12-02 / renamed 2026-12-10: opening video tests. Transcodes of the client's
+# two 90s candidate cuts (CRF 23, 1080p, audio dropped — the hero is muted). The
+# published copies keep the client's own filenames; the 160 MB masters live at the
+# repo root (`/*.mp4`, ignored) and are never committed. Add the pages.yml `cp`
 # lines at the same time.
-!03_Design/client-review/homepage/assets/hero-morning-v3.mp4
-!03_Design/client-review/homepage/assets/hero-morning-v3-2.mp4
+!03_Design/client-review/homepage/assets/fullsteam_hero_90s_morning_v3.mp4
+!03_Design/client-review/homepage/assets/fullsteam_hero_90s_morning_v3_2.mp4
 # Shared stylesheets for the client-review pages (plain CSS, no third-party
 # media). site.css is the base every page links before its own <style>;
 # hero.css is the interior hero, linked after it. Both are staged by pages.yml.

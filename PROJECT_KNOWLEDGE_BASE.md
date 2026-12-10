@@ -3294,3 +3294,36 @@ Our Advantage changes are still not in Figma. Record: `design-notes.md` § 2026-
 **Reconciliation rule:** this section and the built HTML win for *what exists*; §14/§23/§24 win
 for *what is locked*; `design.md`/`wireframes.md` remain the intent and wireframe tracks and
 should be amended deliberately, not silently overwritten from the build.
+
+### 30.7 Video media — client filenames, hero split, interior placeholders (2026-12-10)
+
+The client re-exported both 90s opening cuts and directed that the **published copies carry the
+client's own filenames**, not the `hero-morning-v3` names invented for the 2026-12-02 test rigs.
+The interior placeholder players stay. **No IA, copy or hero composition changed** — media only.
+
+- **Filenames (published, in `assets/`):** `fullsteam_hero_90s_morning_v3.mp4` and
+  `fullsteam_hero_90s_morning_v3_2.mp4`. The 160 MB masters of the same names sit at the repo
+  root (`/*.mp4`, ignored, never committed); the published copies are the CRF 23 / audio-dropped
+  web encodes.
+- **The two cuts are one film.** Frame comparison at 15 timestamps: identical wherever no logo is
+  burned in (PSNR `inf`–71 dB), 30–36 dB where one is. The differing pixels are bounded to
+  **rows 934–963 of 1080** — the business-unit lockup sits lower in v3, higher in v3_2.
+- **Where video exists:**
+
+  | Page | Slot | Clip |
+  | --- | --- | --- |
+  | `index.html` | Opening plate (Axis A) | **…_v3_2** — `100svh` + `object-fit: cover` crops ~30px off the bottom, so the low logo band would clip |
+  | `variants/video-tests/hero-morning-v3.html` | Test rig plate | **…_v3** |
+  | `variants/video-tests/hero-morning-v3-2.html` | Test rig plate | **…_v3_2** |
+  | Our Advantage `#ai`, Our Story mission, Acquisitions founder tabs | Placeholder players | **`hero-sizzle.mp4`** (unchanged) |
+
+- **Interiors keep their placeholders.** The three interior players were restored on client
+  direction after a short-lived deletion pass; they still play the `hero-sizzle.mp4` montage as a
+  stand-in for masters the client has not produced (a dedicated AI story, the Mike/Greg mission
+  film, real founder interviews). **They are not wired to the opening cuts.**
+- **`hero-sizzle-mobile.mp4` is no longer referenced** by any page and is no longer staged for
+  Pages. The file stays on disk. `hero-fallback.mp4` remains the homepage's last-resort `<source>`.
+  Cache-buster is `?v=5` on the three pages that changed.
+- Record: `design-notes.md` § 2026-12-10. Verified: homepage + both rigs decode their new source
+  (readyState 4, no media error); the three interior pages decode `hero-sizzle.mp4`; no horizontal
+  overflow at 1440/1280/1024/390.
