@@ -3303,8 +3303,9 @@ The interior placeholder players stay. **No IA, copy or hero composition changed
 
 - **Filenames (published, in `assets/`):** `fullsteam_hero_90s_morning_v3.mp4` and
   `fullsteam_hero_90s_morning_v3_2.mp4`. The 160 MB masters of the same names sit at the repo
-  root (`/*.mp4`, ignored, never committed); the published copies are the CRF 23 / audio-dropped
-  web encodes.
+  root (`/*.mp4`, ignored, never committed); the published copies are CRF 13 / `preset slow` /
+  audio-dropped web encodes (~89 MB each) — re-encoded 2026-12-10 at the owner's direction to the
+  highest quality that stays under GitHub's 100 MB per-file limit (see below).
 - **The two cuts are one film.** Frame comparison at 15 timestamps: identical wherever no logo is
   burned in (PSNR `inf`–71 dB), 30–36 dB where one is. The differing pixels are bounded to
   **rows 934–963 of 1080** — the business-unit lockup sits lower in v3, higher in v3_2.
@@ -3323,7 +3324,8 @@ The interior placeholder players stay. **No IA, copy or hero composition changed
   film, real founder interviews). **They are not wired to the opening cuts.**
 - **`hero-sizzle-mobile.mp4` is no longer referenced** by any page and is no longer staged for
   Pages. The file stays on disk. `hero-fallback.mp4` remains the homepage's last-resort `<source>`.
-  Cache-buster is `?v=5` on the three pages that changed.
+  Cache-buster is `?v=6` on the three pages that changed (bumped 2026-12-10 for the CRF 13
+ re-encode; `?v=5` pointed at the CRF 23 copies).
 - Record: `design-notes.md` § 2026-12-10. Verified: homepage + both rigs decode their new source
   (readyState 4, no media error); the three interior pages decode `hero-sizzle.mp4`; no horizontal
   overflow at 1440/1280/1024/390.
@@ -3352,7 +3354,7 @@ server — Python's `http.server` sends no byte ranges, so the MP4 is not seekab
 - **DECISION — scrim (owner, 2026-12-10): do not change it.** No scrim change, no text-shadow, no
   text-local gradient, no per-letter backing plate. The figures above are an **accepted, recorded
   risk** concentrated in the bright late shots. Do not reopen this as a polish finding.
-- **Open, not fixed:** (1) no mobile rendition of the opening cut — 26–27 MB at 1920×1080 with
+- **Open, not fixed:** (1) no mobile rendition of the opening cut — ~89 MB at 1920×1080 with
   `preload="auto"` and no `poster`; the `hero-sizzle-mobile.mp4` precedent exists but is no longer
   staged. (2) `.bar__logo` is **126×34 at 390** (`hero-video-test.css:204`), under the 44 px tap
   floor; menu 46×46 and CTA 83×44 pass. (3) `.test-tag` is harness furniture and must not travel

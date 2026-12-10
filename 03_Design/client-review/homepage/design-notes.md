@@ -1879,15 +1879,17 @@ test rigs.
 - **Sources** (2026-12-10): `fullsteam_hero_90s_morning_v3.mp4` and
   `fullsteam_hero_90s_morning_v3_2.mp4`. Both 1920×1080, 24 fps, 87.4 s, AAC stereo in the
   master. The 160 MB masters sit at the repo root (`/*.mp4`, ignored, never committed).
-- **Published copies** (same transcode recipe as 2026-12-02 — CRF 23, `preset slow`, audio
-  dropped, `+faststart`, yuv420p, High profile), now named after the masters:
+- **Published copies** (re-encoded 2026-12-10 at the owner's direction to the highest quality that
+  stays under GitHub's 100 MB per-file limit — CRF 13, `preset slow`, audio dropped, `+faststart`,
+  yuv420p, High profile), named after the masters:
 
   | File | Size | Serves |
   | --- | --- | --- |
-  | `assets/fullsteam_hero_90s_morning_v3_2.mp4` | 27.1 MB | homepage opening (Axis A) + rig `hero-morning-v3-2.html` |
-  | `assets/fullsteam_hero_90s_morning_v3.mp4` | 26.7 MB | rig `hero-morning-v3.html` |
+  | `assets/fullsteam_hero_90s_morning_v3_2.mp4` | 89.9 MB | homepage opening (Axis A) + rig `hero-morning-v3-2.html` |
+  | `assets/fullsteam_hero_90s_morning_v3.mp4` | 88.7 MB | rig `hero-morning-v3.html` |
 
-  Both are referenced at `?v=5` to bust the Pages cache after the rename.
+  Both are referenced at `?v=6` to bust the Pages cache after the re-encode (`?v=5` was the
+  CRF 23 copies).
 - **The two cuts are one film.** Frame comparison at 15 timestamps: identical wherever no logo is
   burned in (PSNR `inf`–71 dB), 30–36 dB where one is. The differing pixels are bounded to
   **rows 934–963 of 1080** — the business-unit lockup sits lower in v3, higher in v3_2. The
@@ -1919,7 +1921,7 @@ Read-only review of `variants/video-tests/hero-morning-v3.html` and `…-v3-2.ht
   scrim's clear centre (`.hero__media-scrim`, `hero-video-test.css:76`).
 - **Owner decision: the scrim stays as drawn.** No scrim change and no text-local workaround
   (no shadow, gradient or backing plate). The measurement is the record of the accepted risk.
-- Still open: no mobile rendition (26–27 MB, `preload="auto"`, no poster); `.bar__logo` is 126×34
+- Still open: no mobile rendition (~89 MB, `preload="auto"`, no poster); `.bar__logo` is 126×34
   at 390, under the 44 px floor; `.test-tag` must not ship.
 - Do not re-litigate that the two cuts are "the same film": the logo lockup differs by frame rows
   (§30.7), and `…_v3_2` is the homepage source because of it.
