@@ -1170,25 +1170,6 @@
       margin: 0;
       justify-self: end;
     }
-    .careers__body {
-      grid-column: 1 / -1;
-      margin: 18px 0 0;
-      max-width: 62ch;
-      font-size: var(--t-lede);
-      color: var(--muted);
-    }
-    .careers__tag {
-      grid-column: 1 / -1;
-      margin: 10px 0 0;
-      font-size: var(--t-small);
-      color: var(--muted);
-    }
-    .verts__close {
-      margin-top: clamp(28px, 3.4vw, 42px);
-      font-size: var(--t-lede);
-      color: var(--muted);
-      max-width: 62ch;
-    }
     .careers__media {
       position: relative;
       /* 16:10 at full wrap width was 1280×800 — nearly a whole viewport for one
@@ -1279,7 +1260,6 @@
       border-bottom: 1px solid var(--ink);
     }
     .posts__head p { margin-top: 0; font-size: var(--t-small); color: var(--muted); }
-    .posts__title { margin: 0 0 6px; font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
     .posts__nav { display: flex; gap: 8px; flex: 0 0 auto; }
     .posts__btn {
       width: 44px; height: 44px;
@@ -1763,7 +1743,7 @@
               <span class="vp__name">Wine</span>
               <span class="vp__details" id="vp-1">
                 <span class="vp__meta">+3M</span>
-                <span class="vp__desc">unique customers purchase wine</span>
+                <span class="vp__desc">unique consumers purchase wine</span>
               </span>
               <span class="vp__link">Learn more
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -1836,8 +1816,6 @@
             </span>
           </a>
         </div>
-
-        <p class="verts__close">Systems of record built around how each industry works.</p>
       </div>
     </section>
 
@@ -1921,14 +1899,11 @@
         <header class="band__head careers__head" style="margin-bottom:0">
           <h2 class="display display--l" id="linkedin-title">Life here, as posted.</h2>
           <p class="careers__cta"><a class="btn" href="https://www.linkedin.com/company/fullsteam" target="_blank" rel="noopener">Follow on LinkedIn</a></p>
-          <p class="careers__body">Across 100+ business units, people take ownership, learn new industries, and work directly with leaders.</p>
-          <p class="careers__tag">Software with real-world impact</p>
         </header>
         <div class="posts" style="margin-top:clamp(28px, 3vw, 40px)">
           <div class="posts__head">
             <div>
-              <h3 class="posts__title">From the company page</h3>
-              <p>Straight from Fullsteam on LinkedIn: hiring, people, and product news.</p>
+              <p>Straight from the Fullsteam page on LinkedIn.</p>
             </div>
             <div class="posts__nav">
               <button class="posts__btn" id="postsPrev" type="button" aria-label="Previous posts" disabled>
