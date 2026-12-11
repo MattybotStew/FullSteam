@@ -864,14 +864,6 @@
     @media (prefers-reduced-motion: reduce) {
       .vp--all .vp__cloud { animation: none !important; }
     }
-    .verts__close {
-      margin-top: clamp(28px, 3.4vw, 44px);
-      font-size: var(--t-lede);
-      line-height: 1.45;
-      color: var(--muted);
-      max-width: 54ch;
-      text-wrap: pretty;
-    }
     /* ======================================================================
        04 · Founders
        ====================================================================== */
@@ -1170,17 +1162,9 @@
     }
     .careers__head {
       margin-bottom: clamp(40px, 5vw, 64px);
-      align-items: end;
+      align-items: last baseline;
     }
-    .careers__intro { grid-column: 1 / 9; }
     .careers__head h2 { grid-column: 1 / 9; }
-    .careers__body { margin-top: 20px; max-width: 52ch; padding: 0; }
-    .careers__support {
-      margin-top: 14px;
-      font-size: var(--t-small);
-      font-weight: 500;
-      color: var(--ink);
-    }
     .careers__cta {
       grid-column: 9 / -1;
       margin: 0;
@@ -1275,14 +1259,7 @@
       padding-bottom: 20px;
       border-bottom: 1px solid var(--ink);
     }
-    .posts__title {
-      margin: 0;
-      font-size: clamp(20px, 1.9vw, 26px);
-      font-weight: 500;
-      letter-spacing: -.015em;
-      color: var(--ink);
-    }
-    .posts__head p { margin-top: 6px; font-size: var(--t-small); color: var(--muted); }
+    .posts__head p { margin-top: 0; font-size: var(--t-small); color: var(--muted); }
     .posts__nav { display: flex; gap: 8px; flex: 0 0 auto; }
     .posts__btn {
       width: 44px; height: 44px;
@@ -1406,7 +1383,6 @@
     @media (max-width: 1080px) {
       .band__head h2 { grid-column: 1 / 9; }
       .band__head .lede { grid-column: 1 / -1; max-width: 46ch; padding-top: 8px; }
-      .careers__intro,
       .careers__head h2 { grid-column: 1 / 8; }
     }
     @media (max-height: 560px) {
@@ -1494,7 +1470,6 @@
       .opening__foot { font-size: 10px; letter-spacing: .1em; }
       .opening__foot .opening__meta { display: none; }
       .band__head h2 { grid-column: 1 / -1; }
-      .careers__intro,
       .careers__head h2,
       .careers__cta { grid-column: 1 / -1; }
       .careers__cta { justify-self: start; margin-top: 20px; }
@@ -1613,7 +1588,7 @@
           <div class="hero__media-scrim"></div>
           <div class="hero__media-wash"></div>
         </div>
-        <p class="sr-only">Hero background video: fullsteam_hero_90s_morning_v3_2.mp4.</p>
+        <p class="sr-only">Hero background video: Fullsteam opening montage (Morning v3.2).</p>
 
         <div class="hero__center" id="heroCenter">
           <div class="hero__headlines">
@@ -1637,9 +1612,9 @@
       <div class="axis-b__headlines" id="axisBHeadlines">
         <div class="hero__headlines">
           <h2 class="hero__title hero__title--software" id="axisBTitle">
-            <span class="line" data-li="1">And Build</span>
-            <span class="line" data-li="2"><em>Industry-Defining</em></span>
-            <span class="line" data-li="3">Technology.</span>
+            <span class="line" data-li="1">And build</span>
+            <span class="line" data-li="2"><em>industry-defining</em></span>
+            <span class="line" data-li="3">technology.</span>
           </h2>
         </div>
         <!-- No CTA in the opening (client, 2026-10-29: "Leave a single CTA or
@@ -1653,33 +1628,33 @@
     <section class="band band--paper" id="scale" data-surface="light" aria-labelledby="modelTitle">
       <div class="wrap">
         <header class="band__head band__head--model">
-          <h2 class="display display--l r" id="modelTitle">Building on Great</h2>
+          <h2 class="display display--l r" id="modelTitle">Building on Great.</h2>
           <div class="model-rule" aria-hidden="true"></div>
         </header>
 
         <ol class="steps" id="model-steps">
           <li class="step r">
             <h3 class="step__name">Acquire</h3>
-            <p class="step__copy">We acquire system-of-record vertical software at the heart of a customer&rsquo;s operations.</p>
+            <p class="step__copy">We acquire system of record vertical software at the heart of a customer&rsquo;s operations.</p>
             <div class="step__stats">
               <div class="step__stat">
-                <p class="stat__n" data-count="70031" data-from="70031" data-suffix="+" data-creep>70,031+</p>
-                <p class="stat__c">customers rely on our software&hellip;and counting.</p>
+                <p class="stat__n" data-count="70000" data-creep>70,000</p>
+                <p class="stat__c">customers who rely on our software&hellip; and counting</p>
               </div>
             </div>
           </li>
 
           <li class="step r">
             <h3 class="step__name">Grow</h3>
-            <p class="step__copy">We expand opportunities with AI, embedded fintech and operational excellence.</p>
+            <p class="step__copy">We expand opportunities with AI, embedded fintech, and operational excellence.</p>
             <div class="step__stats">
               <div class="step__stat">
                 <p class="stat__n" data-count="75" data-prefix="$" data-suffix="B">$75B</p>
-                <p class="stat__c">in sales processed by Fullsteam</p>
+                <p class="stat__c">processed by Fullsteam</p>
               </div>
               <div class="step__stat">
-                <p class="stat__n" data-count="28" data-from="99" data-prefix="#">#28</p>
-                <p class="stat__c">largest payment processor in the USA (according to Nilson)</p>
+                <p class="stat__n" data-count="28" data-from="99" data-ordinal>28th</p>
+                <p class="stat__c">largest processor in the USA (according to Nilson)</p>
               </div>
             </div>
           </li>
@@ -1690,11 +1665,11 @@
             <div class="step__stats">
               <div class="step__stat">
                 <p class="stat__n" data-count="19">19</p>
-                <p class="stat__c">Market-leading products</p>
+                <p class="stat__c">market leading products</p>
               </div>
               <div class="step__stat">
                 <p class="stat__n" data-count="100" data-suffix="%">100%</p>
-                <p class="stat__c">Adoption of AIDLC across verticals</p>
+                <p class="stat__c">adoption of AIDLC across verticals</p>
               </div>
             </div>
           </li>
@@ -1725,7 +1700,7 @@
             </li>
             <li class="ai__item r" style="--d:90ms">
               <h3>Build new AI customer-facing features</h3>
-              <p>Create AI features in products that customers want.</p>
+              <p>Create AI features in-product that customers want.</p>
             </li>
             <li class="ai__item r" style="--d:180ms">
               <h3>Automate business workflows</h3>
@@ -1742,7 +1717,7 @@
     <section class="band band--paper" id="verticals" data-surface="light" aria-labelledby="vertsTitle">
       <div class="wrap">
         <header class="band__head">
-          <h2 class="display display--l r" id="vertsTitle">Essential Software for Key Industries</h2>
+          <h2 class="display display--l r" id="vertsTitle">Essential software for key industries.</h2>
         </header>
 
         <div class="verts__stage r" id="vertStage" role="group" aria-label="Featured vertical markets">
@@ -1753,7 +1728,7 @@
               <span class="vp__name">ERP</span>
               <span class="vp__details" id="vp-0">
                 <span class="vp__meta">+$25B</span>
-                <span class="vp__desc">In gross customer merchandise value</span>
+                <span class="vp__desc">in gross customer merchandise value</span>
               </span>
               <span class="vp__link">Learn more
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -1768,7 +1743,7 @@
               <span class="vp__name">Wine</span>
               <span class="vp__details" id="vp-1">
                 <span class="vp__meta">+3M</span>
-                <span class="vp__desc">unique customers purchase wine</span>
+                <span class="vp__desc">unique consumers purchase wine</span>
               </span>
               <span class="vp__link">Learn more
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -1783,7 +1758,7 @@
               <span class="vp__name">Transportation</span>
               <span class="vp__details" id="vp-2">
                 <span class="vp__meta">25M</span>
-                <span class="vp__desc">Reservations fulfilled annually</span>
+                <span class="vp__desc">reservations fulfilled annually</span>
               </span>
               <span class="vp__link">Learn more
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -1798,7 +1773,7 @@
               <span class="vp__name">Hospitality</span>
               <span class="vp__details" id="vp-3">
                 <span class="vp__meta">15M</span>
-                <span class="vp__desc">Rooms booked annually at our properties</span>
+                <span class="vp__desc">room nights booked annually at our properties</span>
               </span>
               <span class="vp__link">Learn more
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -1813,7 +1788,7 @@
               <span class="vp__name">Automotive</span>
               <span class="vp__details" id="vp-4">
                 <span class="vp__meta">+30M</span>
-                <span class="vp__desc">Cars serviced by our customers</span>
+                <span class="vp__desc">cars serviced annually by our customers</span>
               </span>
               <span class="vp__link">Learn more
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -1841,7 +1816,6 @@
             </span>
           </a>
         </div>
-        <p class="verts__close">Systems of record built around how each industry works.</p>
       </div>
     </section>
 
@@ -1923,18 +1897,13 @@
     <section class="band band--paper" id="linkedin" data-surface="light" aria-labelledby="linkedin-title">
       <div class="wrap">
         <header class="band__head careers__head" style="margin-bottom:0">
-          <div class="careers__intro">
-            <h2 class="display display--l" id="linkedin-title">Life here, as posted</h2>
-            <p class="lede careers__body">Across 100+ business units, people take ownership, learn new industries, and work directly with leaders.</p>
-            <p class="careers__support">Software with real-world impact</p>
-          </div>
+          <h2 class="display display--l" id="linkedin-title">Life here, as posted.</h2>
           <p class="careers__cta"><a class="btn" href="https://www.linkedin.com/company/fullsteam" target="_blank" rel="noopener">Follow on LinkedIn</a></p>
         </header>
-        <div class="posts" style="margin-top:clamp(36px, 4vw, 52px)">
+        <div class="posts" style="margin-top:clamp(28px, 3vw, 40px)">
           <div class="posts__head">
             <div>
-              <h3 class="posts__title">From the company page</h3>
-              <p>Straight from Fullsteam on LinkedIn: hiring, people, and product news.</p>
+              <p>Straight from the Fullsteam page on LinkedIn.</p>
             </div>
             <div class="posts__nav">
               <button class="posts__btn" id="postsPrev" type="button" aria-label="Previous posts" disabled>
@@ -2026,13 +1995,13 @@
             <span class="dual-cta__title">Our Advantage</span>
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
-          <p class="dual-cta__lede">Payments, AI, and how the companies grow</p>
+          <p class="dual-cta__lede">Payments, AI, and how the companies grow.</p>
           <div class="dual-cta__wash" aria-hidden="true">
             <span class="dual-cta__top">
             <span class="dual-cta__title">Our Advantage</span>
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
-            <p class="dual-cta__lede">Payments, AI, and how the companies grow</p>
+            <p class="dual-cta__lede">Payments, AI, and how the companies grow.</p>
           </div>
         </div>
       </a>
@@ -2042,13 +2011,13 @@
             <span class="dual-cta__title">Our Story</span>
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
-          <p class="dual-cta__lede">The company, building on <em>great</em></p>
+          <p class="dual-cta__lede">The company, building on <em>great.</em></p>
           <div class="dual-cta__wash" aria-hidden="true">
             <span class="dual-cta__top">
             <span class="dual-cta__title">Our Story</span>
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
-            <p class="dual-cta__lede">The company, building on <em>great</em></p>
+            <p class="dual-cta__lede">The company, building on <em>great.</em></p>
           </div>
         </div>
       </a>
@@ -2418,9 +2387,8 @@
         var suffix = el.getAttribute('data-suffix') || '';
         var creep = el.hasAttribute('data-creep');
         if (!isFinite(to) || !isFinite(from)) { if (onDone) onDone(); return; }
-        if (reduce.matches || (creep && from === to)) {
+        if (reduce.matches) {
           paintCount(el, to, prefix, suffix);
-          if (!reduce.matches && creep) startCreep(el, to, prefix, suffix);
           if (onDone) onDone();
           return;
         }
