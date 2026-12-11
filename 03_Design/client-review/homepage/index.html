@@ -1663,7 +1663,7 @@
             <p class="step__copy">We acquire system-of-record vertical software at the heart of a customer&rsquo;s operations.</p>
             <div class="step__stats">
               <div class="step__stat">
-                <p class="stat__n" data-count="70000" data-suffix="+" data-creep>70,000+</p>
+                <p class="stat__n" data-count="70031" data-from="70031" data-suffix="+" data-creep>70,031+</p>
                 <p class="stat__c">customers rely on our software&hellip;and counting.</p>
               </div>
             </div>
@@ -2418,8 +2418,9 @@
         var suffix = el.getAttribute('data-suffix') || '';
         var creep = el.hasAttribute('data-creep');
         if (!isFinite(to) || !isFinite(from)) { if (onDone) onDone(); return; }
-        if (reduce.matches) {
+        if (reduce.matches || (creep && from === to)) {
           paintCount(el, to, prefix, suffix);
+          if (!reduce.matches && creep) startCreep(el, to, prefix, suffix);
           if (onDone) onDone();
           return;
         }
