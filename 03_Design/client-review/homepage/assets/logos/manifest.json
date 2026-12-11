@@ -1,218 +1,114 @@
 {
-  "panel-hospitality": {
+  "panel-erp": {
     "units": [
-      {
-        "file": "assets/logos/hospitality-units-1.png",
-        "alt": "Maestro PMS"
-      },
-      {
-        "file": "assets/logos/hospitality-units-2.png",
-        "alt": "Silverware POS"
-      },
-      {
-        "file": "assets/logos/hospitality-units-3.png",
-        "alt": "Club Prophet"
-      },
-      {
-        "file": "assets/logos/hospitality-units-4.png",
-        "alt": "The Flybook"
-      }
-    ],
-    "partners": [
-      {
-        "file": "assets/logos/hospitality-partners-1.png",
-        "alt": "Arryved"
-      }
-    ]
-  },
-  "panel-weddings-events": {
-    "units": [
-      {
-        "file": "assets/logos/weddings/bridal-live.svg",
-        "alt": "BridalLive"
-      },
-      {
-        "file": "assets/logos/weddings/floranext.svg",
-        "alt": "Floranext"
-      },
-      {
-        "file": "assets/logos/weddings/tpp.png",
-        "alt": "TPP"
-      },
-      {
-        "file": "assets/logos/weddings/aisle-planner-pro.png",
-        "alt": "Aisle Planner Pro"
-      }
+      { "file": "assets/logos/erp-units-1.png", "alt": "PIC Business Systems" },
+      { "file": "assets/logos/erp-units-4.png", "alt": "ShopVOX" },
+      { "file": "assets/logos/erp-units-2.png", "alt": "SOS Inventory" },
+      { "name": "ShopWorks" },
+      { "name": "TEXO" }
     ],
     "partners": []
   },
   "panel-wine": {
     "units": [
-      {
-        "file": "assets/logos/wine-units-1.png",
-        "alt": "Commerce7"
-      },
-      {
-        "file": "assets/logos/wine-units-2.png",
-        "alt": "WinePulse"
-      }
+      { "file": "assets/logos/wine-units-1.png", "alt": "Commerce7" }
+    ],
+    "partners": [
+      { "name": "Screaming Eagle" }
+    ]
+  },
+  "panel-transportation": {
+    "units": [
+      { "file": "assets/logos/transportation-units-1.png", "alt": "Limo Anywhere" },
+      { "file": "assets/logos/transportation-units-3.png", "alt": "NetPark" },
+      { "file": "assets/logos/transportation-units-2.png", "alt": "GroundWidgets" },
+      { "name": "GroundSpan" },
+      { "name": "Fasttrak" },
+      { "file": "assets/logos/transportation-units-4.png", "alt": "Zephire" }
+    ],
+    "partners": []
+  },
+  "panel-hospitality": {
+    "units": [
+      { "file": "assets/logos/hospitality-units-1.png", "alt": "Maestro PMS" },
+      { "file": "assets/logos/hospitality-units-2.png", "alt": "Silverware POS" },
+      { "file": "assets/logos/hospitality-units-3.png", "alt": "Club Prophet" },
+      { "file": "assets/logos/hospitality-units-4.png", "alt": "The Flybook" },
+      { "name": "WebRezPro" },
+      { "name": "Peak15" }
+    ],
+    "partners": [
+      { "name": "Oakmont" },
+      { "name": "Seminole" },
+      { "name": "Shinnecock" },
+      { "name": "Fairmont Hotels" },
+      { "name": "Banff Lodging Company" }
+    ]
+  },
+  "panel-automotive": {
+    "units": [
+      { "file": "assets/logos/automotive-units-1.png", "alt": "ISI" },
+      { "file": "assets/logos/automotive-units-2.png", "alt": "Urable" },
+      { "name": "Dencar" },
+      { "name": "WelcomeMat" },
+      { "file": "assets/logos/automotive-units-3.png", "alt": "AutoFluent" },
+      { "name": "Pluss" },
+      { "name": "NXT Wash" }
     ],
     "partners": []
   },
   "panel-retail": {
     "units": [
-      {
-        "file": "assets/logos/retail-units-1.png",
-        "alt": "Business-unit software logo"
-      },
-      {
-        "file": "assets/logos/retail-units-2.png",
-        "alt": "Business-unit software logo"
-      },
-      {
-        "file": "assets/logos/retail-units-4.png",
-        "alt": "Business-unit software logo"
-      }
-    ],
-    "partners": [
-      {
-        "file": "assets/logos/retail/new-balance.svg",
-        "alt": "New Balance"
-      }
-    ]
-  },
-  "panel-storage-marina": {
-    "units": [
-      {
-        "file": "assets/logos/storage-marina-units-1.png",
-        "alt": "Storage Commander"
-      },
-      {
-        "file": "assets/logos/storage-marina-units-3.png",
-        "alt": "SpeedyDock"
-      }
+      { "name": "Cloud Retail" },
+      { "file": "assets/logos/retail-units-1.png", "alt": "RICS" },
+      { "name": "Run Free" },
+      { "name": "Ricochet" },
+      { "name": "Approach" },
+      { "name": "PCS" }
     ],
     "partners": []
   },
   "panel-health-wellness": {
     "units": [
-      {
-        "file": "assets/logos/health-wellness-counselear.png",
-        "alt": "CounselEAR"
-      },
-      {
-        "file": "assets/logos/health-wellness-units-1.png",
-        "alt": "EZClaim"
-      },
-      {
-        "file": "assets/logos/health-wellness-units-2.png",
-        "alt": "EyeCloudPro"
-      },
-      {
-        "file": "assets/logos/health-wellness-units-4.png",
-        "alt": "Aura"
-      }
+      { "file": "assets/logos/health-wellness-counselear.png", "alt": "CounselEAR" },
+      { "file": "assets/logos/health-wellness-units-1.png", "alt": "EZClaim" },
+      { "file": "assets/logos/health-wellness-units-2.png", "alt": "EyeCloudPro" },
+      { "file": "assets/logos/health-wellness-units-4.png", "alt": "Aura" }
+    ],
+    "partners": []
+  },
+  "panel-storage-marina": {
+    "units": [
+      { "file": "assets/logos/storage-marina-units-1.png", "alt": "Storage Commander" },
+      { "file": "assets/logos/storage-marina-units-3.png", "alt": "SpeedyDock" },
+      { "name": "Commander" }
+    ],
+    "partners": []
+  },
+  "panel-weddings-events": {
+    "units": [
+      { "file": "assets/logos/weddings/bridal-live.svg", "alt": "BridalLive" },
+      { "file": "assets/logos/weddings/floranext.svg", "alt": "Floranext" },
+      { "file": "assets/logos/weddings/tpp.png", "alt": "TPP" },
+      { "file": "assets/logos/weddings/aisle-planner-pro.png", "alt": "Aisle Planner" },
+      { "file": "assets/logos/weddings/syvo.svg", "alt": "Syvo" }
     ],
     "partners": []
   },
   "panel-field-services": {
     "units": [
-      {
-        "file": "assets/logos/field-services-units-1.png",
-        "alt": "Event Rental Systems"
-      },
-      {
-        "file": "assets/logos/field-services-units-4.png",
-        "alt": "Dumpster Rental Systems"
-      },
-      {
-        "file": "assets/logos/field-services-units-3.png",
-        "alt": "Vonigo"
-      },
-      {
-        "file": "assets/logos/field-services-bluefolder.png",
-        "alt": "BlueFolder"
-      }
-    ],
-    "partners": []
-  },
-  "panel-transportation": {
-    "units": [
-      {
-        "file": "assets/logos/transportation-units-1.png",
-        "alt": "Limo Anywhere"
-      },
-      {
-        "file": "assets/logos/transportation-units-2.png",
-        "alt": "Business-unit software logo"
-      },
-      {
-        "file": "assets/logos/transportation-units-3.png",
-        "alt": "Business-unit software logo"
-      },
-      {
-        "file": "assets/logos/transportation-units-4.png",
-        "alt": "Business-unit software logo"
-      }
-    ],
-    "partners": []
-  },
-  "panel-automotive": {
-    "units": [
-      {
-        "file": "assets/logos/automotive-units-1.png",
-        "alt": "ISI Software"
-      },
-      {
-        "file": "assets/logos/automotive-units-2.png",
-        "alt": "Business-unit software logo"
-      },
-      {
-        "file": "assets/logos/automotive-units-3.png",
-        "alt": "AutoFluent"
-      }
+      { "file": "assets/logos/field-services-units-1.png", "alt": "Event Rental Systems" },
+      { "file": "assets/logos/field-services-units-4.png", "alt": "Dumpster Rental Systems" },
+      { "file": "assets/logos/field-services-units-3.png", "alt": "Vonigo" },
+      { "file": "assets/logos/field-services-bluefolder.png", "alt": "BlueFolder" }
     ],
     "partners": []
   },
   "panel-association-management": {
     "units": [
-      {
-        "file": "assets/logos/association-management-units-1.png",
-        "alt": "Business-unit software logo"
-      },
-      {
-        "file": "assets/logos/association-management-units-2.png",
-        "alt": "Business-unit software logo"
-      },
-      {
-        "file": "assets/logos/association-management-units-3.png",
-        "alt": "Enrollware"
-      },
-      {
-        "file": "assets/logos/association-management-units-4.png",
-        "alt": "Business-unit software logo"
-      }
-    ],
-    "partners": []
-  },
-  "panel-erp": {
-    "units": [
-      {
-        "file": "assets/logos/erp-units-1.png",
-        "alt": "PIC Business Systems"
-      },
-      {
-        "file": "assets/logos/erp-units-2.png",
-        "alt": "SOS Inventory"
-      },
-      {
-        "file": "assets/logos/erp-units-3.png",
-        "alt": "shopVOX"
-      },
-      {
-        "file": "assets/logos/erp-units-4.png",
-        "alt": "ShopWorks"
-      }
+      { "file": "assets/logos/association-management-units-1.png", "alt": "ACGI" },
+      { "file": "assets/logos/association-management-units-2.png", "alt": "StarChapter" },
+      { "file": "assets/logos/association-management-units-4.png", "alt": "Euclid" }
     ],
     "partners": []
   }

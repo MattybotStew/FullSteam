@@ -1,5 +1,5 @@
 {
-  "note": "Review-build placeholders. These stand in for Fullsteam's own photography and the unreleased hero sizzle master. Replace with licensed, client-supplied photography before launch. Portfolio logos under assets/logos/ were copied from fullsteam.com vertical pages (Nov 2026) for review; Weddings & Events business-unit logos in assets/logos/weddings/ (BridalLive, Floranext, TPP, Aisle Planner Pro) exported from Figma FS-Design WF v2 (BridalLive 11518:6613, Floranext 11530:2, TPP 11514:52, Aisle Planner Pro 11518:6608; Nov 2026). BridalLive + Floranext wired as SVG (11530:2 replaces prior Floranext 11514:33). syvo.svg on disk is unused \u2014 slot 3 is TPP. Confirm client clearance (KB \u00a729.7 / OI-16) before launch. Customer/partner marks added 2026-11-17: New Balance (Wikimedia Commons, File:New_Balance_logo.svg, PD-textlogo), CounselEAR (getcounselear.com logo asset), BlueFolder (bluefolder.com logo asset). All third-party marks remain trademarks of their owners and need client clearance before launch.",
+  "note": "Review-build placeholders. These stand in for Fullsteam's own photography and the unreleased hero sizzle master. Replace with licensed, client-supplied photography before launch. Portfolio logos under assets/logos/ were copied from fullsteam.com vertical pages (Nov 2026) for review; Weddings & Events business-unit logos in assets/logos/weddings/ (BridalLive, Floranext, TPP, Aisle Planner Pro) exported from Figma FS-Design WF v2 (BridalLive 11518:6613, Floranext 11530:2, TPP 11514:52, Aisle Planner Pro 11518:6608; Nov 2026). BridalLive + Floranext wired as SVG (11530:2 replaces prior Floranext 11514:33). syvo.svg on disk is unused — slot 3 is TPP. Confirm client clearance (KB §29.7 / OI-16) before launch. Customer/partner marks added 2026-11-17: New Balance (Wikimedia Commons, File:New_Balance_logo.svg, PD-textlogo), CounselEAR (getcounselear.com logo asset), BlueFolder (bluefolder.com logo asset). All third-party marks remain trademarks of their owners and need client clearance before launch.",
   "licenseDefault": "Unsplash License",
   "licenseUrl": "https://unsplash.com/license",
   "usage": "Downloaded at display size and stored locally. Not hotlinked.",
@@ -14,35 +14,35 @@
     },
     {
       "file": "assets/img/erp.jpg",
-      "slot": "Verticals \u2014 ERP",
+      "slot": "Verticals — ERP",
       "subject": "Window-coverings factory floor, fabric rolls and blind slats",
       "source": "Generated review stand-in, 2026-11-23",
-      "license": "Review placeholder \u2014 replace with licensed photography before launch"
+      "license": "Review placeholder — replace with licensed photography before launch"
     },
     {
       "file": "assets/img/wine.jpg",
-      "slot": "Verticals \u2014 Wine",
+      "slot": "Verticals — Wine",
       "subject": "Wine bottles in a wooden shipping crate",
       "source": "Generated review stand-in, 2026-11-23",
-      "license": "Review placeholder \u2014 replace with licensed photography before launch"
+      "license": "Review placeholder — replace with licensed photography before launch"
     },
     {
       "file": "assets/img/transport.jpg",
-      "slot": "Verticals \u2014 Transportation",
+      "slot": "Verticals — Transportation",
       "subject": "Black-car fleet at an airport curb",
       "source": "Generated review stand-in, 2026-11-23",
-      "license": "Review placeholder \u2014 replace with licensed photography before launch"
+      "license": "Review placeholder — replace with licensed photography before launch"
     },
     {
       "file": "assets/img/hospitality.jpg",
-      "slot": "Verticals \u2014 Hospitality",
+      "slot": "Verticals — Hospitality",
       "subject": "Hotel check-in desk",
       "source": "Generated review stand-in, 2026-11-23",
-      "license": "Review placeholder \u2014 replace with licensed photography before launch"
+      "license": "Review placeholder — replace with licensed photography before launch"
     },
     {
       "file": "assets/img/weddings-events.jpg",
-      "slot": "Vertical Software \u2014 Weddings & Events",
+      "slot": "Vertical Software — Weddings & Events",
       "subject": "Wedding venue with tables set",
       "source": "Unsplash",
       "author": "Wedding Dreamz",
@@ -51,122 +51,122 @@
     },
     {
       "file": "assets/logos/weddings/bridal-live.svg",
-      "slot": "Vertical Software \u2014 Weddings & Events \u00b7 BridalLive logo",
+      "slot": "Vertical Software — Weddings & Events · BridalLive logo",
       "subject": "BridalLive 1 [Vectorized]",
       "source": "Figma FS-Design",
       "figmaFile": "3oHvScSPrK5l6N1qfv9WCw",
       "figmaNodeId": "11518:6613",
       "figmaPage": "WF v2",
       "assetUrl": "https://www.figma.com/design/3oHvScSPrK5l6N1qfv9WCw/FS-Design?node-id=11518-6613",
-      "license": "Fullsteam client asset \u2014 confirm publishability (KB \u00a729.7) before launch"
+      "license": "Fullsteam client asset — confirm publishability (KB §29.7) before launch"
     },
     {
       "file": "assets/logos/weddings/floranext.svg",
-      "slot": "Vertical Software \u2014 Weddings & Events \u00b7 Floranext logo",
+      "slot": "Vertical Software — Weddings & Events · Floranext logo",
       "subject": "Floranext 1 [Vectorized]",
       "source": "Figma FS-Design",
       "figmaFile": "3oHvScSPrK5l6N1qfv9WCw",
       "figmaNodeId": "11530:2",
       "figmaPage": "WF v2",
       "assetUrl": "https://www.figma.com/design/3oHvScSPrK5l6N1qfv9WCw/FS-Design?node-id=11530-2",
-      "license": "Fullsteam client asset \u2014 confirm publishability (KB \u00a729.7) before launch"
+      "license": "Fullsteam client asset — confirm publishability (KB §29.7) before launch"
     },
     {
       "file": "assets/img/weddings-bridallive-product.png",
-      "slot": "Vertical Software \u2014 Weddings & Events \u00b7 product screenshot",
+      "slot": "Vertical Software — Weddings & Events · product screenshot",
       "subject": "BridalLive product UI (BridalLive_Product)",
       "source": "Figma FS-Design",
       "figmaFile": "3oHvScSPrK5l6N1qfv9WCw",
       "figmaNodeId": "11516:3",
       "figmaPage": "WF v2",
       "assetUrl": "https://www.figma.com/design/3oHvScSPrK5l6N1qfv9WCw/FS-Design?node-id=11516-3",
-      "license": "Fullsteam client asset \u2014 confirm publishability (KB \u00a729.7) before launch"
+      "license": "Fullsteam client asset — confirm publishability (KB §29.7) before launch"
     },
     {
       "file": "assets/img/weddings-floranext-table.png",
-      "slot": "Vertical Software \u2014 Weddings & Events \u00b7 Floranext screen 02",
+      "slot": "Vertical Software — Weddings & Events · Floranext screen 02",
       "subject": "Wedding table setting with florals (image 3)",
       "source": "Figma FS-Design",
       "figmaFile": "3oHvScSPrK5l6N1qfv9WCw",
       "figmaNodeId": "11522:33",
       "figmaPage": "WF v2",
       "assetUrl": "https://www.figma.com/design/3oHvScSPrK5l6N1qfv9WCw/FS-Design?node-id=11522-33",
-      "license": "Fullsteam client asset \u2014 confirm publishability (KB \u00a729.7) before launch"
+      "license": "Fullsteam client asset — confirm publishability (KB §29.7) before launch"
     },
     {
       "file": "assets/img/weddings-reception-venue.png",
-      "slot": "Vertical Software \u2014 Weddings & Events \u00b7 Aisle Planner Pro screen 03",
+      "slot": "Vertical Software — Weddings & Events · Aisle Planner Pro screen 03",
       "subject": "Barn wedding reception venue (image 4)",
       "source": "Figma FS-Design",
       "figmaFile": "3oHvScSPrK5l6N1qfv9WCw",
       "figmaNodeId": "11522:36",
       "figmaPage": "WF v2",
       "assetUrl": "https://www.figma.com/design/3oHvScSPrK5l6N1qfv9WCw/FS-Design?node-id=11522-36",
-      "license": "Fullsteam client asset \u2014 confirm publishability (KB \u00a729.7) before launch"
+      "license": "Fullsteam client asset — confirm publishability (KB §29.7) before launch"
     },
     {
       "file": "assets/img/weddings-bridal-boutique-aisle.png",
-      "slot": "Vertical Software \u2014 Weddings & Events \u00b7 spare lifestyle (exported, unwired)",
+      "slot": "Vertical Software — Weddings & Events · spare lifestyle (exported, unwired)",
       "subject": "Bridal boutique dress aisle (image 5)",
       "source": "Figma FS-Design",
       "figmaFile": "3oHvScSPrK5l6N1qfv9WCw",
       "figmaNodeId": "11522:39",
       "figmaPage": "WF v2",
       "assetUrl": "https://www.figma.com/design/3oHvScSPrK5l6N1qfv9WCw/FS-Design?node-id=11522-39",
-      "license": "Fullsteam client asset \u2014 confirm publishability (KB \u00a729.7) before launch"
+      "license": "Fullsteam client asset — confirm publishability (KB §29.7) before launch"
     },
     {
       "file": "assets/img/weddings-bridal-boutique-interior.png",
-      "slot": "Vertical Software \u2014 Weddings & Events \u00b7 spare lifestyle (exported, unwired)",
+      "slot": "Vertical Software — Weddings & Events · spare lifestyle (exported, unwired)",
       "subject": "Bridal boutique seating and racks (image 6)",
       "source": "Figma FS-Design",
       "figmaFile": "3oHvScSPrK5l6N1qfv9WCw",
       "figmaNodeId": "11522:42",
       "figmaPage": "WF v2",
       "assetUrl": "https://www.figma.com/design/3oHvScSPrK5l6N1qfv9WCw/FS-Design?node-id=11522-42",
-      "license": "Fullsteam client asset \u2014 confirm publishability (KB \u00a729.7) before launch"
+      "license": "Fullsteam client asset — confirm publishability (KB §29.7) before launch"
     },
     {
       "file": "assets/img/weddings-catering-kitchen.png",
-      "slot": "Vertical Software \u2014 Weddings & Events \u00b7 spare lifestyle (exported, unwired; catering kitchen)",
+      "slot": "Vertical Software — Weddings & Events · spare lifestyle (exported, unwired; catering kitchen)",
       "subject": "Commercial catering kitchen (image 2)",
       "source": "Figma FS-Design",
       "figmaFile": "3oHvScSPrK5l6N1qfv9WCw",
       "figmaNodeId": "11518:6611",
       "figmaPage": "WF v2",
       "assetUrl": "https://www.figma.com/design/3oHvScSPrK5l6N1qfv9WCw/FS-Design?node-id=11518-6611",
-      "license": "Fullsteam client asset \u2014 confirm publishability (KB \u00a729.7) before launch"
+      "license": "Fullsteam client asset — confirm publishability (KB §29.7) before launch"
     },
     {
       "file": "assets/img/automotive.jpg",
-      "slot": "Verticals \u2014 Automotive",
+      "slot": "Verticals — Automotive",
       "subject": "A car being detailed in a service bay",
       "source": "Generated review stand-in, 2026-11-23",
-      "license": "Review placeholder \u2014 replace with licensed photography before launch"
+      "license": "Review placeholder — replace with licensed photography before launch"
     },
     {
       "file": "assets/img/voices/tim-mckee.png",
-      "slot": "Homepage careers \u2014 Tim Mckee",
+      "slot": "Homepage careers — Tim Mckee",
       "subject": "Portrait published on fullsteam.com/employees",
       "source": "fullsteam.com/employees",
       "assetUrl": "https://www.fullsteam.com/employees",
-      "license": "Fullsteam client asset \u2014 confirm publishability before launch"
+      "license": "Fullsteam client asset — confirm publishability before launch"
     },
     {
       "file": "assets/img/voices/xavier-codrington.png",
-      "slot": "Homepage careers \u2014 Xavier Codrington",
+      "slot": "Homepage careers — Xavier Codrington",
       "subject": "Portrait published on fullsteam.com/employees",
       "source": "fullsteam.com/employees",
       "assetUrl": "https://www.fullsteam.com/employees",
-      "license": "Fullsteam client asset \u2014 confirm publishability before launch"
+      "license": "Fullsteam client asset — confirm publishability before launch"
     },
     {
       "file": "assets/img/voices/taylor-straight.png",
-      "slot": "Homepage careers \u2014 Taylor Straight",
+      "slot": "Homepage careers — Taylor Straight",
       "subject": "Portrait published on fullsteam.com/employees",
       "source": "fullsteam.com/employees",
       "assetUrl": "https://www.fullsteam.com/employees",
-      "license": "Fullsteam client asset \u2014 confirm publishability before launch"
+      "license": "Fullsteam client asset — confirm publishability before launch"
     },
     {
       "file": "assets/img/founders.jpg",
@@ -186,7 +186,7 @@
     },
     {
       "file": "assets/img/careers/hero-team.jpg",
-      "slot": "Careers \u2014 CompactLight hero (square)",
+      "slot": "Careers — CompactLight hero (square)",
       "subject": "Team collaborating in a bright office",
       "source": "Unsplash",
       "assetUrl": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7",
@@ -195,34 +195,31 @@
     },
     {
       "file": "assets/img/leaders/lawler.jpg",
-      "slot": "Our Story \u2014 leadership (review stand-in)",
-      "subject": "Professional portrait stand-in for Michael Lawler",
-      "source": "Unsplash",
-      "assetUrl": "https://unsplash.com/photos/pAtA8xe_iVM",
-      "license": "Unsplash License",
-      "note": "Replace with client-supplied executive headshot before launch; do not ship stand-ins as named leaders."
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Michael Lawler, Chief Executive Officer",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
     },
     {
       "file": "assets/img/leaders/colella.jpg",
-      "slot": "Our Story \u2014 leadership (review stand-in)",
-      "subject": "Professional portrait stand-in for Greg Colella",
-      "source": "Unsplash",
-      "assetUrl": "https://unsplash.com/photos/QXevDflbl8A",
-      "license": "Unsplash License",
-      "note": "Replace with client-supplied executive headshot before launch."
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Greg Colella, Chief Corporate Development & Strategy Officer",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
     },
     {
       "file": "assets/img/leaders/freund.jpg",
-      "slot": "Our Story \u2014 leadership (review stand-in)",
-      "subject": "Professional portrait stand-in for Charles Freund",
-      "source": "Unsplash",
-      "assetUrl": "https://unsplash.com/photos/0Zx1bDv5BNY",
-      "license": "Unsplash License",
-      "note": "Replace with client-supplied executive headshot before launch."
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Charles Freund, Chief Financial Officer",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
     },
     {
       "file": "assets/img/leaders/izzo.jpg",
-      "slot": "Our Story \u2014 leadership (review stand-in)",
+      "slot": "Our Story — leadership (review stand-in)",
       "subject": "Professional portrait stand-in for Dirk Izzo",
       "source": "Unsplash",
       "assetUrl": "https://unsplash.com/photos/XiUd5LzIk_o",
@@ -231,25 +228,23 @@
     },
     {
       "file": "assets/img/leaders/byrd.jpg",
-      "slot": "Our Story \u2014 leadership (review stand-in)",
-      "subject": "Professional portrait stand-in for Fred Byrd",
-      "source": "Unsplash",
-      "assetUrl": "https://unsplash.com/photos/OLW0n3Yrvjs",
-      "license": "Unsplash License",
-      "note": "Replace with client-supplied executive headshot before launch."
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Fred Byrd, Chief Technology Officer",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
     },
     {
       "file": "assets/img/leaders/kallenbach.jpg",
-      "slot": "Our Story \u2014 leadership (review stand-in)",
-      "subject": "Professional portrait stand-in for Charles Kallenbach",
-      "source": "Unsplash",
-      "assetUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9",
-      "license": "Unsplash License",
-      "note": "Replace with client-supplied executive headshot before launch."
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Charles Kallenbach, General Counsel",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
     },
     {
       "file": "assets/img/careers/voice-founder.jpg",
-      "slot": "Careers \u2014 testimonial portrait (founder voice)",
+      "slot": "Careers — testimonial portrait (founder voice)",
       "subject": "Placeholder headshot",
       "source": "Unsplash",
       "assetUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2",
@@ -258,7 +253,7 @@
     },
     {
       "file": "assets/img/careers/voice-founder-stayed.jpg",
-      "slot": "Careers \u2014 testimonial portrait (founder who stayed)",
+      "slot": "Careers — testimonial portrait (founder who stayed)",
       "subject": "Placeholder headshot",
       "source": "Unsplash",
       "assetUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
@@ -267,7 +262,7 @@
     },
     {
       "file": "assets/img/careers/voice-employee.jpg",
-      "slot": "Careers \u2014 testimonial portrait (employee voice)",
+      "slot": "Careers — testimonial portrait (employee voice)",
       "subject": "Placeholder headshot",
       "source": "Unsplash",
       "assetUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956",
@@ -276,40 +271,88 @@
     },
     {
       "file": "assets/img/payments-hardware.jpg",
-      "slot": "Our Advantage \u2014 Payments hardware",
+      "slot": "Our Advantage — Payments hardware",
       "subject": "Point-of-sale terminal being used at a salon shelf (cropped 4:3 below the terminal badge)",
       "source": "Unsplash",
       "author": "SumUp (@sumup)",
       "assetUrl": "https://unsplash.com/photos/someone-is-operating-a-point-of-sale-system-YKCU-5Faehc",
       "license": "Unsplash License"
+    },
+    {
+      "file": "assets/img/leaders/orsborn.jpg",
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Denise Orsborn, Chief Accounting Officer",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
+    },
+    {
+      "file": "assets/img/leaders/blum.jpg",
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Chris Blum, Vice President, Finance",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
+    },
+    {
+      "file": "assets/img/leaders/dehdashti.jpg",
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Termeh Dehdashti, Vice President, Human Resources",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
+    },
+    {
+      "file": "assets/img/leaders/patnam.jpg",
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Murali Patnam, President, Solutions Portfolio",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
+    },
+    {
+      "file": "assets/img/leaders/jonnavithula.jpg",
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Ravi Jonnavithula, President, Hospitality Portfolio",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
+    },
+    {
+      "file": "assets/img/leaders/morea.jpg",
+      "slot": "Our Story — leadership (client headshot)",
+      "subject": "Client-supplied portrait of Dom Morea, President, Payments & Platforms",
+      "source": "Client — Figma review comment (2026-12-10)",
+      "license": "Client-supplied",
+      "note": "Provided by client in Figma review comment thread."
     }
   ],
   "videos": [
     {
       "file": "assets/fullsteam_hero_90s_morning_v3_2.mp4",
       "slot": "Homepage opening plate (Axis A) and the video-test rig variants/video-tests/fullsteam_hero_90s_morning_v3_2.html",
-      "subject": "Fullsteam opening film, lifted-logo cut \u2014 the business-unit logo band sits ~60px above the bottom edge so the homepage's 100svh cover crop does not clip it (1920\u00d71080 H.264, 87.4s, silent, 89.9 MB, CRF 13).",
+      "subject": "Fullsteam opening film, lifted-logo cut — the business-unit logo band sits ~60px above the bottom edge so the homepage's 100svh cover crop does not clip it (1920×1080 H.264, 87.4s, silent, 89.9 MB, CRF 13).",
       "source": "Client-supplied (fullsteam_hero_90s_morning_v3_2.mp4, re-exported 2026-12-10)",
-      "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB \u00a729.7 / OI-16) before launch."
+      "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB §29.7 / OI-16) before launch."
     },
     {
       "file": "assets/fullsteam_hero_90s_morning_v3.mp4",
       "slot": "Video-test rig variants/video-tests/fullsteam_hero_90s_morning_v3.html (not a runtime slot on any page)",
-      "subject": "Fullsteam opening film, original logo placement (1920\u00d71080 H.264, 87.4s, silent, 88.7 MB, CRF 13). Same cut as the _v3_2 file except the logo band sits lower (rows 934\u2013963 of 1080).",
+      "subject": "Fullsteam opening film, original logo placement (1920×1080 H.264, 87.4s, silent, 88.7 MB, CRF 13). Same cut as the _v3_2 file except the logo band sits lower (rows 934–963 of 1080).",
       "source": "Client-supplied (fullsteam_hero_90s_morning_v3.mp4, re-exported 2026-12-10)",
-      "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB \u00a729.7 / OI-16) before launch."
+      "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB §29.7 / OI-16) before launch."
     },
     {
       "file": "assets/hero-sizzle.mp4",
       "slot": "Our Advantage AI panel, Our Story mission slot, and Acquisitions founder-film tabs (shared placeholder until dedicated masters arrive). Desktop cut.",
-      "subject": "Fullsteam verticals montage \u2014 15 shots across the portfolio (1920\u00d71080 H.264, 89s, silent, 40 MB). Transcoded 2026-11-16 from the client master `fullsteam-hero-video-2.mp4` at full quality (CRF 20, no denoise).",
+      "subject": "Fullsteam verticals montage — 15 shots across the portfolio (1920×1080 H.264, 89s, silent, 40 MB). Transcoded 2026-11-16 from the client master `fullsteam-hero-video-2.mp4` at full quality (CRF 20, no denoise).",
       "source": "Client-supplied (fullsteam-hero-video-2.mp4)",
-      "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB \u00a729.7 / OI-16) before launch."
+      "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB §29.7 / OI-16) before launch."
     },
     {
       "file": "assets/hero-sizzle-mobile.mp4",
-      "slot": "NOT REFERENCED \u2014 no page picks this file any more; no longer staged for Pages. Kept on disk.",
-      "subject": "1280\u00d7720 cut of the same montage (89s, silent, 18 MB)",
+      "slot": "NOT REFERENCED — no page picks this file any more; no longer staged for Pages. Kept on disk.",
+      "subject": "1280×720 cut of the same montage (89s, silent, 18 MB)",
       "source": "Client-supplied (fullsteam-hero-video-2.mp4)",
       "license": "Fullsteam-owned footage, cleared for the review build"
     },

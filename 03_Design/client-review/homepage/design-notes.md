@@ -1925,3 +1925,23 @@ Read-only review of `variants/video-tests/hero-morning-v3.html` and `…-v3-2.ht
   at 390, under the 44 px floor; `.test-tag` must not ship.
 - Do not re-litigate that the two cuts are "the same film": the logo lockup differs by frame rows
   (§30.7), and `…_v3_2` is the homepage source because of it.
+
+## 2026-12-11 — client copy + Figma review comments applied (VS / Our Advantage / Our Story)
+
+- **Vertical Software:** new client copy for the hero, all 11 panels, stats, and logo lists;
+  rail + panel order re-sequenced to ERP → Wine → Transportation → Hospitality → Automotive →
+  Retail → Health & Wellness → Storage & Marina → Weddings & Events → Field Services →
+  Associations (client order, Figma comment `2042547346`). Named logo marks with no asset yet
+  render as text cells (`.logo-name`); `assets/logos/manifest.json` carries the full lists, with
+  several names held as `{ "name": … }` until artwork is supplied.
+- **Our Advantage:** hero lede, AI use cases (01/02/03), Payments compare + "Hardware in the same
+  story" module, and Lending / Insurance / Sales & Marketing / Talent / Peer Community panels
+  promoted from placeholder to full with the client's card and fact-copy.
+- **Our Story:** mission/vision, timeline and scale copy aligned to client wording (2,000+
+  employees). Leadership section rebuilt to the Figma comments: **4 headshots per row**, LinkedIn
+  links on every leader with a profile, and six new leaders added (Denise Orsborn, Chris Blum,
+  Termeh Dehdashti, Murali Patnam, Ravi Jonnavithula, Dom Morea). Five existing headshots
+  (Lawler, Colella, Freund, Byrd, Kallenbach) and the six new ones are the client-supplied images
+  from the 2026-12-10 Figma comment attachments; **Dirk Izzo remains the Unsplash stand-in**
+  (no client headshot was supplied). Murali Patnam has no LinkedIn link (none given).
+  `assets/credits.json` provenance updated accordingly.
