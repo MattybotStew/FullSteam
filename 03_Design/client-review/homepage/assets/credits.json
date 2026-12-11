@@ -287,15 +287,15 @@
   "videos": [
     {
       "file": "assets/fullsteam_hero_90s_morning_v3_2.mp4",
-      "slot": "Homepage opening plate (Axis A) and the video-test rig variants/video-tests/hero-morning-v3-2.html",
-      "subject": "Fullsteam opening film, lifted-logo cut \u2014 the business-unit logo band sits ~60px above the bottom edge so the homepage's 100svh cover crop does not clip it (1920\u00d71080 H.264, 87.4s, silent, 27.1 MB).",
+      "slot": "Homepage opening plate (Axis A) and the video-test rig variants/video-tests/fullsteam_hero_90s_morning_v3_2.html",
+      "subject": "Fullsteam opening film, lifted-logo cut \u2014 the business-unit logo band sits ~60px above the bottom edge so the homepage's 100svh cover crop does not clip it (1920\u00d71080 H.264, 87.4s, silent, 89.9 MB, CRF 13).",
       "source": "Client-supplied (fullsteam_hero_90s_morning_v3_2.mp4, re-exported 2026-12-10)",
       "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB \u00a729.7 / OI-16) before launch."
     },
     {
       "file": "assets/fullsteam_hero_90s_morning_v3.mp4",
-      "slot": "Video-test rig variants/video-tests/hero-morning-v3.html (not a runtime slot on any page)",
-      "subject": "Fullsteam opening film, original logo placement (1920\u00d71080 H.264, 87.4s, silent, 26.7 MB). Same cut as the _v3_2 file except the logo band sits lower (rows 934\u2013963 of 1080).",
+      "slot": "Video-test rig variants/video-tests/fullsteam_hero_90s_morning_v3.html (not a runtime slot on any page)",
+      "subject": "Fullsteam opening film, original logo placement (1920\u00d71080 H.264, 87.4s, silent, 88.7 MB, CRF 13). Same cut as the _v3_2 file except the logo band sits lower (rows 934\u2013963 of 1080).",
       "source": "Client-supplied (fullsteam_hero_90s_morning_v3.mp4, re-exported 2026-12-10)",
       "license": "Fullsteam-owned footage, cleared for the review build. Confirm master clearance (KB \u00a729.7 / OI-16) before launch."
     },

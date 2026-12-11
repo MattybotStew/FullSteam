@@ -59,6 +59,7 @@ jobs:
           cp index.html _site/
           cp 404.html _site/
           cp -R 02_Wireframes _site/
+          find _site/02_Wireframes -name '*.md' -delete
           # Internal preview — HTML + logo + royalty-free hero-stock.mp4.
           # Square reference media (hero-video.*, hero-poster.jpg, hero-bg.png)
           # stays gitignored / local — never stage those.
@@ -134,11 +135,11 @@ jobs:
           mkdir -p _site/03_Design/client-review/homepage/variants
           cp 03_Design/client-review/homepage/variants/hero-A-paper-mesh-2026-10-29.html \
              _site/03_Design/client-review/homepage/variants/
-          # Opening video tests (2026-12-02), linked from the portal. They link
-          # ../../assets/site.css and the two ~25 MB clips above, both staged.
+          # Opening video tests (2026-12-10), linked from the portal. They link
+          # ../../assets/site.css and the two CRF 13 clips above, both staged.
           mkdir -p _site/03_Design/client-review/homepage/variants/video-tests
-          cp 03_Design/client-review/homepage/variants/video-tests/hero-morning-v3.html \
-             03_Design/client-review/homepage/variants/video-tests/hero-morning-v3-2.html \
+          cp 03_Design/client-review/homepage/variants/video-tests/fullsteam_hero_90s_morning_v3.html \
+             03_Design/client-review/homepage/variants/video-tests/fullsteam_hero_90s_morning_v3_2.html \
              03_Design/client-review/homepage/variants/video-tests/hero-video-test.css \
              _site/03_Design/client-review/homepage/variants/video-tests/
           echo "--- published ---"
