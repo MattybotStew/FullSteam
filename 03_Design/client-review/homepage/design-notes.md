@@ -1945,3 +1945,23 @@ Read-only review of `variants/video-tests/hero-morning-v3.html` and `…-v3-2.ht
   from the 2026-12-10 Figma comment attachments; **Dirk Izzo remains the Unsplash stand-in**
   (no client headshot was supplied). Murali Patnam has no LinkedIn link (none given).
   `assets/credits.json` provenance updated accordingly.
+
+## 2026-12-14 — opening clip swapped to `fullsteam_hero_90s_morning_v4.mp4`
+
+- **Source:** client rev c, 1920×1080, 24 fps, 87.5 s, **AAC stereo in the master** (no longer
+  silent). 166.9 MB master, moved from `assets/` to the repo root (`/*.mp4`, ignored) per the
+  2026-12-10 rule.
+- **Published copy:** `assets/fullsteam_hero_90s_morning_v4.mp4`, **94.5 MB** (CRF 13,
+  `preset slow`, audio dropped, `+faststart`, yuv420p, High profile) — under GitHub's 100 MB
+  per-file limit, same encode recipe as the v3 cuts. Referenced at **`?v=7`**; `.gitignore`
+  allow-list and the `pages.yml` `cp` line added in the same change.
+- **Homepage only.** `index.html` hero `<source>` (plus its build comments and the sr-only
+  label) now points at v4; `assets/hero-fallback.mp4` is still the last-resort source. The two
+  `variants/video-tests/` rigs and the portal cards still point at `_v3` / `_v3_2` — no v4 rig
+  was created.
+- **Bottom-crop check** (the reason v3_2 was chosen on 2026-12-10): the business-unit lockup in
+  v4 sits higher than v3_2's, so the `100svh` `object-fit: cover` plate does not clip it.
+  Verified on the live page at 1440×900 and 1024×768 with the video seeked to ~85 s: the
+  `PIC · EST 1987` lockup is fully inside the plate at both widths.
+- Verified: `readyState 4`, `duration 87.5`, no media error, autoplay running, `moov` atom at
+  the head of the file (faststart); no horizontal overflow at 1440 / 1280 / 1024 / 390.

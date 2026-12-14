@@ -83,12 +83,11 @@ jobs:
           # HTML + logos + hero clip + local section photography (2026-11-02
           # ledger build). design-notes.md and linkedin-slots.md stay out of
           # _site on purpose.
-          # Video (2026-12-10): the homepage opening plays
-          # assets/fullsteam_hero_90s_morning_v3_2.mp4 (the lifted-logo cut, because
-          # the 100svh plate crops ~30px off the bottom). The two video-test rigs
-          # play the _v3 and _v3_2 cuts respectively. The published copies keep the
-          # client's own filenames; the 160 MB masters live at the repo root and are
-          # never committed. hero-sizzle.mp4 is still staged because the interior
+          # Video (2026-12-14): the homepage opening plays
+          # assets/fullsteam_hero_90s_morning_v4.mp4 (client rev c). The two
+          # video-test rigs still play the _v3 and _v3_2 cuts. The published
+          # copies keep the client's own filenames; the 160 MB masters live at the
+          # repo root and are never committed. hero-sizzle.mp4 is still staged because the interior
           # placeholder players (Our Advantage AI panel, Our Story mission slot,
           # Acquisitions founder tabs) still reference it. hero-fallback.mp4 is the
           # homepage's last-resort source. hero-sizzle-mobile.mp4 is no longer
@@ -108,6 +107,7 @@ jobs:
              03_Design/client-review/homepage/assets/hero-sizzle.mp4 \
              03_Design/client-review/homepage/assets/fullsteam_hero_90s_morning_v3.mp4 \
              03_Design/client-review/homepage/assets/fullsteam_hero_90s_morning_v3_2.mp4 \
+             03_Design/client-review/homepage/assets/fullsteam_hero_90s_morning_v4.mp4 \
              03_Design/client-review/homepage/assets/site.css \
              03_Design/client-review/homepage/assets/hero.css \
              _site/03_Design/client-review/homepage/assets/
