@@ -713,8 +713,8 @@ body.menu-open { overflow: hidden; }
 .steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: auto auto 1fr;
-  min-height: 380px;
+  grid-template-rows: auto 1fr;
+  min-height: 320px;
   margin-top: clamp(8px, 1vw, 12px);
 }
 .step {
@@ -725,25 +725,12 @@ body.menu-open { overflow: hidden; }
   padding: 26px 34px 8px 0;
 }
 .step + .step { border-left: 1px solid var(--line); padding-left: 34px; }
-.step__top {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 26px;
-}
-.step__n {
-  font-family: var(--mono); font-size: var(--label);
-  letter-spacing: .12em;
-  color: var(--muted);
-}
-.step__arrow {
-  width: 20px; height: 20px; color: var(--green-ink); flex: 0 0 auto;
-  opacity: .4;
-}
-.step__name { font-size: clamp(24px, 2.2vw, 30px); font-weight: 500; letter-spacing: -.02em; }
+.step__name { font-size: clamp(24px, 2.2vw, 30px); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
 .step__copy {
   font-size: var(--t-body);
+  line-height: 1.45;
   color: var(--muted);
-  max-width: 30ch;
+  max-width: 32ch;
   margin-bottom: 26px;
   text-wrap: pretty;
 }
@@ -1213,33 +1200,18 @@ body.menu-open { overflow: hidden; }
         </header>
         <ol class="steps">
           <li class="step">
-            <div class="step__top">
-              <span class="step__n">Step 01</span>
-              <svg class="step__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-            </div>
             <h3 class="step__name">Start with a conversation</h3>
             <p class="step__copy">Tell us about your software, its customers, and your goals. We want to understand the industry it serves and what matters most to you.</p>
           </li>
           <li class="step">
-            <div class="step__top">
-              <span class="step__n">Step 02</span>
-              <svg class="step__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-            </div>
             <h3 class="step__name">Explore the fit</h3>
             <p class="step__copy">We look at the business, its market, and its goals while you ask about our approach, so both sides can decide whether the fit is right.</p>
           </li>
           <li class="step">
-            <div class="step__top">
-              <span class="step__n">Step 03</span>
-              <svg class="step__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-            </div>
             <h3 class="step__name">Work toward a clear close</h3>
             <p class="step__copy">Certainty of close matters to founders. If we decide to move ahead together, we work through due diligence, deal terms, and next steps with clear communication&mdash;taking our commitments seriously and addressing issues as they arise.</p>
           </li>
           <li class="step">
-            <div class="step__top">
-              <span class="step__n">Step 04</span>
-            </div>
             <h3 class="step__name">Plan for the next stage</h3>
             <p class="step__copy">Each business has different needs. Together, we talk through growth goals, useful support, and next steps after a sale.</p>
           </li>

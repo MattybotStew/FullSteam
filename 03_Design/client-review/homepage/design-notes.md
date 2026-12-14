@@ -1965,3 +1965,19 @@ Read-only review of `variants/video-tests/hero-morning-v3.html` and `…-v3-2.ht
   `PIC · EST 1987` lockup is fully inside the plate at both widths.
 - Verified: `readyState 4`, `duration 87.5`, no media error, autoplay running, `moov` atom at
   the head of the file (faststart); no horizontal overflow at 1440 / 1280 / 1024 / 390.
+
+## 2026-12-14 — client notes: Acquisitions process ledger, Vertical Software logo label
+
+- **Acquisitions (`for-founders.html`), How section:** removed the **`Step 01`–`Step 04`
+  labels** and the arrow row that carried them. The four steps keep their shared subgrid so the
+  titles stay on one baseline; the ledger is now `auto 1fr` with `min-height: 320px` (was
+  `auto auto 1fr` / `380px`). Copy tightened to `line-height: 1.45` and titles to `1.15`;
+  copy measure widened 30ch → 32ch so the shorter leading sits on four roughly even columns.
+- **Vertical Software (`vertical-software.html`):** the logo row label **“Business-unit
+  software” → “Our Products”** in all eleven panels and in the JS fallback
+  (`fillLogos(groups[0], …, "Our Products")`). Row order and the customer/partner label are
+  unchanged.
+- Verified: 1440 / 1280 / 1024 / 390 / 320, no horizontal overflow on either page; the How
+  ledger reaches 1024 as 2×2 and 390 as one column with even rules; `Our Products` renders on
+  the Weddings & Events panel. No copy or IA change beyond the label.
+
