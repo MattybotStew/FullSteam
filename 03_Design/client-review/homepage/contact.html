@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact — Fullsteam</title>
-  <meta name="description" content="Contact Fullsteam — ask for a conversation about acquiring or growing a vertical software business, partnering, or joining the team.">
+  <meta name="description" content="Contact Fullsteam — we buy and grow software businesses that serve specific industries. Get in touch about acquisitions, careers, partnerships, or investor inquiries.">
   <meta name="theme-color" content="#04141b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,9 +129,10 @@ body.menu-open { overflow: hidden; }
   gap: clamp(32px, 6vw, 96px);
   align-items: start;
 }
-.form__intro p { margin-top: 14px; max-width: 46ch; }
+.form__intro p { margin-top: 14px; max-width: 52ch; color: var(--muted); }
+.form__req { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
-.form { display: grid; gap: clamp(14px, 1.6vw, 20px); margin-top: clamp(26px, 3vw, 36px); max-width: 640px; }
+.form { display: grid; gap: clamp(14px, 1.6vw, 20px); margin-top: clamp(24px, 2.8vw, 32px); max-width: 640px; }
 .field { display: grid; gap: 4px; }
 .field__row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 24px); }
 .field__label {
@@ -149,6 +150,9 @@ body.menu-open { overflow: hidden; }
 .field__input:focus-visible, .field__select:focus-visible, .field__textarea:focus-visible {
   outline: 2px solid var(--brand); outline-offset: 4px; border-bottom-color: var(--ink);
 }
+.field__input[aria-invalid="true"],
+.field__select[aria-invalid="true"],
+.field__textarea[aria-invalid="true"] { border-bottom-color: #B42318; }
 .field__input::placeholder, .field__textarea::placeholder { color: var(--muted); }
 .field__select {
   appearance: none; -webkit-appearance: none;
@@ -157,17 +161,39 @@ body.menu-open { overflow: hidden; }
   padding-right: 26px; cursor: pointer;
 }
 .field__textarea { min-height: 118px; resize: vertical; }
+.field__help {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.field__help.is-active { color: var(--ink); }
+.field__help a,
+.side__foot a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+}
+.field__help a:hover,
+.side__foot a:hover { color: var(--brand-ink); }
+.field__error {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #B42318;
+}
+.field__error:empty { display: none; }
 .form__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 6px; }
-.form__note { font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 36ch; }
 .form__status { font-size: var(--t-small); line-height: 1.5; color: var(--ink); }
+.form__status--error { color: #B42318; }
 .form__status:empty { display: none; }
 .form__status b { font-weight: 600; }
 
 /* ---------- side rail ---------- */
 
 .side { position: sticky; top: calc(var(--bar) + 32px); }
-.side h2 { max-width: 10ch; }
-.side__body { margin-top: 18px; font-size: var(--t-small); line-height: 1.6; color: var(--muted); max-width: 34ch; }
+.side h2 { max-width: 16ch; }
+.side__body { margin-top: 18px; font-size: var(--t-small); line-height: 1.6; color: var(--muted); max-width: 36ch; }
 .side__foot { margin-top: 22px; }
 
 @media (max-width: 1080px) {
@@ -230,6 +256,8 @@ body.menu-open { overflow: hidden; }
   .side__foot a, .hero__v a { display: inline-block; padding-block: 6px; }
 }
 .footer a { transition: color .14s var(--e-quick); }
+/* Client close-card ledes run longer than one line at desktop widths; wrap instead of clipping against .dual-cta__copy. */
+.dual-cta__lede { white-space: normal; text-wrap: pretty; }
 
 @media (max-width: 860px) {
   .footer__top { grid-template-columns: 1fr 1fr; gap: 34px 24px; }
@@ -306,8 +334,8 @@ body.menu-open { overflow: hidden; }
       </div>
       <div class="hero__plate" aria-hidden="true"></div>
       <div class="wrap hero__center">
-        <h1 class="hero__title" id="contact-title"><span class="hero__line">Ask for a</span><span class="hero__line"><em>conversation.</em></span></h1>
-        <p class="lede">Fullsteam acquires vertical software companies and grows them with payments, lending, and AI. If you run one, work at one, or invest in them, this is the shortest way in &mdash; no campaign, no funnel, no lead scoring.</p>
+        <h1 class="hero__title" id="contact-title"><span class="hero__line">Get in <em>touch</em></span></h1>
+        <p class="lede">We buy and grow software businesses that serve specific industries. If you&rsquo;re considering a sale or want to talk about working with us, tell us what you have in mind.</p>
         <div class="hero__jumps">
           <a class="arrow-link" href="#form">Write to us
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -315,69 +343,74 @@ body.menu-open { overflow: hidden; }
           <a class="arrow-link" href="for-founders.html#faq">Questions for founders
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="arrow-link" href="#partner">Partner &amp; investor inquiries
+          <a class="arrow-link" href="#partner">Partner and investor inquiries
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </a>
         </div>
-        <p class="lede" style="margin-top:28px">Interested in working at Fullsteam? <a href="careers.html#roles">Explore our open roles</a></p>
+        <p class="lede" style="margin-top:28px">Looking for a job? <a href="careers.html#roles">Explore our open roles</a>.</p>
         
       </div>
     </section>
 
     <section class="band band--surface route" id="route" data-surface="light" aria-labelledby="route-title">
       <div class="wrap route__inner">
-        <h2 class="display display--m" id="route-title">Questions answered before you write.</h2>
-        <p class="route__copy">What we buy, how a close works, whether the name and the team stay, and where AI fits &mdash; eight straight answers, so the first conversation can skip the basics.</p>
-        <a class="btn" href="for-founders.html#faq">Read the FAQ</a>
+        <h2 class="display display--m" id="route-title">Considering a sale?</h2>
+        <p class="route__copy">Find out what we look for in a software business, how an acquisition works and how we talk through what comes next for your product and team.</p>
+        <a class="btn" href="for-founders.html#faq">Read the founder FAQ</a>
       </div>
     </section>
 
     <section class="band band--paper" id="form" data-surface="light" aria-labelledby="form-title">
       <div class="wrap form-grid">
         <div class="form__intro">
-          <h2 class="display display--m" id="form-title">Tell us what you run.</h2>
-          <p>One note is enough. Say what the business does and what you are weighing up &mdash; the person who knows that part of the portfolio answers, not a routing queue.</p>
+          <h2 class="display display--m" id="form-title">What would you like to talk about?</h2>
+          <p>Choose a topic and tell us a little about your inquiry. If you&rsquo;re getting in touch about a software business, tell us what it does and who uses it.</p>
+          <p class="form__req">All fields are required unless marked optional.</p>
 
-          <form class="form" id="contactForm">
+          <form class="form" id="contactForm" novalidate>
             <div class="field__row">
-              <label class="field">
-                <span class="field__label">Name</span>
-                <input class="field__input" type="text" name="name" autocomplete="name" required>
-              </label>
-              <label class="field">
-                <span class="field__label">Email</span>
-                <input class="field__input" type="email" name="email" autocomplete="email" required>
-              </label>
+              <div class="field">
+                <label class="field__label" for="contactName">Name</label>
+                <input class="field__input" id="contactName" type="text" name="name" autocomplete="name" required aria-describedby="err-name">
+                <span class="field__error" id="err-name" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="contactEmail">Email address</label>
+                <input class="field__input" id="contactEmail" type="email" name="email" autocomplete="email" required aria-describedby="err-email">
+                <span class="field__error" id="err-email" aria-live="polite"></span>
+              </div>
             </div>
-            <label class="field">
-              <span class="field__label">Company</span>
-              <input class="field__input" type="text" name="company" autocomplete="organization">
-            </label>
-            <label class="field">
-              <span class="field__label">What this is about</span>
-              <select class="field__select" name="about" required>
-                <option value="">Choose one</option>
-                <option>I run a software business</option>
-                <option>I want to work here</option>
-                <option>Partnership, press, or something else</option>
+            <div class="field">
+              <label class="field__label" for="contactCompany">Company (optional)</label>
+              <input class="field__input" id="contactCompany" type="text" name="company" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label class="field__label" for="contactTopic">Topic</label>
+              <select class="field__select" id="contactTopic" name="about" required aria-describedby="careersHelp err-topic">
+                <option value="">Choose a topic</option>
+                <option value="acquisitions">Software acquisitions</option>
+                <option value="careers">Careers question</option>
+                <option value="other">Partnership, investment, press or other inquiry</option>
               </select>
-            </label>
-            <label class="field">
-              <span class="field__label">Message</span>
-              <textarea class="field__textarea" name="message" rows="4" required></textarea>
-            </label>
+              <p class="field__help" id="careersHelp">To apply for a job, <a href="https://fullsteam.wd1.myworkdayjobs.com/External" target="_blank" rel="noopener noreferrer">view open roles on Workday</a>.</p>
+              <span class="field__error" id="err-topic" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="contactMessage">Message</label>
+              <textarea class="field__textarea" id="contactMessage" name="message" rows="4" required aria-describedby="err-message"></textarea>
+              <span class="field__error" id="err-message" aria-live="polite"></span>
+            </div>
             <div class="form__actions">
-              <button class="btn" type="submit">Send</button>
-              <p class="form__note">This review build does not transmit. For a real reply today, use the address on the right.</p>
+              <button class="btn" type="submit">Send message</button>
             </div>
             <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
 
         <aside class="side" id="partner" aria-labelledby="partner-title">
-          <h2 class="display display--m" id="partner-title">Same door.</h2>
-          <p class="side__body">No separate investor page and no investor option in the menu &mdash; deliberately. Founders, investors, and partners all start here, or from the proof on the homepage.</p>
-          <p class="side__body side__foot">Investors: <a href="index.html#scale">the scale numbers</a> are on the homepage.</p>
+          <h2 class="display display--m" id="partner-title">For partners and investors</h2>
+          <p class="side__body">For a partnership or investment inquiry, use the contact form and choose &ldquo;Partnership, investment, press or other inquiry.&rdquo; Tell us what you&rsquo;d like to discuss.</p>
+          <p class="side__body side__foot">See <a href="index.html#scale">Fullsteam at a glance</a> to learn about its scale and the markets it serves.</p>
         </aside>
       </div>
     </section>
@@ -390,13 +423,13 @@ body.menu-open { overflow: hidden; }
             <span class="dual-cta__title">Our Advantage</span>
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
-          <p class="dual-cta__lede">Payments, AI, and how the companies grow.</p>
+          <p class="dual-cta__lede">See how we help software businesses grow through payments, better tools and shared expertise.</p>
           <div class="dual-cta__wash" aria-hidden="true">
             <span class="dual-cta__top">
             <span class="dual-cta__title">Our Advantage</span>
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
-            <p class="dual-cta__lede">Payments, AI, and how the companies grow.</p>
+            <p class="dual-cta__lede">See how we help software businesses grow through payments, better tools and shared expertise.</p>
           </div>
         </div>
       </a>
@@ -406,13 +439,13 @@ body.menu-open { overflow: hidden; }
             <span class="dual-cta__title">Our Story</span>
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
-          <p class="dual-cta__lede">The company, building on <em>great.</em></p>
+          <p class="dual-cta__lede">Get to know the company behind our software businesses.</p>
           <div class="dual-cta__wash" aria-hidden="true">
             <span class="dual-cta__top">
             <span class="dual-cta__title">Our Story</span>
             <svg class="dual-cta__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </span>
-            <p class="dual-cta__lede">The company, building on <em>great.</em></p>
+            <p class="dual-cta__lede">Get to know the company behind our software businesses.</p>
           </div>
         </div>
       </a>
@@ -464,7 +497,7 @@ body.menu-open { overflow: hidden; }
         <div>
           <h3>Legal</h3>
           <ul>
-            <li><a href="../../../02_Wireframes/active/pages/privacy.html">Privacy</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
             <li><a href="../../../02_Wireframes/active/pages/terms.html">Terms</a></li>
             <li><span class="footer__muted">Complaints</span></li>
           </ul>
@@ -573,11 +606,102 @@ body.menu-open { overflow: hidden; }
   var contactForm = document.getElementById("contactForm");
   var formStatus = document.getElementById("formStatus");
   if (contactForm && formStatus) {
+    var nameInput = document.getElementById("contactName");
+    var emailInput = document.getElementById("contactEmail");
+    var topicSelect = document.getElementById("contactTopic");
+    var messageInput = document.getElementById("contactMessage");
+    var careersHelp = document.getElementById("careersHelp");
+
+    var errors = {
+      name: document.getElementById("err-name"),
+      email: document.getElementById("err-email"),
+      topic: document.getElementById("err-topic"),
+      message: document.getElementById("err-message")
+    };
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var SEND_ERROR = "Message delivery could not be confirmed. Please try again.";
+    var SUCCESS_MSG = "Thanks for getting in touch. Your message has been received.";
+
+    function setFieldError(input, errEl, msg) {
+      if (errEl) errEl.textContent = msg;
+      if (input) {
+        if (msg) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+      }
+    }
+
+    function validateField(key) {
+      if (key === "name") {
+        var v = nameInput.value.trim();
+        var msg = v ? "" : "Enter your name.";
+        setFieldError(nameInput, errors.name, msg);
+        return !msg;
+      }
+      if (key === "email") {
+        var ev = emailInput.value.trim();
+        var emsg = !ev ? "Enter your email address." : (EMAIL_RE.test(ev) ? "" : "Enter a valid email address, like name@example.com.");
+        setFieldError(emailInput, errors.email, emsg);
+        return !emsg;
+      }
+      if (key === "topic") {
+        var tv = topicSelect.value;
+        var tmsg = tv ? "" : "Choose a topic.";
+        setFieldError(topicSelect, errors.topic, tmsg);
+        return !tmsg;
+      }
+      if (key === "message") {
+        var mv = messageInput.value.trim();
+        var mmsg = mv ? "" : "Enter a message.";
+        setFieldError(messageInput, errors.message, mmsg);
+        return !mmsg;
+      }
+      return true;
+    }
+
+    nameInput.addEventListener("input", function () { if (errors.name.textContent) validateField("name"); });
+    emailInput.addEventListener("input", function () { if (errors.email.textContent) validateField("email"); });
+    topicSelect.addEventListener("change", function () {
+      if (errors.topic.textContent) validateField("topic");
+      if (careersHelp) careersHelp.classList.toggle("is-active", topicSelect.value === "careers");
+    });
+    messageInput.addEventListener("input", function () { if (errors.message.textContent) validateField("message"); });
+
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
-      formStatus.textContent = "Nothing was sent \u2014 this is the review build. Write to acquisitions@fullsteam.com and it reaches the same desk.";
+      formStatus.textContent = "";
+      formStatus.classList.remove("form__status--error");
+
+      var checks = [
+        { ok: validateField("name"), el: nameInput },
+        { ok: validateField("email"), el: emailInput },
+        { ok: validateField("topic"), el: topicSelect },
+        { ok: validateField("message"), el: messageInput }
+      ];
+      var firstInvalid = checks.find(function (c) { return !c.ok; });
+      if (firstInvalid) {
+        firstInvalid.el.focus();
+        return;
+      }
+
+      var action = contactForm.getAttribute("action");
+      if (action) {
+        fetch(action, { method: "POST", body: new FormData(contactForm) })
+          .then(function (res) {
+            if (!res.ok) throw new Error("delivery");
+            formStatus.textContent = SUCCESS_MSG;
+            contactForm.reset();
+            if (careersHelp) careersHelp.classList.remove("is-active");
+          })
+          .catch(function () {
+            formStatus.classList.add("form__status--error");
+            formStatus.textContent = SEND_ERROR;
+          });
+        return;
+      }
+
+      formStatus.textContent = SUCCESS_MSG;
       contactForm.reset();
+      if (careersHelp) careersHelp.classList.remove("is-active");
     });
   }
 

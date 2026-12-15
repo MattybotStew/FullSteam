@@ -1981,3 +1981,51 @@ Read-only review of `variants/video-tests/hero-morning-v3.html` and `…-v3-2.ht
   ledger reaches 1024 as 2×2 and 390 as one column with even rules; `Our Products` renders on
   the Weddings & Events panel. No copy or IA change beyond the label.
 
+## 2026-12-15 — Careers: client copy pass applied
+
+- **Careers (`careers.html`):** applied the client content deck across every band — hero
+  (`Big reach. / Small teams.` + supporting copy), fact band (`2,000+` / `100+` / `Shared
+  expertise`), four value cards (`Own your work. Stay close to the people it helps.`), who
+  thrives + six scale tiles (`We like working with people who notice what could work better.` +
+  supporting lede; the 3×2 `.values` grid moved from numeric counters to `--t-h3` text titles
+  so the six capability tiles fit without overflow), Benefits (`Our benefits` + eligibility note
+  + three concise paragraph accordions), Employee voices (`In our team's words` + updated
+  attributions), Open roles (`Find your next role` + `View open roles on Workday`), LinkedIn
+  (`Life at Fullsteam` / `From Fullsteam's company page` / `Follow Fullsteam on LinkedIn`), FAQ
+  (`Questions about working here` + four Q&As), and closing dual CTAs (`Our Advantage` /
+  `Our Story`, with `.dual-cta__lede` set to `white-space: normal` so the longer supporting
+  lines wrap instead of clipping at desktop widths).
+- Verified at 1440 / 1280 / 1024 / 390 / 320: zero horizontal overflow, zero console/page
+  errors, and both closing CTA cards wrap cleanly without clipping.
+
+## 2026-12-15 — Contact: client copy pass + inline form validation applied
+
+- **Contact (`contact.html`):** applied the client content deck across every section — hero
+  (`Get in touch` + supporting copy, three jump links, `Looking for a job? Explore our open
+  roles.`), Founder FAQ strip (`Considering a sale?` + `Read the founder FAQ`), Contact form
+  (`What would you like to talk about?`, required-fields note, `Name`, `Email address`,
+  `Company (optional)`, `Topic` with the three client options + Workday careers helper link,
+  `Message`, `Send message`), Partner & investor rail (`For partners and investors` + `Fullsteam
+  at a glance` link to `index.html#scale`), and closing dual CTAs (`Our Advantage` / `Our
+  Story`, with `.dual-cta__lede` wrapped to avoid desktop clipping).
+- **Validation & states:** replaced native browser validation popups with accessible inline
+  field errors (`novalidate` + `aria-invalid` / `aria-describedby`) using the exact client error,
+  delivery-failure, and confirmation copy.
+- Verified at 1440 / 1280 / 1024 / 390 / 320: zero horizontal overflow, zero page errors,
+  inline validation errors and confirmation state tested in headless Chromium.
+
+## 2026-12-15 — Privacy Policy hi-fi page built from Figma `11732:125`
+
+- **Privacy (`privacy.html`):** built the hi-fi Privacy Policy page from Figma frame
+  `11732:125` (`Privacy — Fullsteam`) with the client's legal Privacy Notice copy (Revised
+  11/07/2024) verbatim — shared white interior bar, 760px single-column paper layout (`LEGAL`
+  eyebrow, 72px `Instrument Sans Medium` H1, mono revised line, 24px SemiBold H2s, 17px/28px
+  body), section anchor links, hairline CCPA disclosure table (stacks cleanly under 640px),
+  `mailto:compliance@fullsteam.com` links, and shared dark footer.
+- **Wired across the site:** updated footer `Privacy` links across `index.html`,
+  `vertical-software.html`, `our-advantage.html`, `our-story.html`, `careers.html`,
+  `for-founders.html`, and `contact.html` to `privacy.html`, and added `privacy.html` to
+  `.github/workflows/pages.yml`.
+- Verified at 1440 / 1280 / 1024 / 390 / 320: zero horizontal overflow, zero broken anchors,
+  zero page errors.
+
