@@ -92,6 +92,9 @@ _site/
 # 2026-12-14: rev c of the opening. Same rule — CRF 13 web transcode of the
 # 166 MB master (audio dropped, +faststart); the master stays at the repo root.
 !03_Design/client-review/homepage/assets/fullsteam_hero_90s_morning_v4.mp4
+# 2026-12-23: approved opening cut (v5mx). Same rule — CRF 13 web transcode of
+# the 167 MB master (audio dropped, +faststart); the master stays at the repo root.
+!03_Design/client-review/homepage/assets/fullsteam_hero_90s_morning_v5mx.mp4
 # Shared stylesheets for the client-review pages (plain CSS, no third-party
 # media). site.css is the base every page links before its own <style>;
 # hero.css is the interior hero, linked after it. Both are staged by pages.yml.

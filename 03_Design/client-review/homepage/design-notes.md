@@ -2029,3 +2029,22 @@ Read-only review of `variants/video-tests/hero-morning-v3.html` and `…-v3-2.ht
 - Verified at 1440 / 1280 / 1024 / 390 / 320: zero horizontal overflow, zero broken anchors,
   zero page errors.
 
+## 2026-12-23 — opening clip swapped to `fullsteam_hero_90s_morning_v5mx.mp4`
+
+- **Source:** client approved opening cut (`fullsteam_hero_90s_morning_v5mx.mp4`), 1920×1080,
+  24 fps, 87.46 s, AAC stereo in the master. 167.1 MB master moved from Desktop to the repo root
+  (`/*.mp4`, ignored, never committed).
+- **Published copy:** `assets/fullsteam_hero_90s_morning_v5mx.mp4`, **93.9 MB** (93,916,278 bytes;
+  CRF 13, `preset slow`, audio dropped, `+faststart`, `yuv420p`, High profile) — under GitHub's
+  100 MB per-file limit, same encode recipe as v4. Referenced at **`?v=8`**; `.gitignore`
+  allow-list, `credits.json`, and the `pages.yml` `cp` line updated in the same change (`v4` is
+  no longer staged by `pages.yml`).
+- **Homepage only.** `index.html` hero `<source>` (plus its build comments and `sr-only` label)
+  now points at `v5mx`; `assets/hero-fallback.mp4` remains the last-resort source. Interior
+  placeholder players (`hero-sizzle.mp4`) and the two `variants/video-tests/` rigs (`_v3` /
+  `_v3_2`) are unchanged.
+- Verified in headless Chromium at 1440×900, 1280×800, 1024×768, and 390×844: `readyState 4`,
+  `duration 87.458`, `1920×1080`, autoplay running muted, zero media/console/page errors, `moov`
+  atom at byte 32 (`+faststart`), zero horizontal overflow, and bottom lockups (`PIC`) clear of
+  the `100svh` cover crop on desktop and mobile.
+
