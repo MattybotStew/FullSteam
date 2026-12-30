@@ -381,7 +381,7 @@ body.story-lightbox-open { overflow: hidden; }
   position: sticky;
   top: calc(var(--bar) + 20px);
   display: grid;
-  gap: clamp(28px, 3.5vw, 40px);
+  gap: clamp(18px, 2.2vw, 26px);
 }
 .era__label {
   font-family: var(--mono);
@@ -581,11 +581,39 @@ body.story-lightbox-open { overflow: hidden; }
   font-size: var(--t-body);
 }
 
+.leaders-group {
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+.leaders-group + .leaders-group {
+  margin-top: clamp(48px, 6vw, 72px);
+}
+.leaders-group__head {
+  max-width: 64ch;
+  margin-bottom: clamp(28px, 3.6vw, 44px);
+}
+.leaders-group__title {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+  color: #fff;
+}
+.leaders-group__copy {
+  margin-top: 12px;
+  font-size: var(--t-body);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .72);
+  text-wrap: pretty;
+}
 .leaders {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(28px, 3.5vw, 40px) clamp(20px, 2.5vw, 28px);
   align-items: start;
+}
+.leaders--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .leader-card {
   text-align: center;
@@ -722,7 +750,8 @@ body.story-lightbox-open { overflow: hidden; }
   }
   .era:not(.era--current) { opacity: 1; }
   .era__rule { width: 32px; margin-top: 12px; }
-  .leaders { grid-template-columns: 1fr 1fr; }
+  .leaders,
+  .leaders--3 { grid-template-columns: 1fr 1fr; }
   .close__inner { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -865,8 +894,8 @@ body.story-lightbox-open { overflow: hidden; }
         <div class="wrap hero__center">
           <div class="hero__grid">
             <div class="hero__copy">
-              <h1 class="hero__title hero__title--wrap" id="story-title"><span class="hero__line">Many businesses.</span><span class="hero__line"><em>One focus</em> on growth.</span></h1>
-              <p class="lede">Since we started in 2018, our goal has been clear: help software businesses grow. Each business serves a specific industry, and we add payments, useful tools, and shared expertise to the products their customers rely on.</p>
+              <h1 class="hero__title hero__title--wrap" id="story-title"><span class="hero__line">A story built</span><span class="hero__line">around <em>growth.</em></span></h1>
+              <p class="lede">Fullsteam began in 2018 with a clear goal: help software businesses grow. We bring together the resources, technology and expertise that help our businesses reach their potential and continue building on what makes them great.</p>
             </div>
           </div>
         </div>
@@ -876,12 +905,12 @@ body.story-lightbox-open { overflow: hidden; }
         <div class="wrap">
           <div class="company-grid">
             <div class="split-head__main">
-              <h2 class="display display--l" id="company-title">Mission and vision, in their words.</h2>
+              <h2 class="display display--l" id="company-title">What We Set Out to Do</h2>
             </div>
             <div class="split-head__aside">
-              <p>Every business has work it cannot put off. A winery needs to know its customers. A repair shop needs to manage jobs and payments. A hospitality team needs to keep service moving. We build our software around those daily jobs alongside people who know each industry&mdash;starting with that expertise and the trust customers place in each product.</p>
-              <p>We buy mission-critical software and help the businesses behind it grow. Where it fits, we add embedded payments, lending, and insurance, along with back-office support and enterprise-grade cybersecurity. Across our teams, we use practical AI for things like better search and simpler workflows so customers get useful software and more time back.</p>
-              <p>Because each business serves a different market, growth takes different forms. We pair local industry knowledge with the reach of a larger group so leaders can share lessons, employees can explore opportunities across our companies, and product teams can draw on deeper expertise. Building on Great means we use what already works as the starting point for what comes next.</p>
+              <p>Every business has its own way of working, its own challenges and its own customers to serve. We believe the right software makes it easier to manage the day-to-day, serve customers well and focus on what comes next. That&rsquo;s why our businesses build technology around the specific needs of the industries they serve.</p>
+              <p>At Fullsteam, we bring together specialized software businesses and give them the resources, technology and expertise to build on what they do best. From embedded payments and financial tools to shared expertise and practical applications of AI, we help our businesses strengthen their products and create more value for the customers who rely on them.</p>
+              <p>We believe great businesses are built on understanding the people they serve. By combining that industry knowledge with the reach and resources of a larger organization, we create more opportunities for our businesses to grow while helping them continue to do what they do best.</p>
               <a class="arrow-link" href="our-advantage.html">Explore Our Advantage<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
           </div>
@@ -907,7 +936,7 @@ body.story-lightbox-open { overflow: hidden; }
               </div>
               <div class="story-proof__cell">
                 <p class="story-proof__n" data-count="2000" data-suffix="+">2,000+</p>
-                <p class="story-proof__c">Employees across Fullsteam companies</p>
+                <p class="story-proof__c">Employees across our companies</p>
               </div>
               <div class="story-proof__cell">
                 <p class="story-proof__n" data-count="70000" data-suffix="+">70,000+</p>
@@ -926,9 +955,9 @@ body.story-lightbox-open { overflow: hidden; }
     <section class="band band--paper" id="chapters" data-surface="light" aria-labelledby="chapters-title">
       <div class="wrap">
         <header class="band__head">
-          <h2 class="display display--l" id="chapters-title">How we got here.</h2>
+          <h2 class="display display--l" id="chapters-title">How We Got Here</h2>
           <div class="chapters-intro">
-            <p class="lede">From our founding to today&rsquo;s work in AI and sales, we have grown by adding businesses and skills around a single thread: essential software built for how each industry works.</p>
+            <p class="lede">Fullsteam&rsquo;s story has taken shape through the businesses we&rsquo;ve brought together and the capabilities we&rsquo;ve built to support them. Each step has added to what our companies can do while keeping their industry knowledge and customer relationships at the center.</p>
           </div>
         </header>
         <div class="chapters-layout">
@@ -938,19 +967,24 @@ body.story-lightbox-open { overflow: hidden; }
               <p class="era__name">Founding</p>
               <span class="era__rule" aria-hidden="true"></span>
             </div>
-            <div class="era" data-era="offices">
+            <div class="era" data-era="payments">
               <p class="era__label">02</p>
-              <p class="era__name">Offices</p>
+              <p class="era__name">Payments</p>
               <span class="era__rule" aria-hidden="true"></span>
             </div>
-            <div class="era" data-era="llms">
+            <div class="era" data-era="growth">
               <p class="era__label">03</p>
-              <p class="era__name">LLMs</p>
+              <p class="era__name">Growth</p>
               <span class="era__rule" aria-hidden="true"></span>
             </div>
-            <div class="era" data-era="sdr">
+            <div class="era" data-era="recognition">
               <p class="era__label">04</p>
-              <p class="era__name">SDR team</p>
+              <p class="era__name">Recognition</p>
+              <span class="era__rule" aria-hidden="true"></span>
+            </div>
+            <div class="era" data-era="innovation">
+              <p class="era__label">05</p>
+              <p class="era__name">Innovation</p>
               <span class="era__rule" aria-hidden="true"></span>
             </div>
           </aside>
@@ -963,32 +997,40 @@ body.story-lightbox-open { overflow: hidden; }
                 <span class="tl-entry__marker" aria-hidden="true"></span>
                 <figure class="tl-entry__thumb"><img src="assets/img/founders.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
                 <div class="tl-entry__body">
-                  <h3 class="tl-entry__title">Founding</h3>
-                  <p class="tl-entry__copy">Fullsteam began in 2018 with a focus on industry-specific software. In its first year, Fullsteam completed six acquisitions and began building a payments platform for its businesses.</p>
+                  <h3 class="tl-entry__title">Building Fullsteam</h3>
+                  <p class="tl-entry__copy">Fullsteam was founded in 2018 with a focus on bringing together great software businesses and helping them grow. We began acquiring businesses and developing our own payments platform, giving us two important parts of the business we continue to build on today.</p>
                 </div>
               </article>
-              <article class="tl-entry" id="milestone-offices" data-era="offices">
+              <article class="tl-entry" id="milestone-payments" data-era="payments">
                 <span class="tl-entry__marker" aria-hidden="true"></span>
-                <figure class="tl-entry__thumb"><img src="assets/img/careers.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
+                <figure class="tl-entry__thumb"><img src="assets/img/payments-hardware.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
                 <div class="tl-entry__body">
-                  <h3 class="tl-entry__title">Office openings</h3>
-                  <p class="tl-entry__copy">Fullsteam opened its first offices in Auburn and New York. Since then, additional teams have brought software, payment tools, and industry knowledge into the group.</p>
+                  <h3 class="tl-entry__title">Bringing Payments to Market</h3>
+                  <p class="tl-entry__copy">As Fullsteam grew, so did the capabilities behind our businesses. We launched our payments platform, continued bringing new businesses into the group and invested in the people and resources needed to support them.</p>
                 </div>
               </article>
-              <article class="tl-entry" id="milestone-llms" data-era="llms">
-                <span class="tl-entry__marker" aria-hidden="true"></span>
-                <figure class="tl-entry__thumb"><img src="assets/img/erp.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
-                <div class="tl-entry__body">
-                  <h3 class="tl-entry__title">Building on LLMs</h3>
-                  <p class="tl-entry__copy">Large language models enable software to make better use of existing data, with a focus on tools that help customers search, find answers, and get work done.</p>
-                </div>
-              </article>
-              <article class="tl-entry" id="milestone-sdr" data-era="sdr">
+              <article class="tl-entry" id="milestone-growth" data-era="growth">
                 <span class="tl-entry__marker" aria-hidden="true"></span>
                 <figure class="tl-entry__thumb"><img src="assets/img/hospitality.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
                 <div class="tl-entry__body">
-                  <h3 class="tl-entry__title">SDR team expansion</h3>
-                  <p class="tl-entry__copy">Fullsteam expanded sales and marketing teams to connect with founders and customers, helping its software businesses reach new buyers and share learnings across the organization.</p>
+                  <h3 class="tl-entry__title">Growing Our Reach</h3>
+                  <p class="tl-entry__copy">As Fullsteam continued to grow, so did the scale of what we could accomplish. In 2023, we processed more than $1 billion in payments in a single month and completed some of our largest acquisitions to date. These milestones reflected the growth of our business and the increasing reach of the software companies that make up Fullsteam.</p>
+                </div>
+              </article>
+              <article class="tl-entry" id="milestone-recognition" data-era="recognition">
+                <span class="tl-entry__marker" aria-hidden="true"></span>
+                <figure class="tl-entry__thumb"><img src="assets/img/careers.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
+                <div class="tl-entry__body">
+                  <h3 class="tl-entry__title">Earning Industry Recognition</h3>
+                  <p class="tl-entry__copy">As Fullsteam continued to grow, our presence in the software and payments industries grew with it. Recognition from the Nilson Report and inclusion on the Deloitte Technology Fast 500 reflected the progress we&rsquo;ve made as an organization. Across Fullsteam, our individual businesses have earned recognition in their own industries, reflecting the expertise and strong reputations they&rsquo;ve built with the customers they serve.</p>
+                </div>
+              </article>
+              <article class="tl-entry" id="milestone-innovation" data-era="innovation">
+                <span class="tl-entry__marker" aria-hidden="true"></span>
+                <figure class="tl-entry__thumb"><img src="assets/img/erp.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></figure>
+                <div class="tl-entry__body">
+                  <h3 class="tl-entry__title">Building What&rsquo;s Next</h3>
+                  <p class="tl-entry__copy">Today, Fullsteam continues to build on what makes our businesses great while finding new ways to help them grow. We&rsquo;re putting AI and large language models to work across our business, using these technologies to strengthen our products, improve how we work and create new opportunities for our businesses and the customers they serve. As technology evolves, we&rsquo;re focused on making practical use of what&rsquo;s possible while staying true to what has made our businesses successful.</p>
                 </div>
               </article>
             </div>
@@ -1000,81 +1042,86 @@ body.story-lightbox-open { overflow: hidden; }
     <section class="band band--ink" id="leadership" data-surface="dark" aria-labelledby="leadership-title">
       <div class="wrap">
         <header class="band__head band__head--solo">
-          <h2 class="display display--l" id="leadership-title">The people leading what comes next.</h2>
-          <p class="lede leadership__lede">Our leaders bring experience across software, payments, finance, technology, and acquisitions. Working alongside teams across Fullsteam, they support our products and customers while letting market-specific leaders guide the work.</p>
+          <h2 class="display display--l" id="leadership-title">The People Behind the Business</h2>
+          <p class="lede leadership__lede">Fullsteam&rsquo;s leadership team brings together experience from across the organization, with leaders guiding our overall strategy, overseeing corporate functions and representing the software businesses we support. Together, they bring different perspectives and expertise to help shape our direction and support the continued growth of Fullsteam.</p>
         </header>
-        <div class="leaders">
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/lawler.jpg" alt="Michael Lawler" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Michael Lawler</h3>
-            <span class="leader-card__title">Chief Executive Officer</span>
-            <a class="leader-card__li" href="https://www.linkedin.com/in/michael-lawler-b00197a2" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/colella.jpg" alt="Greg Colella" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Greg Colella</h3>
-            <span class="leader-card__title">Chief Corporate Development &amp; Strategy Officer</span>
-            <a class="leader-card__li" href="https://www.linkedin.com/in/gtcolella" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/freund.jpg" alt="Charles Freund" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Charles Freund</h3>
-            <span class="leader-card__title">Chief Financial Officer</span>
-            <a class="leader-card__li" href="https://www.linkedin.com/in/chfreund" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/izzo.jpg" alt="Dirk Izzo" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Dirk Izzo</h3>
-            <span class="leader-card__title">Chief Operating Officer</span>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/byrd.jpg" alt="Fred Byrd" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Fred Byrd</h3>
-            <span class="leader-card__title">Chief Technology Officer</span>
-            <a class="leader-card__li" href="https://www.linkedin.com/in/fredbyrd" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/kallenbach.jpg" alt="Charles Kallenbach" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Charles Kallenbach</h3>
-            <span class="leader-card__title">General Counsel</span>
-            <a class="leader-card__li" href="https://www.linkedin.com/in/charles-kallenbach-b6316839" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/orsborn.jpg" alt="Denise Orsborn" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Denise Orsborn</h3>
-            <span class="leader-card__title">Chief Accounting Officer</span>
-            <a class="leader-card__li" href="https://www.linkedin.com/in/denise-orsborn" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/blum.jpg" alt="Chris Blum" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Chris Blum</h3>
-            <span class="leader-card__title">Vice President, Finance</span>
-            <a class="leader-card__li" href="https://www.linkedin.com/in/chris-blum-97379a27" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/dehdashti.jpg" alt="Termeh Dehdashti" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Termeh Dehdashti</h3>
-            <span class="leader-card__title">Vice President, Human Resources</span>
-            <a class="leader-card__li" href="https://www.linkedin.com/in/termeh1" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/patnam.jpg" alt="Murali Patnam" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Murali Patnam</h3>
-            <span class="leader-card__title">President, Solutions Portfolio</span>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/jonnavithula.jpg" alt="Ravi Jonnavithula" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Ravi Jonnavithula</h3>
-            <span class="leader-card__title">President, Hospitality Portfolio</span>
-            <a class="leader-card__li" href="https://www.linkedin.com/in/ravi-jonnavithula-98a05146" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          </article>
-          <article class="leader-card">
-            <figure class="leader-card__photo"><img src="assets/img/leaders/morea.jpg" alt="Dom Morea" width="800" height="1200" loading="lazy" decoding="async"></figure>
-            <h3>Dom Morea</h3>
-            <span class="leader-card__title">President, Payments &amp; Platforms</span>
-            <a class="leader-card__li" href="https://www.linkedin.com/in/dommorea" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          </article>
-        </div></div>
+
+        <div class="leaders-group">
+          <div class="leaders-group__head">
+            <h3 class="leaders-group__title">Executive &amp; Corporate Leadership</h3>
+            <p class="leaders-group__copy">Our executive and corporate leaders guide Fullsteam&rsquo;s strategy and oversee the functions that support our business. They help set priorities, build capabilities and provide direction across the organization.</p>
+          </div>
+          <div class="leaders">
+            <article class="leader-card">
+              <figure class="leader-card__photo"><img src="assets/img/leaders/lawler.jpg" alt="Michael Lawler" width="800" height="1200" loading="lazy" decoding="async"></figure>
+              <h3>Michael Lawler</h3>
+              <span class="leader-card__title">Chief Executive Officer</span>
+              <a class="leader-card__li" href="https://www.linkedin.com/in/michael-lawler-b00197a2" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </article>
+            <article class="leader-card">
+              <figure class="leader-card__photo"><img src="assets/img/leaders/colella.jpg" alt="Greg Colella" width="800" height="1200" loading="lazy" decoding="async"></figure>
+              <h3>Greg Colella</h3>
+              <span class="leader-card__title">Chief Corporate Development &amp; Strategy Officer</span>
+              <a class="leader-card__li" href="https://www.linkedin.com/in/gtcolella" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </article>
+            <article class="leader-card">
+              <figure class="leader-card__photo"><img src="assets/img/leaders/freund.jpg" alt="Charles Freund" width="800" height="1200" loading="lazy" decoding="async"></figure>
+              <h3>Charles Freund</h3>
+              <span class="leader-card__title">Chief Financial Officer</span>
+              <a class="leader-card__li" href="https://www.linkedin.com/in/chfreund" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </article>
+            <article class="leader-card">
+              <figure class="leader-card__photo"><img src="assets/img/leaders/byrd.jpg" alt="Fred Byrd" width="800" height="1200" loading="lazy" decoding="async"></figure>
+              <h3>Fred Byrd</h3>
+              <span class="leader-card__title">Chief Technology Officer</span>
+              <a class="leader-card__li" href="https://www.linkedin.com/in/fredbyrd" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </article>
+            <article class="leader-card">
+              <figure class="leader-card__photo"><img src="assets/img/leaders/kallenbach.jpg" alt="Charles Kallenbach" width="800" height="1200" loading="lazy" decoding="async"></figure>
+              <h3>Charles Kallenbach</h3>
+              <span class="leader-card__title">General Counsel</span>
+              <a class="leader-card__li" href="https://www.linkedin.com/in/charles-kallenbach-b6316839" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </article>
+            <article class="leader-card">
+              <figure class="leader-card__photo"><img src="assets/img/leaders/orsborn.jpg" alt="Denise Orsborn" width="800" height="1200" loading="lazy" decoding="async"></figure>
+              <h3>Denise Orsborn</h3>
+              <span class="leader-card__title">Chief Accounting Officer</span>
+              <a class="leader-card__li" href="https://www.linkedin.com/in/denise-orsborn" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </article>
+            <article class="leader-card">
+              <figure class="leader-card__photo"><img src="assets/img/leaders/blum.jpg" alt="Chris Blum" width="800" height="1200" loading="lazy" decoding="async"></figure>
+              <h3>Chris Blum</h3>
+              <span class="leader-card__title">Vice President, Finance</span>
+              <a class="leader-card__li" href="https://www.linkedin.com/in/chris-blum-97379a27" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="leaders-group">
+          <div class="leaders-group__head">
+            <h3 class="leaders-group__title">Leadership Across Our Businesses</h3>
+            <p class="leaders-group__copy">Our leaders bring experience across the different areas of our business, including hospitality software, software solutions serving other specialized industries and payments. They bring an understanding of the markets we serve and the businesses behind the technology, helping shape priorities and guide our continued growth.</p>
+          </div>
+          <div class="leaders leaders--3">
+            <article class="leader-card">
+              <figure class="leader-card__photo"><img src="assets/img/leaders/patnam.jpg" alt="Murali Patnam" width="800" height="1200" loading="lazy" decoding="async"></figure>
+              <h3>Murali Patnam</h3>
+              <span class="leader-card__title">President, Solutions Portfolio</span>
+            </article>
+            <article class="leader-card">
+              <figure class="leader-card__photo"><img src="assets/img/leaders/jonnavithula.jpg" alt="Ravi Jonnavithula" width="800" height="1200" loading="lazy" decoding="async"></figure>
+              <h3>Ravi Jonnavithula</h3>
+              <span class="leader-card__title">President, Hospitality Portfolio</span>
+              <a class="leader-card__li" href="https://www.linkedin.com/in/ravi-jonnavithula-98a05146" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </article>
+            <article class="leader-card">
+              <figure class="leader-card__photo"><img src="assets/img/leaders/morea.jpg" alt="Dom Morea" width="800" height="1200" loading="lazy" decoding="async"></figure>
+              <h3>Dom Morea</h3>
+              <span class="leader-card__title">President, Payments &amp; Platforms</span>
+              <a class="leader-card__li" href="https://www.linkedin.com/in/dommorea" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1082,11 +1129,11 @@ body.story-lightbox-open { overflow: hidden; }
     <section class="close" id="close" data-surface="light" aria-labelledby="close-title">
       <div class="close__inner">
         <div>
-          <h2 class="display display--l" id="close-title">See what we’re building on.</h2>
-          <p class="close__lede">Explore the software behind Fullsteam and the industries it serves.</p>
+          <h2 class="display display--l" id="close-title">Build what&rsquo;s next with us</h2>
+          <p class="close__lede">Explore opportunities to grow your career and be part of the work happening across Fullsteam.</p>
         </div>
         <div class="close__actions">
-          <a class="btn" href="vertical-software.html">Explore our verticals</a>
+          <a class="btn" href="careers.html">Join our team</a>
         </div>
       </div>
     </section>

@@ -318,6 +318,62 @@ body.story-lightbox-open { overflow: hidden; }
   font-weight: 600;
 }
 
+/* Payments 3-column benefit ledger (2026-12-30 client content pass) */
+.pay-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+  margin-top: 8px;
+}
+.pay-benefit {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pay-benefit + .pay-benefit {
+  padding-left: clamp(20px, 2.4vw, 32px);
+  border-left: 1px solid var(--line);
+}
+.pay-benefit__title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.pay-benefit__intro {
+  margin: 10px 0 18px;
+  font-size: var(--t-small);
+  color: var(--muted);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.pay-benefit ul {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pay-benefit li {
+  position: relative;
+  padding-left: 18px;
+  font-size: var(--t-small);
+  color: var(--ink);
+  line-height: 1.45;
+}
+.pay-benefit li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 8px;
+  height: 1px;
+  background: var(--brand);
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -693,6 +749,8 @@ body.story-lightbox-open { overflow: hidden; }
   .rail__dot { display: none; }
   .compare { grid-template-columns: 1fr; }
   .compare__col + .compare__col { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 24px; }
+  .pay-benefits { grid-template-columns: 1fr; gap: 24px; }
+  .pay-benefit + .pay-benefit { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 24px; }
   .stats, .facts, .facts--4, .use-grid, .split { grid-template-columns: 1fr; }
   /* 2½ cards visible once the rail goes horizontal */
   .terminal { flex-basis: calc((100% - 2 * var(--g)) / 2.4); }
@@ -835,8 +893,8 @@ body.story-lightbox-open { overflow: hidden; }
       <div class="wrap hero__center">
         <div class="hero__grid">
           <div class="hero__copy">
-            <h1 class="hero__title" id="heroTitle"><span class="hero__line">How we <em>grow</em></span><span class="hero__line">what we own.</span></h1>
-            <p class="lede">Software stays at the center of our work. We add embedded payments, lending, and insurance where they fit, and we bring practical AI and operational expertise&mdash;including back-office support and enterprise-grade cybersecurity&mdash;so each capability can help the product or business grow.</p>
+            <h1 class="hero__title" id="heroTitle"><span class="hero__line">How we help our</span><span class="hero__line">businesses <em>grow.</em></span></h1>
+            <p class="lede">Software stays at the center of everything we do. From embedded payments, lending, and insurance to practical AI and operational expertise, we give our businesses the resources to strengthen their products and create more value for the customers who rely on them.</p>
           </div>
         </div>
       </div>
@@ -870,15 +928,15 @@ body.story-lightbox-open { overflow: hidden; }
 
             <article class="panel panel--full panel--ai" id="ai" data-slug="ai" hidden aria-labelledby="title-ai">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-ai">Practical AI starts with a real use case.</h2>
-                <p class="lede panel__lede">We use AI where it can make our software and workflows more useful, helping improve the product, support the customer, and speed up routine work.</p>
+                <h2 class="display display--m panel__title" id="title-ai">Practical AI, Built Around Real Needs</h2>
+                <p class="lede panel__lede">We put AI to work where it can make software and workflows more useful, helping improve the product, support the customer, and make routine work faster.</p>
               </header>
               <div class="panel__block">
                 <p class="kicker">Use cases</p>
                 <div class="use-grid">
-                  <article><span>01</span><h4>Modernize existing software</h4><p>We add smarter search, forecasting, and workflows to software customers already use.</p></article>
-                  <article><span>02</span><h4>Build new AI customer-facing features</h4><p>We build useful AI features inside the product where they solve a real customer problem.</p></article>
-                  <article><span>03</span><h4>Automate business workflows</h4><p>We automate repetitive work so teams can focus more on products, customers, and growth.</p></article>
+                  <article><span>01</span><h4>Modernize Existing Software</h4><p>Add smarter search, forecasting and workflows to software customers already use.</p></article>
+                  <article><span>02</span><h4>Build New AI Features for Customers</h4><p>Add useful AI features inside the product that solve a real customer problem.</p></article>
+                  <article><span>03</span><h4>Automating Business Workflows</h4><p>Automate repetitive work so teams can spend more time on their products, customers and growth.</p></article>
                 </div>
               </div>
               <div class="panel__block">
@@ -897,32 +955,39 @@ body.story-lightbox-open { overflow: hidden; }
 
             <article class="panel panel--full is-active" id="payments" data-slug="payments" aria-labelledby="title-payments">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-payments">Embedded payments work better inside the software.</h2>
-                <p class="lede panel__lede">Payments should feel like part of the product customers already use. Fullsteam Pay keeps payments, invoices, and the customer relationship in the same industry workflow.</p>
+                <h2 class="display display--m panel__title" id="title-payments">Payments That Feel Like Part of the Product</h2>
+                <p class="lede panel__lede">When payments are built into the software, customers don&rsquo;t have to move between systems. We deliver a more complete business experience and give customers a seamless way to accept and manage payments.</p>
               </header>
-              <div class="panel__copy">
-                <p>When payments are built into the software, customers do not have to move between systems. They can accept online, in-person, and mobile payments inside the product. The payment flow stays close to the way each industry works.</p>
-              </div>
 
               <div class="panel__block">
-                <p class="kicker">Embedded vs. bolted on</p>
-                <div class="compare" role="group" aria-label="Embedded versus bolted-on payments">
-                  <div class="compare__col">
-                    <p class="compare__heading">Embedded in the software</p>
+                <p class="kicker">Why embedded payments</p>
+                <div class="pay-benefits" role="group" aria-label="Embedded payments benefits">
+                  <div class="pay-benefit">
+                    <h3 class="pay-benefit__title">Embedded in the Software</h3>
+                    <p class="pay-benefit__intro">Getting started, getting paid and keeping track of it all happen in the software customers already use.</p>
                     <ul>
-                      <li>One system of record for payments, invoices, and customers.</li>
-                      <li>One support path when something goes wrong.</li>
-                      
-                      <li>Payment flows shaped around the industry&rsquo;s workflow.</li>
+                      <li>Begin the payments application and track its progress from inside the software, where available.</li>
+                      <li>See payment activity alongside business data in familiar dashboards and reports.</li>
+                      <li>Manage payments through the Payments Dashboard, without switching between systems.</li>
                     </ul>
                   </div>
-                  <div class="compare__col">
-                    <p class="compare__heading">Bolted on beside it</p>
+                  <div class="pay-benefit">
+                    <h3 class="pay-benefit__title">Payments That Fit the Way Customers Work</h3>
+                    <p class="pay-benefit__intro">We help companies accept payments wherever business happens, in the ways their customers want to pay, with options shaped around each industry.</p>
                     <ul>
-                      <li>A second system to reconcile.</li>
-                      
-                      <li>Another support queue and contract.</li>
-                      <li>A generic checkout the industry has to work around.</li>
+                      <li>Take payments in person, online and on the go, including card-not-present and mobile transactions.</li>
+                      <li>Offer cards, ACH, keyed and tokenized payments and gift cards.</li>
+                      <li>Use industry-specific options such as tips, split tenders and partial captures.</li>
+                    </ul>
+                  </div>
+                  <div class="pay-benefit">
+                    <h3 class="pay-benefit__title">More Time for Running Your Business</h3>
+                    <p class="pay-benefit__intro">Onboarding, reporting, funding and support are designed so you spend less time managing payments.</p>
+                    <ul>
+                      <li>Faster access to funds, including next-day deposits.</li>
+                      <li>Review transaction, batch and settlement reporting, with reconciliation details to help match payments to your business records.</li>
+                      <li>Handle chargebacks through guided workflows to track disputes, review deadlines and submit evidence.</li>
+                      <li>Count on Fullsteam&rsquo;s payments team for help with onboarding, account questions and issue resolution.</li>
                     </ul>
                   </div>
                 </div>
@@ -934,25 +999,22 @@ body.story-lightbox-open { overflow: hidden; }
                   <div class="stat">
                     <p class="stat__val">$75B+</p>
                     <p class="stat__label">Processed on Fullsteam Pay, cumulative</p>
-                    
                   </div>
                   <div class="stat">
-                    <p class="stat__val">#28</p>
-                    <p class="stat__label">U.S. merchant acquirer</p>
-                    
+                    <p class="stat__val">28th</p>
+                    <p class="stat__label">largest U.S. merchant acquirer (according to Nilson)</p>
                   </div>
                   <div class="stat">
                     <p class="stat__val">480M+</p>
                     <p class="stat__label">Transactions processed on Fullsteam Pay, cumulative</p>
-                    
                   </div>
                 </div>
               </div>
 
               <div class="panel__block terminals">
                 <p class="kicker">Hardware</p>
-                <h3 class="display display--m terminals__title">Hardware in the same story.</h3>
-                <p class="terminals__intro">The terminal is part of the same embedded payment experience we build, whether at the counter or in the field. Every terminal runs the same Fullsteam Terminal experience and is managed centrally through Payments Dashboard &amp; PAXSTORE.</p>
+                <h3 class="display display--m terminals__title">Hardware That Fits the Same Experience.</h3>
+                <p class="terminals__intro">Our terminals are part of the same embedded payment experience, whether at the counter or in the field.</p>
 
                 <div class="terminals__bar">
                   <p class="terminals__count"><span id="terminalsRange">1&ndash;3</span> of 7 terminals</p>
@@ -1082,42 +1144,36 @@ body.story-lightbox-open { overflow: hidden; }
 
             <article class="panel panel--full" id="lending" data-slug="lending" hidden aria-labelledby="title-lending">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-lending">Lending as an embedded offering.</h2>
-                <p class="lede panel__lede">Where it fits, we offer merchant capital inside the software customers already use.</p>
+                <h2 class="display display--m panel__title" id="title-lending">Lending Within the Software</h2>
+                <p class="lede panel__lede">We give customers access to financing options that support their evolving business needs.</p>
               </header>
-              <div class="panel__copy"><p>Embedded access to capital gives the software business another way to support customers alongside the core product.</p></div>
               <div class="panel__block facts facts--4">
-                <div><span>Capital</span><p>Merchant capital offered through the software relationship.</p></div>
-                
-                <div><span>Who it is for</span><p>Businesses already using Fullsteam software where the offering is available.</p></div>
-                
+                <div><span>Merchant Cash Advance</span><p>Access to funding based on a customer&rsquo;s payment processing activity, with repayment tied to future sales.</p></div>
+                <div><span>Term Loans</span><p>Access to business financing with a defined repayment schedule to support our customers&rsquo; operational needs and growth objectives.</p></div>
               </div>
-              
             </article>
 
             <article class="panel panel--full" id="insurance" data-slug="insurance" hidden aria-labelledby="title-insurance">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-insurance">Insurance embedded in the workflow.</h2>
-                <p class="lede panel__lede">Industry-specific insurance can sit inside the same software relationship. Customers do not have to start with a separate storefront.</p>
+                <h2 class="display display--m panel__title" id="title-insurance">Insurance Built into the Workflow.</h2>
+                <p class="lede panel__lede">We offer industry-specific insurance solutions within our software, so customers don&rsquo;t have to look elsewhere to find the coverage that is right for them.</p>
               </header>
-              <div class="panel__copy"><p>Where it fits, the offering can help customers find relevant coverage. It also gives the software business another way to serve existing customers.</p></div>
               <div class="panel__block facts">
                 <div><span>How it sits</span><p>Embedded in the software experience.</p></div>
                 <div><span>Customer value</span><p>Coverage designed around industry needs.</p></div>
-                <div><span>Business value</span><p>Another way to serve the existing customer base.</p></div>
+                <div><span>Business value</span><p>Another way to serve existing customers.</p></div>
               </div>
-              
             </article>
 
             <article class="panel panel--full" id="sales-marketing" data-slug="sales-marketing" hidden aria-labelledby="title-sales-marketing">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-sales-marketing">Sales and marketing as an operational advantage.</h2>
-                <p class="lede panel__lede">We bring sales and marketing expertise to help our software businesses reach the right buyers, launch new features, and grow adoption. Rather than forcing every business into the same model, we tailor our approach to each vertical.</p>
+                <h2 class="display display--m panel__title" id="title-sales-marketing">Sales and Marketing Built Around Each Industry</h2>
+                <p class="lede panel__lede">We bring sales and marketing expertise to help software businesses reach the right buyers, launch new features and grow adoption. Our approach is tailored to each industry rather than applying the same model to every business.</p>
               </header>
               <div class="panel__block use-grid">
-                <article><span>Sales</span><h4>Speaks the vertical</h4><p>We shape support around the buyers, timing, and sales motion of each industry.</p></article>
-                <article><span>Marketing</span><h4>Reaches the right audience</h4><p>We build content and campaigns around a specific market and real customer needs.</p></article>
-                <article><span>Cross-sell</span><h4>Extends the customer relationship</h4><p>We help payments, lending, and insurance add value for customers our software already serves.</p></article>
+                <article><span>Sales</span><h4>Speaks the Industry</h4><p>Support shaped around the buyers, timing and sales motion of each industry.</p></article>
+                <article><span>Marketing</span><h4>Reaches the Right Audience</h4><p>Content and campaigns built around a specific market and the real needs of its customers.</p></article>
+                <article><span>Cross-sell</span><h4>Extends the Customer Relationship</h4><p>Payments, lending and insurance add value for customers the software already serves.</p></article>
               </div>
               <div class="panel__block">
                 <figure class="frame--pending" role="img" aria-label="Sales and marketing team — photography pending">
@@ -1127,23 +1183,20 @@ body.story-lightbox-open { overflow: hidden; }
                 </figure>
               </div>
               <div class="panel__block facts facts--4">
-                <div><span>Reach</span><p>Sales and marketing expertise available across the portfolio.</p></div>
-                <div><span>Scale</span><p>Support across 11 vertical software markets.</p></div>
-                <div><span>Approach</span><p>Strategies tailored to each vertical.</p></div>
-                
+                <div><span>Reach &amp; Scale</span><p>Sales and marketing expertise available across all our businesses.</p></div>
+                <div><span>Industry-specific Approach</span><p>Go-to-market strategies tailored to each industry.</p></div>
               </div>
-              
             </article>
 
             <article class="panel panel--full" id="talent" data-slug="talent" hidden aria-labelledby="title-talent">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-talent">Talent as an operational advantage.</h2>
-                <p class="lede panel__lede">Across Fullsteam, our businesses can draw on a larger organization for hiring, career growth, and shared expertise&mdash;gaining more resources while keeping their focus on products and customers.</p>
+                <h2 class="display display--m panel__title" id="title-talent">Opportunity Across Fullsteam</h2>
+                <p class="lede panel__lede">Fullsteam businesses can draw on a larger organization for hiring, career growth and shared expertise, giving teams more resources while they stay focused on products and customers.</p>
               </header>
               <div class="panel__block use-grid">
-                <article><span>Hiring</span><h4>A deeper bench</h4><p>We give teams access to a broader talent network when they need to grow.</p></article>
-                <article><span>Mobility</span><h4>A career that can move</h4><p>Employees can explore new roles and industries across Fullsteam&rsquo;s business units.</p></article>
-                <article><span>Support</span><h4>Back office at group level</h4><p>Our finance, legal, HR, and compliance teams&mdash;alongside shared technology and enterprise-grade cybersecurity&mdash;help businesses stay focused on the work.</p></article>
+                <article><span>Hiring</span><h4>A Deeper Talent Bench</h4><p>Access to a broader talent network when a team is ready to grow.</p></article>
+                <article><span>Mobility</span><h4>Room to Grow Across Industries</h4><p>Employees can explore new roles and industries across our business units.</p></article>
+                <article><span>Support</span><h4>Shared Back-Office Support</h4><p>Finance, legal, HR and compliance support help teams focus on the work, along with shared technology and enterprise-grade cybersecurity.</p></article>
               </div>
               <div class="panel__block">
                 <figure class="frame--pending" role="img" aria-label="Fullsteam colleagues at work — photography pending">
@@ -1153,32 +1206,29 @@ body.story-lightbox-open { overflow: hidden; }
                 </figure>
               </div>
               <div class="panel__block facts facts--4">
-                <div><span>Scale</span><p>2,000+ employees across Fullsteam companies.</p></div>
-                <div><span>Mobility</span><p>Career paths across 100+ business units.</p></div>
-                <div><span>Work style</span><p>Many roles are remote, with teams kept close to the work.</p></div>
+                <div><span>Scale</span><p>2,000+ Fullsteam employees.</p></div>
+                <div><span>Mobility</span><p>Career paths across multiple industries and business units.</p></div>
+                <div><span>Work style</span><p>Many roles are remote, with teams kept close to the customers and the work they support.</p></div>
                 <div><span>Support</span><p>Shared back-office expertise without a one-size-fits-all operating model.</p></div>
               </div>
-              <p style="margin-top:24px"><a class="btn btn--sm" href="https://fullsteam.wd1.myworkdayjobs.com/External" target="_blank" rel="noopener noreferrer">See open roles</a></p>
-              
+              <p style="margin-top:24px"><a class="btn btn--sm" href="https://fullsteam.wd1.myworkdayjobs.com/External" target="_blank" rel="noopener noreferrer">Explore open roles</a></p>
             </article>
 
             <article class="panel panel--full" id="peer-community" data-slug="peer-community" hidden aria-labelledby="title-peer-community">
               <header class="panel__head">
-                <h2 class="display display--m panel__title" id="title-peer-community">A professional network without a corporate playbook.</h2>
-                <p class="lede panel__lede">We connect founders, operators, and leaders across vertical software markets so teams can share useful lessons without forcing the same answer on every business.</p>
+                <h2 class="display display--m panel__title" id="title-peer-community">A Network of Leaders Who Share What Works</h2>
+                <p class="lede panel__lede">We connect founders, operators and leaders across vertical software markets so teams can share useful lessons without forcing the same answer on every business.</p>
               </header>
               <div class="panel__block use-grid">
                 <article><span>Industry knowledge</span><h4>Expertise stays close to the software</h4><p>Each business stays grounded in the workflows, rules, and buyers of its market.</p></article>
-                <article><span>Shared learnings</span><h4>Use what works elsewhere</h4><p>Teams can draw on useful patterns from other verticals, then adapt them to their own market.</p></article>
-                <article><span>Peer community</span><h4>Leaders learning from leaders</h4><p>Operators can compare notes with peers who face similar problems in other software businesses.</p></article>
+                <article><span>Shared learnings</span><h4>Use what works elsewhere</h4><p>Teams can draw on useful patterns from other businesses, then adapt them to their own market.</p></article>
+                <article><span>Peer community</span><h4>Leaders learning from leaders</h4><p>Operators can compare notes with peers who face similar challenges in other software businesses.</p></article>
               </div>
-              <div class="panel__block facts facts--4">
-                <div><span>Focus</span><p>Software first, industry-specific, and mission-critical.</p></div>
-                <div><span>Scale</span><p>11 vertical software markets.</p></div>
-                <div><span>Approach</span><p>Tailored support rather than a single operating playbook.</p></div>
-                <div><span>Network</span><p>Founders, operators, and experts sharing practical experience.</p></div>
+              <div class="panel__block facts">
+                <div><span>Focus</span><p>Software-first and industry-specific.</p></div>
+                <div><span>Approach</span><p>Support tailored to each business.</p></div>
+                <div><span>Network</span><p>Founders, operators and experts sharing practical experience.</p></div>
               </div>
-              
             </article>
 
           </div>
