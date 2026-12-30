@@ -73,6 +73,10 @@ cp -R 03_Design/client-review/homepage/assets/img/. \
    _site/03_Design/client-review/homepage/assets/img/
 rm -rf _site/03_Design/client-review/homepage/assets/img/leaders/_source-fullsteam
 
+mkdir -p _site/03_Design/client-review/homepage/assets/icons
+cp -R 03_Design/client-review/homepage/assets/icons/. \
+   _site/03_Design/client-review/homepage/assets/icons/
+
 # Portfolio logos (copied when present; vertical-software.html gracefully falls
 # back to text placeholders if absent).
 LOGOS=03_Design/client-review/homepage/assets/logos

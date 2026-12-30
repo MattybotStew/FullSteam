@@ -274,6 +274,34 @@ body.menu-open { overflow: hidden; }
   letter-spacing: -.015em;
   line-height: 1.3;
 }
+.value-card__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface, #F3F6F7);
+  color: var(--brand);
+  flex: none;
+}
+.value-card__icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+.benefit-summary__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.benefit-summary__icon {
+  width: 20px;
+  height: 20px;
+  color: var(--brand);
+  flex: none;
+}
 .value-card p {
   color: var(--muted);
   font-size: var(--t-small);
@@ -416,10 +444,10 @@ body.menu-open { overflow: hidden; }
 .voices-slider__frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 620 / 500;
+  aspect-ratio: 688 / 560;
   overflow: hidden;
   border-bottom: 1px solid var(--gold);
-  background: radial-gradient(circle at 60% 35%, rgba(0, 88, 124, .34), transparent 70%);
+  background: transparent;
 }
 .voice-slide {
   display: none;
@@ -436,21 +464,17 @@ body.menu-open { overflow: hidden; }
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  padding-right: clamp(12px, 4%, 36px);
+  padding-right: clamp(8px, 3%, 28px);
   pointer-events: none;
 }
 .voice-slide__img {
   display: block;
   width: auto;
-  height: 82%;
-  max-height: 390px;
-  max-width: 82%;
+  height: 112%;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
   object-position: center bottom;
-}
-.voice-slide__img--hd {
-  height: 92%;
-  max-height: 460px;
 }
 .voice-slide__placeholder {
   position: absolute;
@@ -705,14 +729,14 @@ body.menu-open { overflow: hidden; }
   .voice-slide__shot {
     position: relative;
     inset: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 688 / 560;
     justify-content: center;
     padding-right: 0;
     overflow: hidden;
     border-bottom: 1px solid var(--gold);
-    background: radial-gradient(circle at 50% 40%, rgba(0, 88, 124, .34), transparent 72%);
+    background: transparent;
   }
-  .voice-slide__img { height: 92%; max-height: 100%; }
+  .voice-slide__img { height: 112%; max-height: none; max-width: none; }
   .voice-slide__placeholder {
     position: relative;
     right: auto;
@@ -908,18 +932,30 @@ body.menu-open { overflow: hidden; }
         </div>
         <div class="value-cards">
           <div class="value-card r" style="--d:0ms">
+            <span class="value-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg>
+            </span>
             <h3>Have a voice</h3>
             <p>Bring your ideas forward, take initiative, and help shape how your team works and the solutions you build.</p>
           </div>
           <div class="value-card r" style="--d:120ms">
+            <span class="value-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+            </span>
             <h3>Think beyond the usual</h3>
             <p>Look at challenges from new angles, question how things are done and find better ways to solve problems for customers and your team.</p>
           </div>
           <div class="value-card r" style="--d:240ms">
+            <span class="value-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1"/><path d="M22 16v-1a3 3 0 0 0-3-3h-4"/><circle cx="16" cy="5" r="3"/><circle cx="8" cy="11" r="3"/></svg>
+            </span>
             <h3>Find your team</h3>
             <p>Find people who challenge you, support your growth and bring different perspectives to the work. Build relationships with teammates who make your work better and give you room to learn along the way.</p>
           </div>
           <div class="value-card r" style="--d:360ms">
+            <span class="value-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>
+            </span>
             <h3>See your impact</h3>
             <p>From the software we build to the teams and customers we support, your work plays a part in helping businesses succeed.</p>
           </div>
@@ -967,7 +1003,7 @@ body.menu-open { overflow: hidden; }
             <div class="voices-slider__frame">
               <div class="voice-slide is-active">
                 <div class="voice-slide__shot">
-                  <img class="voice-slide__img" src="assets/img/voices/tim-mckee.png" alt="Tim Mckee, Vertical President, BridalLive" width="233" height="231" decoding="async">
+                  <img class="voice-slide__img" src="assets/img/voices/tim-mckee.png" alt="Tim Mckee, Vertical President, BridalLive" width="683" height="1024" decoding="async">
                 </div>
                 <div class="voice-slide__badge">
                   <span class="voice-slide__eyebrow">Fullsteam Voices</span>
@@ -988,7 +1024,7 @@ body.menu-open { overflow: hidden; }
               </div>
               <div class="voice-slide">
                 <div class="voice-slide__shot">
-                  <img class="voice-slide__img" src="assets/img/voices/xavier-codrington.png" alt="Xavier Codrington, Manager, Operations" width="244" height="244" loading="lazy" decoding="async">
+                  <img class="voice-slide__img" src="assets/img/voices/xavier-codrington.png" alt="Xavier Codrington, Manager, Operations" width="683" height="1024" loading="lazy" decoding="async">
                 </div>
                 <div class="voice-slide__badge">
                   <span class="voice-slide__eyebrow">Fullsteam Voices</span>
@@ -998,7 +1034,7 @@ body.menu-open { overflow: hidden; }
               </div>
               <div class="voice-slide">
                 <div class="voice-slide__shot">
-                  <img class="voice-slide__img voice-slide__img--hd" src="assets/img/voices/taylor-straight.png" alt="Taylor Straight, Senior Director, Finance" width="770" height="770" loading="lazy" decoding="async">
+                  <img class="voice-slide__img" src="assets/img/voices/taylor-straight.png" alt="Taylor Straight, Senior Director, Finance" width="683" height="1024" loading="lazy" decoding="async">
                 </div>
                 <div class="voice-slide__badge">
                   <span class="voice-slide__eyebrow">Fullsteam Voices</span>
@@ -1020,7 +1056,7 @@ body.menu-open { overflow: hidden; }
         </div>
         <div class="faq__list">
           <details class="faq__item" open>
-            <summary>Health &amp; wellness</summary>
+            <summary><span class="benefit-summary__label"><svg class="benefit-summary__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>Health &amp; wellness</span></summary>
             <div class="faq__answer">
               <ul class="benefits">
                 <li>Medical, dental, and vision coverage</li>
@@ -1034,7 +1070,7 @@ body.menu-open { overflow: hidden; }
             </div>
           </details>
           <details class="faq__item">
-            <summary>Financial support</summary>
+            <summary><span class="benefit-summary__label"><svg class="benefit-summary__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>Financial support</span></summary>
             <div class="faq__answer">
               <ul class="benefits">
                 <li>Retirement savings plan with company match</li>
@@ -1043,7 +1079,7 @@ body.menu-open { overflow: hidden; }
             </div>
           </details>
           <details class="faq__item">
-            <summary>Time away &amp; flexibility</summary>
+            <summary><span class="benefit-summary__label"><svg class="benefit-summary__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v3"/><path d="M17 15.5v1.7l1 .625"/><path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935"/><path d="M3 9h9.873"/><path d="M8 2v3"/><circle cx="17" cy="17" r="5"/></svg>Time away &amp; flexibility</span></summary>
             <div class="faq__answer">
               <ul class="benefits">
                 <li>Flexible PTO</li>
