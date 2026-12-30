@@ -429,6 +429,20 @@ body.story-lightbox-open { overflow: hidden; }
   letter-spacing: 0.1em; text-transform: uppercase;
   color: rgba(255, 255, 255, .66);
 }
+.panel-photo {
+  margin: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.panel-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
 
 .quote-block {
   margin-top: clamp(24px, 3vw, 36px);
@@ -943,7 +957,7 @@ body.story-lightbox-open { overflow: hidden; }
                 <p class="kicker">AI at Fullsteam overview</p>
                 <div class="ai-video">
                   <video class="ai-video__el" controls playsinline preload="metadata"
-                         poster="assets/img/hero.jpg" width="1920" height="1080"
+                         poster="assets/img/team/video-poster-ai.jpg" width="1600" height="900"
                          aria-describedby="ai-video-desc">
                     <source src="assets/hero-sizzle.mp4" type="video/mp4">
                     <source src="assets/hero-fallback.mp4" type="video/mp4">
@@ -1176,10 +1190,8 @@ body.story-lightbox-open { overflow: hidden; }
                 <article><span>Cross-sell</span><h4>Extends the Customer Relationship</h4><p>Payments, lending and insurance add value for customers the software already serves.</p></article>
               </div>
               <div class="panel__block">
-                <figure class="frame--pending" role="img" aria-label="Sales and marketing team — photography pending">
-                  <span class="pending__mark" aria-hidden="true"></span>
-                  <p class="pending__title">Sales &amp; Marketing</p>
-                  <p class="pending__note">Use real Fullsteam people when the approved photography is available.</p>
+                <figure class="panel-photo">
+                  <img src="assets/img/team/fullsteam-sko-collaboration.jpg" alt="Fullsteam sales and marketing colleagues collaborating at a team workshop" width="1500" height="1000" loading="lazy" decoding="async">
                 </figure>
               </div>
               <div class="panel__block facts facts--4">
@@ -1199,10 +1211,8 @@ body.story-lightbox-open { overflow: hidden; }
                 <article><span>Support</span><h4>Shared Back-Office Support</h4><p>Finance, legal, HR and compliance support help teams focus on the work, along with shared technology and enterprise-grade cybersecurity.</p></article>
               </div>
               <div class="panel__block">
-                <figure class="frame--pending" role="img" aria-label="Fullsteam colleagues at work — photography pending">
-                  <span class="pending__mark" aria-hidden="true"></span>
-                  <p class="pending__title">Talent</p>
-                  <p class="pending__note">Use real Fullsteam colleagues when the approved photography is available.</p>
+                <figure class="panel-photo">
+                  <img src="assets/img/team/fullsteam-office-life.jpg" alt="Fullsteam colleagues taking a break in a sunlit office" width="1500" height="1000" loading="lazy" decoding="async">
                 </figure>
               </div>
               <div class="panel__block facts facts--4">
@@ -1223,6 +1233,11 @@ body.story-lightbox-open { overflow: hidden; }
                 <article><span>Industry knowledge</span><h4>Expertise stays close to the software</h4><p>Each business stays grounded in the workflows, rules, and buyers of its market.</p></article>
                 <article><span>Shared learnings</span><h4>Use what works elsewhere</h4><p>Teams can draw on useful patterns from other businesses, then adapt them to their own market.</p></article>
                 <article><span>Peer community</span><h4>Leaders learning from leaders</h4><p>Operators can compare notes with peers who face similar challenges in other software businesses.</p></article>
+              </div>
+              <div class="panel__block">
+                <figure class="panel-photo">
+                  <img src="assets/img/team/fullsteam-leaders-stage.jpg" alt="Fullsteam leaders sharing ideas on stage at Fullsteam Ignite" width="1500" height="1000" loading="lazy" decoding="async">
+                </figure>
               </div>
               <div class="panel__block facts">
                 <div><span>Focus</span><p>Software-first and industry-specific.</p></div>
